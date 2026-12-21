@@ -14,7 +14,7 @@ Ce document est aligné sur [docs/conception/user-flow.md](../docs/conception/us
 flowchart TD
     A([Arrivée sur la plateforme]) --> B[Accueil et catalogue disponible]
     B --> C{Rechercher ou filtrer}
-    C -->|Mot-clé| D[Recherche titre / auteur]
+    C -->|Mot-clé| D[Recherche titre]
     C -->|Catégorie| E[Filtre par catégorie]
     D --> F[Afficher les résultats]
     E --> F
