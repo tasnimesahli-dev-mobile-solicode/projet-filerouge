@@ -1,0 +1,1356 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Présentation Sprint 0 — Plateforme de partage de livres entre étudiants</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f6f5f0;
+      --surface: #ffffff;
+      --ink: #202820;
+      --muted: #566056;
+      --moss: #365a43;
+      --moss-dark: #264230;
+      --limewash: #e5ecd9;
+      --tomato: #d66043;
+      --line: #e4e3dc;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      background: #1c241d;
+      color: var(--ink);
+    }
+
+    .font-display { font-family: 'Fraunces', Georgia, serif; }
+
+    /* Deck layout */
+    .deck {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 1rem 4.25rem;
+      overflow: hidden;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1180px;
+      height: min(680px, calc(100vh - 5.5rem));
+      background: var(--paper);
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      padding: 2.25rem 3rem 2rem;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      animation: fadeSlide .28s ease-out;
+    }
+
+    .slide.active { display: flex; }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(54, 90, 67, .03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(54, 90, 67, .03) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .slide > * { position: relative; z-index: 1; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px) scale(.992); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Cover slide */
+    .cover {
+      background: linear-gradient(145deg, #fbfaf6 0%, #f1f3ea 100%);
+      border: 1px solid var(--line);
+    }
+
+    .cover-accent {
+      position: absolute;
+      right: -120px;
+      bottom: -120px;
+      width: 380px;
+      height: 380px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(54, 90, 67, .12) 0%, rgba(54, 90, 67, 0) 70%);
+      pointer-events: none;
+    }
+
+    .logos-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding-bottom: 1.15rem;
+      border-bottom: 2px solid var(--line);
+    }
+
+    .logo-box {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: .55rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 76px;
+      box-shadow: 0 4px 14px rgba(32, 40, 32, .05);
+    }
+
+    .logo-box img {
+      max-height: 54px;
+      max-width: 220px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .inst-label {
+      text-align: center;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--moss);
+      line-height: 1.5;
+    }
+
+    .cover-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 1.5rem 0;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      background: var(--limewash);
+      color: var(--moss);
+      border: 1px solid rgba(54, 90, 67, .18);
+      padding: .4rem .95rem;
+      border-radius: 999px;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .pill.tomato {
+      background: rgba(214, 96, 67, .12);
+      color: #b4472c;
+      border-color: rgba(214, 96, 67, .24);
+    }
+
+    .cover-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(2rem, 4.1vw, 3.35rem);
+      line-height: 1.1;
+      color: var(--ink);
+      margin: 1rem 0 .75rem;
+      max-width: 880px;
+      font-weight: 600;
+    }
+
+    .cover-title span { color: var(--moss); }
+
+    .cover-sub {
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin: 0;
+      max-width: 680px;
+      line-height: 1.55;
+    }
+
+    .cover-meta {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: .85rem;
+      padding-top: 1.15rem;
+      border-top: 2px solid var(--line);
+    }
+
+    .meta-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: .75rem 1rem;
+    }
+
+    .meta-card .label {
+      font-size: .68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--tomato);
+    }
+
+    .meta-card .value {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: .25rem;
+    }
+
+    /* Regular slide header & footer */
+    .slide-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: .75rem;
+    }
+
+    .eyebrow {
+      font-size: .72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      color: var(--tomato);
+      margin: 0 0 .25rem;
+    }
+
+    .slide-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .mini-logos {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      flex-shrink: 0;
+    }
+
+    .mini-logos img {
+      height: 26px;
+      width: auto;
+      object-fit: contain;
+      background: #fff;
+      padding: 2px 5px;
+      border-radius: 5px;
+      border: 1px solid var(--line);
+    }
+
+    .slide-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: .9rem 0;
+      overflow-y: auto;
+    }
+
+    .slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: .74rem;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding-top: .55rem;
+    }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+    }
+
+    .card.soft { background: #edf1e6; border-color: rgba(54, 90, 67, .16); }
+    .card.moss { background: var(--moss); color: #fff; border-color: var(--moss); }
+    .card.moss p, .card.moss li { color: rgba(255, 255, 255, .88); }
+
+    .card h3 {
+      margin: 0 0 .45rem;
+      font-size: .98rem;
+      font-weight: 700;
+      color: var(--moss);
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+    }
+
+    .card.moss h3 { color: #fff; }
+    .card p { margin: 0; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+
+    ul.clean {
+      margin: .35rem 0 0;
+      padding-left: 1.15rem;
+      font-size: .83rem;
+      line-height: 1.55;
+      color: #364036;
+    }
+
+    ul.clean li { margin-bottom: .18rem; }
+
+    /* Tables */
+    table.tbl {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      font-size: .81rem;
+    }
+
+    table.tbl th, table.tbl td {
+      padding: .5rem .7rem;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    table.tbl th {
+      background: var(--moss);
+      color: #fff;
+      font-weight: 600;
+      font-size: .76rem;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    table.tbl tr:last-child td { border-bottom: none; }
+    table.tbl tr:nth-child(even) td { background: #fafaf6; }
+
+    .badge {
+      display: inline-block;
+      padding: .18rem .55rem;
+      border-radius: 999px;
+      font-size: .71rem;
+      font-weight: 700;
+      background: var(--limewash);
+      color: var(--moss);
+    }
+
+    .badge.ok { background: #d8edd8; color: #1f5f2b; }
+    .badge.warn { background: #fae7dc; color: #b4472c; }
+    .badge.code { background: #eef0ee; color: #202820; font-family: ui-monospace, monospace; }
+
+    /* Flow steps */
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: .65rem;
+      align-items: stretch;
+    }
+
+    .flow-step {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--moss);
+      border-radius: 10px;
+      padding: .8rem .75rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .flow-step.accent { border-top-color: var(--tomato); }
+    .flow-step .num {
+      font-family: 'Fraunces', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--tomato);
+      line-height: 1;
+    }
+    .flow-step .name { font-size: .84rem; font-weight: 700; margin-top: .35rem; color: var(--ink); }
+    .flow-step .desc { font-size: .74rem; color: var(--muted); margin-top: .25rem; line-height: 1.35; }
+
+    /* Color swatches */
+    .swatch {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      text-align: center;
+    }
+    .swatch .color { height: 52px; }
+    .swatch .info { padding: .45rem; font-size: .74rem; }
+    .swatch .info strong { display: block; color: var(--ink); }
+    .swatch .info span { color: var(--muted); font-family: ui-monospace, monospace; }
+
+    /* Code box */
+    pre.code-box {
+      margin: .5rem 0 0;
+      background: #1e2620;
+      color: #e6f2e4;
+      padding: .75rem 1rem;
+      border-radius: 10px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: .78rem;
+      line-height: 1.5;
+      overflow-x: auto;
+    }
+
+    /* Navigation controls */
+    .controls {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 58px;
+      background: rgba(24, 31, 25, .94);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.25rem;
+      color: #fff;
+      z-index: 50;
+      border-top: 1px solid rgba(255, 255, 255, .1);
+    }
+
+    .progress-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--tomato);
+      transition: width .25s ease;
+    }
+
+    .ctrl-group { display: flex; align-items: center; gap: .5rem; }
+
+    .ctrl-btn {
+      background: rgba(255, 255, 255, .1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 8px;
+      padding: .42rem .85rem;
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s;
+    }
+
+    .ctrl-btn:hover:not(:disabled) { background: var(--moss); }
+    .ctrl-btn:disabled { opacity: .4; cursor: not-allowed; }
+    .counter { font-size: .82rem; font-weight: 600; color: rgba(255, 255, 255, .85); min-width: 72px; text-align: center; }
+
+    /* Links */
+    a.link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      background: var(--moss);
+      color: #fff;
+      text-decoration: none;
+      padding: .45rem .9rem;
+      border-radius: 999px;
+      font-size: .78rem;
+      font-weight: 600;
+      margin-top: .65rem;
+    }
+    a.link-pill:hover { background: var(--moss-dark); }
+
+    @media (max-width: 860px) {
+      .slide { padding: 1.25rem 1.2rem; height: calc(100vh - 5rem); }
+      .cover-meta, .grid-4, .grid-3, .grid-2, .flow { grid-template-columns: 1fr 1fr; }
+      .inst-label { display: none; }
+    }
+
+    @media (max-width: 560px) {
+      .cover-meta, .grid-4, .grid-3, .grid-2, .flow { grid-template-columns: 1fr; }
+      .logos-bar { flex-direction: column; }
+    }
+
+    @media print {
+      @page { size: A4 landscape; margin: 8mm; }
+      html, body { background: #fff; height: auto; }
+      .deck { display: block; height: auto; padding: 0; overflow: visible; }
+      .slide {
+        display: flex !important;
+        height: 190mm;
+        max-width: none;
+        box-shadow: none;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        page-break-after: always;
+        break-after: page;
+        margin-bottom: 6mm;
+      }
+      .controls { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" aria-live="polite">
+
+    <!-- SLIDE 1 : PAGE DE GARDE -->
+    <section class="slide cover active" data-title="Page de garde">
+      <div class="cover-accent"></div>
+      <div class="logos-bar">
+        <div class="logo-box">
+          <img src="./assets/ofppt-logo.png" alt="Logo OFPPT">
+        </div>
+        <div class="inst-label">
+          Office de la Formation Professionnelle<br>
+          et de la Promotion du Travail · SoliCode Tanger
+        </div>
+        <div class="logo-box">
+          <img src="./assets/solicode-logo.png" alt="Logo SoliCode Tanger">
+        </div>
+      </div>
+
+      <div class="cover-body">
+        <span class="pill">Projet Fil Rouge · Sprint 0</span>
+        <h1 class="cover-title">Plateforme de <span>partage de livres</span> entre étudiants</h1>
+        <p class="cover-sub">
+          Présentation complète des travaux du Sprint 0 : cadrage, Product Backlog,
+          analyse utilisateurs, modèle de données, conception UI/UX, maquette responsive,
+          socle technique Laravel / MySQL / PHPUnit, revue et rétrospective.
+        </p>
+      </div>
+
+      <div class="cover-meta">
+        <div class="meta-card">
+          <div class="label">Apprenant</div>
+          <div class="value">Tasnime Sahli</div>
+        </div>
+        <div class="meta-card">
+          <div class="label">Formateur / Product Owner</div>
+          <div class="value">ESSARRAJ Fouad</div>
+        </div>
+        <div class="meta-card">
+          <div class="label">Branche Git</div>
+          <div class="value">sprint-0</div>
+        </div>
+        <div class="meta-card">
+          <div class="label">Date</div>
+          <div class="value">21 décembre 2026</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 : SOMMAIRE & OBJECTIF DU SPRINT 0 -->
+    <section class="slide" data-title="Sommaire">
+      <div class="slide-header">
+        <div>
+          <p class="eyebrow">Vue d'ensemble</p>
+          <h2 class="slide-title">Plan de présentation & objectif du Sprint 0</h2>
+        </div>
+        <div class="mini-logos">
+          <img src="./assets/ofppt-logo.png" alt="OFPPT">
+          <img src="./assets/solicode-logo.png" alt="SoliCode">
+        </div>
+      </div>
+      <div class="slide-content">
+        <div class="card moss" style="margin-bottom:1rem;">
+          <h3>Objectif du Sprint 0</h3>
+          <p>Cadrer intégralement le projet fil rouge <strong>Plateforme de partage de livres entre étudiants</strong>, aligner tous les livrables de conception sur le besoin réel, installer et valider le socle technique Laravel / MySQL / PHPUnit, et préparer le Sprint 1.</p>
+        </div>
+        <div class="grid-4">
+          <div class="card">
+            <h3>01 · Cadrage & Backlog</h3>
+            <ul class="clean">
+              <li><code>README.md</code></li>
+              <li><code>note-cadrage.md</code></li>
+              <li><code>stack-technique.md</code></li>
+              <li><code>vision-produit.md</code></li>
+              <li><code>product-backlog.md</code></li>
+              <li><code>architecture/README.md</code></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>02 · Analyse & Maquette</h3>
+            <ul class="clean">
+              <li><code>empathie.md</code></li>
+              <li><code>personas.md</code></li>
+              <li><code>user-flow.md</code></li>
+              <li><code>ui-kit.md</code></li>
+              <li><code>maquettes/index.html</code></li>
+              <li>Copie miroir <code>maquette/</code></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>03 · Socle Laravel</h3>
+            <ul class="clean">
+              <li>Laravel 13 dans <code>src/</code></li>
+              <li><code>.env</code> & <code>.env.testing</code> (MySQL 8)</li>
+              <li>Route <code>/hello</code></li>
+              <li><code>HelloWorldController</code></li>
+              <li><code>hello.blade.php</code></li>
+              <li><code>HelloWorldTest.php</code></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>04 · Revue & Bilan</h3>
+            <ul class="clean">
+              <li><code>sprints/sprint.md</code></li>
+              <li><code>sprints/pv-review-0.md</code></li>
+              <li><code>sprints/retrospective-0.md</code></li>
+              <li><code>rapport/</code> (9 chapitres)</li>
+              <li><code>presentation/</code></li>
+              <li>Arbitrages Sprint 1</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Plateforme de partage de livres entre étudiants — Sprint 0</span>
+        <span>OFPPT · SoliCode Tanger</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 : PRÉSENTATION & OBJECTIFS -->
+    <section class="slide" data-title="Présentation et objectifs">
+      <div class="slide-header">
+        <div>
+          <p class="eyebrow">01 · Contexte</p>
+          <h2 class="slide-title">Présentation du projet & objectifs</h2>
+        </div>
+        <div class="mini-logos">
+          <img src="./assets/ofppt-logo.png" alt="OFPPT">
+          <img src="./assets/solicode-logo.png" alt="SoliCode">
+        </div>
+      </div>
+      <div class="slide-content">
+        <div class="grid-2" style="margin-bottom:1rem;">
+          <div class="card soft">
+            <h3>Problématique</h3>
+            <p>De nombreux étudiants conservent des livres scolaires ou universitaires déjà utilisés qui dorment sur leurs étagères, tandis que d'autres étudiants peinent à trouver les ouvrages nécessaires à leurs cours.</p>
+          </div>
+          <div class="card soft">
+            <h3>Réponse proposée</h3>
+            <p>Une plateforme web <strong>simple, pratique et accessible</strong> qui met en relation les étudiants pour donner une deuxième vie aux livres, sans transaction financière dans le MVP.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Faciliter l'accès</h3>
+            <p>Rendre les livres scolaires et universitaires facilement repérables par tous les étudiants.</p>
+          </div>
+          <div class="card">
+            <h3>Encourager le réemploi</h3>
+            <p>Favoriser le partage et la réutilisation des ouvrages déjà utilisés.</p>
+          </div>
+          <div class="card">
+            <h3>Publier & Rechercher</h3>
+            <p>Permettre de publier ses livres, rechercher par titre/auteur et consulter les détails.</p>
+          </div>
+          <div class="card">
+            <h3>Organiser par catégories</h3>
+            <p>Classer les livres selon leur domaine : Informatique, Mathématiques, Physique, Droit, Langues…</p>
+          </div>
+          <div class="card">
+            <h3>Mettre en relation</h3>
+            <p>Permettre d'envoyer une demande concernant un livre et de suivre son état.</p>
+          </div>
+          <div class="card">
+            <h3>4 piliers produit</h3>
+            <p><span class="badge">Réemploi</span> <span class="badge">Accessibilité</span> <span class="badge">Communauté</span> <span class="badge">Simplicité</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Sources : <code>docs/cadrage/note-cadrage.md</code> · <code>docs/produit/vision-produit.md</code></span>
+        <span>OFPPT · SoliCode Tanger</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 : PÉRIMÈTRE MVP -->
+    <section class="slide" data-title="Périmètre MVP">
+      <div class="slide-header">
+        <div>
+          <p class="eyebrow">01 · Cadrage</p>
+          <h2 class="slide-title">Périmètre du MVP (inclus vs exclu)</h2>
+        </div>
+        <div class="mini-logos">
+          <img src="./assets/ofppt-logo.png" alt="OFPPT">
+          <img src="./assets/solicode-logo.png" alt="SoliCode">
+        </div>
+      </div>
+      <div class="slide-content">
+        <div class="grid-2">
+          <div class="card" style="border-top:4px solid var(--moss);">
+            <h3>Inclus dans le MVP</h3>
+            <ul class="clean">
+              <li>Inscription, connexion et déconnexion (compte unique).</li>
+              <li>Catalogue public des livres disponibles.</li>
+              <li>Recherche par titre ou auteur et filtre par catégorie.</li>
+              <li>Page / fenêtre de détails d'un livre (état, description, auteur, image).</li>
+              <li>Publication, modification et suppression de ses propres livres.</li>
+              <li>Demande concernant un livre et suivi de son état.</li>
+              <li>Administration : gestion des utilisateurs, catégories et modération des publications non conformes.</li>
+            </ul>
+          </div>
+          <div class="card" style="border-top:4px solid var(--tomato);">
+            <h3>Exclu du MVP (hors périmètre)</h3>
+            <ul class="clean">
+              <li>Paiement en ligne, prix de vente et commission.</li>
+              <li>Livraison ou suivi logistique.</li>
+              <li>Messagerie instantanée (chat en temps réel).</li>
+              <li>Application mobile native (interface web responsive).</li>
+              <li>Système d'avis, de notation et recommandations automatiques.</li>
+              <li>Vérification automatique du statut étudiant.</li>
+            </ul>
+            <p style="margin-top:.75rem;"><strong>Réalignement effectué :</strong> suppression de toutes les mentions de « vente », « prix », « offre » ou « Relivre » présentes dans les anciens brouillons.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Source : <code>docs/cadrage/note-cadrage.md</code></span>
+        <span>OFPPT · SoliCode Tanger</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 : ACTEURS -->
+    <section class="slide" data-title="Acteurs du système">
+      <div class="slide-header">
+        <div>
+          <p class="eyebrow">01 · Acteurs</p>
+          <h2 class="slide-title">Acteurs du système et fonctionnalités</h2>
+        </div>
+        <div class="mini-logos">
+          <img src="./assets/ofppt-logo.png" alt="OFPPT">
+          <img src="./assets/solicode-logo.png" alt="SoliCode">
+        </div>
+      </div>
+      <div class="slide-content">
+        <div class="grid-2">
+          <div class="card">
+            <h3>A. Utilisateur (Étudiant)</h3>
+            <p style="margin-bottom:.5rem;">Possède <strong>un seul compte</strong> permettant de proposer ses livres et de consulter/demander ceux des autres étudiants.</p>
+            <ul class="clean">
+              <li>Créer un compte, se connecter et se déconnecter.</li>
+              <li>Consulter les livres disponibles et rechercher un livre.</li>
+              <li>Consulter les détails d'un livre.</li>
+              <li>Publier un livre (titre, auteur, catégorie, état, description, image).</li>
+              <li>Modifier et supprimer <strong>ses propres publications</strong>.</li>
+              <li>Effectuer une demande concernant un livre (hors ses propres livres).</li>
+              <li>Consulter ses demandes et leur état (<em>En attente, Acceptée, Refusée, Annulée</em>).</li>
+            </ul>
+          </div>
+          <div class="card soft">
+            <h3>B. Administrateur</h3>
+            <p style="margin-bottom:.5rem;">Assure la <strong>gestion globale</strong> et la qualité du contenu sur la plateforme.</p>
+            <ul class="clean">
+              <li>Gérer les utilisateurs (consultation et modération des comptes).</li>
+              <li>Ajouter de nouvelles catégories (ex. Informatique, Mathématiques).</li>
+              <li>Modifier les catégories existantes.</li>
+              <li>Supprimer des catégories (avec gestion des articles associés).</li>
+              <li>Consulter l'ensemble des publications.</li>
+              <li>Modérer (masquer / retirer) les publications non conformes.</li>
+            </ul>
+            <div style="margin-top:.9rem;">
+              <span class="badge">Contrôle d'accès par rôle & Policies Laravel</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Sources : <code>docs/cadrage/note-cadrage.md</code> · <code>scrum/product-backlog.md</code></span>
+        <span>OFPPT · SoliCode Tanger</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6 : PRODUCT BACKLOG -->
+    <section class="slide" data-title="Product Backlog">
+      <div class="slide-header">
+        <div>
+          <p class="eyebrow">01 · Scrum</p>
+          <h2 class="slide-title">Product Backlog initial — 5 Epics & 15 User Stories</h2>
+        </div>
+        <div class="mini-logos">
+          <img src="./assets/ofppt-logo.png" alt="OFPPT">
+          <img src="./assets/solicode-logo.png" alt="SoliCode">
+        </div>
+      </div>
+      <div class="slide-content">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Epic</th>
+              <th>User Stories</th>
+              <th>Priorités MoSCoW</th>
+              <th>Objectif</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>EP-01</strong> · Découverte</td>
+              <td>US-01 à US-04</td>
+              <td><span class="badge ok">Must</span></td>
+              <td>Consulter, rechercher, filtrer par catégorie, voir les détails</td>
+            </tr>
+            <tr>
+              <td><strong>EP-02</strong> · Comptes</td>
+              <td>US-05</td>
+              <td><span class="badge ok">Must</span></td>
+              <td>Créer un compte, se connecter / déconnecter (mot de passe haché)</td>
+            </tr>
+            <tr>
+              <td><strong>EP-03</strong> · Publications</td>
+              <td>US-06 à US-08, US-15</td>
+              <td><span class="badge ok">Must</span> / <span class="badge">Could</span></td>
+              <td>Publier, modifier/supprimer ses livres, ajouter une image facultative</td>
+            </tr>
+            <tr>
+              <td><strong>EP-04</strong> · Demandes</td>
+              <td>US-09 à US-11</td>
+              <td><span class="badge ok">Must</span> / <span class="badge warn">Should</span></td>
+              <td>Envoyer une demande, consulter son état, accepter / refuser</td>
+            </tr>
+            <tr>
+              <td><strong>EP-05</strong> · Administration</td>
+              <td>US-12 à US-14</td>
+              <td><span class="badge warn">Should</span> / <span class="badge">Could</span></td>
+              <td>Gérer catégories, modérer publications, gérer utilisateurs</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="grid-3" style="margin-top:.85rem;">
+          <div class="card soft"><p><strong>Total estimé :</strong> 58 Story Points initiaux (à affiner au Backlog Refinement).</p></div>
+          <div class="card soft"><p><strong>Règle clé :</strong> un étudiant ne peut pas demander son propre livre.</p></div>
+          <div class="card soft"><p><strong>Propriété :</strong> seul le propriétaire modifie ou supprime son article.</p></div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Source : <code>scrum/product-backlog.md</code></span>
+        <span>OFPPT · SoliCode Tanger</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7 : MODÈLE DE DONNÉES -->
+    <section class="slide" data-title="Modèle de données">
+      <div class="slide-header">
+        <div>
+          <p class="eyebrow">01 · Architecture de données</p>
+          <h2 class="slide-title">Modèle relationnel initial — 4 tables principales</h2>
+        </div>
+        <div class="mini-logos">
+          <img src="./assets/ofppt-logo.png" alt="OFPPT">
+          <img src="./assets/solicode-logo.png" alt="SoliCode">
+        </div>
+      </div>
+      <div class="slide-content">
+        <div class="grid-4">
+          <div class="card" style="border-top:4px solid var(--moss);">
+            <h3>Utilisateur</h3>
+            <ul class="clean">
+              <li><code>id</code> (PK)</li>
+              <li><code>nom</code></li>
+              <li><code>prenom</code></li>
+              <li><code>email</code> (UK)</li>
+              <li><code>mot_de_passe</code> (haché)</li>
+              <li><code>role</code> (etudiant/admin)</li>
+              <li><code>date_inscription</code></li>
+            </ul>
+          </div>
+          <div class="card" style="border-top:4px solid var(--tomato);">
+            <h3>Article</h3>
+            <ul class="clean">
+              <li><code>id</code> (PK)</li>
+              <li><code>titre</code></li>
+              <li><code>description</code></li>
+              <li><code>auteur</code></li>
+              <li><code>image</code> (facultatif)</li>
+              <li><code>etat</code>, <code>statut</code></li>
+              <li><code>date_publication</code></li>
+              <li><code>utilisateur_id</code> (FK)</li>
+              <li><code>categorie_id</code> (FK)</li>
+            </ul>
+          </div>
+          <div class="card" style="border-top:4px solid var(--moss);">
+            <h3>Categorie</h3>
+            <ul class="clean">
+              <li><code>id</code> (PK)</li>
+              <li><code>nom</code> (UK)</li>
+              <li><code>description</code></li>
+            </ul>
+            <p style="margin-top:.65rem;font-size:.77rem;">Exemples :<br>Informatique, Mathématiques, Physique, Droit, Langues</p>
+          </div>
+          <div class="card soft" style="border-top:4px solid #6b8e6b;">
+            <h3>Demande</h3>
+            <ul class="clean">
+              <li><code>id</code> (PK)</li>
+              <li><code>utilisateur_id</code> (FK)</li>
+              <li><code>article_id</code> (FK)</li>
+              <li><code>message</code></li>
+              <li><code>statut</code></li>
+              <li><code>date_demande</code></li>
+            </ul>
+            <p style="margin-top:.45rem;font-size:.74rem;"><em>4e table déduite du suivi des demandes (aucun prix).</em></p>
+          </div>
+        </div>
+        <div class="card" style="margin-top:.9rem; text-align:center; padding:.7rem;">
+          <p><strong>Relations :</strong>
+            <code>Utilisateur</code> 1—N <code>Article</code> &nbsp;|&nbsp;
+            <code>Categorie</code> 1—N <code>Article</code> &nbsp;|&nbsp;
+            <code>Utilisateur</code> 1—N <code>Demande</code> &nbsp;|&nbsp;
+            <code>Article</code> 1—N <code>Demande</code>
+          </p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Source : <code>docs/architecture/README.md</code></span>
+        <span>OFPPT · SoliCode Tanger</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8 : EMPATHIE & PERSONAS -->
+    <section class="slide" data-title="Empathie et personas">
+      <div class="slide-header">
+        <div>
+          <p class="eyebrow">02 · Analyse utilisateurs</p>
+          <h2 class="slide-title">Empathie & Personas de travail</h2>
+        </div>
+        <div class="mini-logos">
+          <img src="./assets/ofppt-logo.png" alt="OFPPT">
+          <img src="./assets/solicode-logo.png" alt="SoliCode">
+        </div>
+      </div>
+      <div class="slide-content">
+        <div class="grid-3">
+          <div class="card" style="border-top:4px solid var(--moss);">
+            <h3>Lina — Étudiante (recherche)</h3>
+            <p><strong>Objectif :</strong> trouver un livre de cours disponible sans parcourir plusieurs groupes.</p>
+            <ul class="clean">
+              <li>Consulte surtout sur mobile.</li>
+              <li>Recherche par titre, auteur ou catégorie.</li>
+              <li>Frustration : état flou ou disponibilité non mise à jour.</li>
+              <li>Besoin : détails complets et suivi de ses demandes.</li>
+            </ul>
+          </div>
+          <div class="card" style="border-top:4px solid var(--tomato);">
+            <h3>Yassine — Étudiant (partage)</h3>
+            <p><strong>Objectif :</strong> donner une deuxième vie aux livres qu'il n'utilise plus.</p>
+            <ul class="clean">
+              <li>Utilise un seul compte pour publier.</li>
+              <li>Ajoute l'état réel et éventuellement une photo.</li>
+              <li>Frustration : formulaires trop longs.</li>
+              <li>Besoin : modifier/supprimer ses publications facilement.</li>
+            </ul>
+          </div>
+          <div class="card soft" style="border-top:4px solid var(--moss);">
+            <h3>Samira — Administratrice</h3>
+            <p><strong>Objectif :</strong> maintenir un catalogue organisé et conforme.</p>
+            <ul class="clean">
+              <li>Gère les utilisateurs et les catégories.</li>
+              <li>Consulte les publications.</li>
+              <li>Frustration : catégories en doublon ou annonces hors sujet.</li>
+              <li>Besoin : espace d'administration protégé et clair.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card" style="margin-top:.9rem; padding:.75rem 1rem;">
+          <p><strong>Note méthodologique :</strong> ces personas et hypothèses d'empathie sont des profils de conception initiaux à confronter à des retours réels d'étudiants pendant la suite du projet.</p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Sources : <code>docs/analyse/empathie.md</code> · <code>docs/analyse/personas.md</code></span>
+        <span>OFPPT · SoliCode Tanger</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9 : USER FLOW -->
+    <section class="slide" data-title="User Flow">
+      <div class="slide-header">
+        <div>
+          <p class="eyebrow">02 · Conception fonctionnelle</p>
+          <h2 class="slide-title">User Flow — Parcours principal de partage</h2>
+        </div>
+        <div class="mini-logos">
+          <img src="./assets/ofppt-logo.png" alt="OFPPT">
+          <img src="./assets/solicode-logo.png" alt="SoliCode">
+        </div>
+      </div>
+      <div class="slide-content">
+        <div class="flow">
+          <div class="flow-step">
+            <div class="num">01</div>
+            <div class="name">Découvrir</div>
+            <div class="desc">Accueil, recherche titre/auteur et filtres par catégorie.</div>
+          </div>
+          <div class="flow-step">
+            <div class="num">02</div>
+            <div class="name">Consulter</div>
+            <div class="desc">Détails du livre : auteur, description, état, disponibilité.</div>
+          </div>
+          <div class="flow-step accent">
+            <div class="num">03</div>
+            <div class="name">Vérifier</div>
+            <div class="desc">Connexion requise et interdiction de demander son propre livre.</div>
+          </div>
+          <div class="flow-step">
+            <div class="num">04</div>
+            <div class="name">Demander</div>
+            <div class="desc">Envoi d'une demande avec message facultatif (<em>En attente</em>).</div>
+          </div>
+          <div class="flow-step accent">
+            <div class="num">05</div>
+            <div class="name">Traiter & Suivre</div>
+            <div class="desc">Acceptation ou refus par le propriétaire · suivi dans <em>Mes demandes</em>.</div>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:1rem;">
+          <div class="card soft">
+            <h3>Parcours publication (Étudiant)</h3>
+            <p>Bouton <strong>« Publier un livre »</strong> → titre, auteur, catégorie, état, description, image facultative → publication visible dans le catalogue → gestion depuis <em>Mes publications</em> (modifier / supprimer).</p>
+          </div>
+          <div class="card soft">
+            <h3>Parcours administration (Admin)</h3>
+            <p>Espace protégé pour <strong>gérer les utilisateurs</strong>, <strong>ajouter / modifier / supprimer des catégories</strong> et <strong>masquer ou modérer les publications non conformes</strong>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Source : <code>docs/conception/user-flow.md</code></span>
+        <span>OFPPT · SoliCode Tanger</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10 : UI KIT -->
+    <section class="slide" data-title="UI Kit">
+      <div class="slide-header">
+        <div>
+          <p class="eyebrow">02 · Design System</p>
+          <h2 class="slide-title">UI Kit — Identité visuelle & composants</h2>
+        </div>
+        <div class="mini-logos">
+          <img src="./assets/ofppt-logo.png" alt="OFPPT">
+          <img src="./assets/solicode-logo.png" alt="SoliCode">
+        </div>
+      </div>
+      <div class="slide-content">
+        <div class="grid-3" style="grid-template-columns: repeat(6, 1fr); gap:.65rem; margin-bottom:1rem;">
+          <div class="swatch"><div class="color" style="background:#f6f5f0;border-bottom:1px solid #e4e3dc;"></div><div class="info"><strong>paper</strong><span>#F6F5F0</span></div></div>
+          <div class="swatch"><div class="color" style="background:#202820;"></div><div class="info"><strong>ink</strong><span>#202820</span></div></div>
+          <div class="swatch"><div class="color" style="background:#365a43;"></div><div class="info"><strong>moss</strong><span>#365A43</span></div></div>
+          <div class="swatch"><div class="color" style="background:#e5ecd9;"></div><div class="info"><strong>limewash</strong><span>#E5ECD9</span></div></div>
+          <div class="swatch"><div class="color" style="background:#d66043;"></div><div class="info"><strong>tomato</strong><span>#D66043</span></div></div>
+          <div class="swatch"><div class="color" style="background:#e4e3dc;"></div><div class="info"><strong>line</strong><span>#E4E3DC</span></div></div>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Typographie</h3>
+            <p class="font-display" style="font-size:1.35rem;color:var(--ink);margin-bottom:.35rem;">Fraunces — Titres</p>
+            <p style="font-size:.9rem;color:var(--ink);">DM Sans — Navigation, boutons & lecture</p>
+          </div>
+          <div class="card">
+            <h3>Composants conçus</h3>
+            <ul class="clean">
+              <li>Navbar sticky responsive + tooltip accessible.</li>
+              <li>Recherche + filtres en pilule + tri.</li>
+              <li>Cartes livre (ratio 4:3, état, badge <em>Disponible</em>).</li>
+              <li>Dialogues natifs <code>&lt;dialog&gt;</code>.</li>
+            </ul>
+          </div>
+          <div class="card soft">
+            <h3>Accessibilité & Responsive</h3>
+            <ul class="clean">
+              <li>Grille 1 col (mobile) → 2 col → 4 col.</li>
+              <li>Statuts toujours textuels (pas que par couleur).</li>
+              <li>Labels associés, focus visible, <code>prefers-reduced-motion</code>.</li>
+              <li>Sans défilement horizontal dès 320px.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Source : <code>docs/conception/ui-kit.md</code></span>
+        <span>OFPPT · SoliCode Tanger</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 11 : MAQUETTE RESPONSIVE -->
+    <section class="slide" data-title="Maquette HTML responsive">
+      <div class="slide-header">
+        <div>
+          <p class="eyebrow">02 · Prototype interactif</p>
+          <h2 class="slide-title">Maquette HTML responsive — Catalogue & interactions</h2>
+        </div>
+        <div class="mini-logos">
+          <img src="./assets/ofppt-logo.png" alt="OFPPT">
+          <img src="./assets/solicode-logo.png" alt="SoliCode">
+        </div>
+      </div>
+      <div class="slide-content">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Fonctionnalités interactives simulées</h3>
+            <ul class="clean">
+              <li>Recherche instantanée par titre, auteur ou catégorie.</li>
+              <li>Filtres rapides par catégorie (<em>Tout voir, Informatique, Mathématiques, Droit, Langues, Physique</em>).</li>
+              <li>Tri par plus récents, titre (A–Z) et meilleur état.</li>
+              <li>État vide avec bouton <em>« Effacer les filtres »</em>.</li>
+              <li>Modale <strong>« Voir détails »</strong> complète pour chaque livre.</li>
+              <li>Modale <strong>« Demander ce livre »</strong> (message facultatif, aucun prix).</li>
+              <li>Modale <strong>« Publier un livre »</strong> (titre, auteur, catégorie, état, description).</li>
+              <li>Modale <strong>« Se connecter »</strong> et bouton favoris.</li>
+            </ul>
+            <a class="link-pill" href="../docs/conception/maquettes/index.html" target="_blank">Ouvrir la maquette interactive →</a>
+          </div>
+          <div class="card soft">
+            <h3>Structure des livrables de conception</h3>
+            <table class="tbl" style="margin-top:.35rem;">
+              <thead><tr><th>Fichier</th><th>Rôle</th></tr></thead>
+              <tbody>
+                <tr><td><code>docs/conception/maquettes/index.html</code></td><td>Maquette principale Sprint 0</td></tr>
+                <tr><td><code>docs/conception/ui-kit.md</code></td><td>Guide de style & composants</td></tr>
+                <tr><td><code>docs/conception/user-flow.md</code></td><td>Parcours & diagramme Mermaid</td></tr>
+                <tr><td><code>maquette/index.html</code></td><td>Copie miroir synchronisée</td></tr>
+              </tbody>
+            </table>
+            <p style="margin-top:.75rem;">Technologies du prototype : <strong>HTML5</strong>, <strong>Tailwind CSS</strong>, icônes <strong>Lucide</strong>, JavaScript natif (0 dépendance serveur).</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Maquette : <code>docs/conception/maquettes/index.html</code></span>
+        <span>OFPPT · SoliCode Tanger</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 12 : SOCLE LARAVEL, MYSQL & PHPUNIT -->
+    <section class="slide" data-title="Socle Laravel et test PHPUnit">
+      <div class="slide-header">
+        <div>
+          <p class="eyebrow">03 · Socle technique</p>
+          <h2 class="slide-title">Laravel 13, MySQL 8, route <code>/hello</code> & PHPUnit</h2>
+        </div>
+        <div class="mini-logos">
+          <img src="./assets/ofppt-logo.png" alt="OFPPT">
+          <img src="./assets/solicode-logo.png" alt="SoliCode">
+        </div>
+      </div>
+      <div class="slide-content">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Mise en place réalisée</h3>
+            <ul class="clean">
+              <li><strong>PHP 8.3.33</strong> & <strong>Composer 2.10.3</strong> vérifiés.</li>
+              <li><strong>Laravel 13</strong> (<code>v13.11.0</code>, framework <code>v13.48.0</code>) installé dans <code>src/</code>.</li>
+              <li><strong>MySQL 8.0</strong> (service actif) configuré dans :
+                <ul>
+                  <li><code>.env</code> → <code>DB_DATABASE=partage_livres</code></li>
+                  <li><code>.env.testing</code> → <code>DB_DATABASE=partage_livres_test</code></li>
+                </ul>
+              </li>
+              <li><code>phpunit.xml</code> adapté pour laisser <code>.env.testing</code> définir la base MySQL.</li>
+              <li>Route <code>GET /hello</code> → <code>HelloWorldController@index</code> → <code>hello.blade.php</code>.</li>
+            </ul>
+          </div>
+          <div class="card soft">
+            <h3>Résultat du test automatisé</h3>
+            <p><span class="badge ok">✓ VALIDÉ</span> &nbsp; <code>tests/Feature/HelloWorldTest.php</code></p>
+            <pre class="code-box">php artisan test --filter=HelloWorldTest
+
+{"tool":"phpunit","result":"passed",
+ "tests":1,"passed":1,"assertions":4,
+ "duration_ms":514}</pre>
+            <p style="margin-top:.6rem;font-size:.79rem;">Vérifications testées : code HTTP <strong>200</strong>, vue <code>hello</code>, texte <em>« Hello World »</em> et titre <em>« Plateforme de partage de livres entre étudiants »</em>.</p>
+            <p style="margin-top:.45rem;font-size:.77rem;"><strong>À noter :</strong> renseigner <code>DB_PASSWORD</code> localement dans <code>.env</code> et <code>.env.testing</code> pour les migrations du Sprint 1.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Stack : PHP 8.3 · Laravel 13 · MySQL 8 · Blade · PHPUnit 12.5</span>
+        <span>OFPPT · SoliCode Tanger</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 13 : REVUE & RÉTROSPECTIVE -->
+    <section class="slide" data-title="Revue et rétrospective">
+      <div class="slide-header">
+        <div>
+          <p class="eyebrow">04 · Cérémonies Scrum</p>
+          <h2 class="slide-title">Revue, rétrospective & points à arbitrer</h2>
+        </div>
+        <div class="mini-logos">
+          <img src="./assets/ofppt-logo.png" alt="OFPPT">
+          <img src="./assets/solicode-logo.png" alt="SoliCode">
+        </div>
+      </div>
+      <div class="slide-content">
+        <div class="grid-3">
+          <div class="card" style="border-top:4px solid var(--moss);">
+            <h3>Ce qui a bien fonctionné</h3>
+            <ul class="clean">
+              <li>Réalignement complet de 100 % des fichiers sur le partage de livres entre étudiants.</li>
+              <li>Modèle relationnel clair à 4 tables (<code>Utilisateur</code>, <code>Article</code>, <code>Categorie</code>, <code>Demande</code>).</li>
+              <li>Maquette HTML responsive interactive et fidèle à l'UI Kit.</li>
+              <li>Socle Laravel 13, route <code>/hello</code> et test <code>HelloWorldTest.php</code> au vert.</li>
+            </ul>
+          </div>
+          <div class="card" style="border-top:4px solid var(--tomato);">
+            <h3>Points à améliorer</h3>
+            <ul class="clean">
+              <li>Les fichiers d'origine mélangeaient deux sujets : un audit complet a été nécessaire.</li>
+              <li>Emplacement initial de la maquette harmonisé vers <code>docs/conception/maquettes/</code>.</li>
+              <li>Mot de passe <code>root</code> MySQL local requis pour lancer les migrations métier.</li>
+              <li>Suivi strict de la présence du dossier <code>src/</code> dans le dépôt Git.</li>
+            </ul>
+          </div>
+          <div class="card soft" style="border-top:4px solid #6b8e6b;">
+            <h3>Décisions attendues (PO)</h3>
+            <ul class="clean">
+              <li>Don, prêt, ou choix laissé au propriétaire ?</li>
+              <li>Nom définitif de la plateforme.</li>
+              <li>Email institutionnel requis ou inscription libre ?</li>
+              <li>Données de contact partagées après acceptation.</li>
+              <li>Gestion de plusieurs demandes sur un même livre.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Sources : <code>sprints/pv-review-0.md</code> · <code>sprints/retrospective-0.md</code></span>
+        <span>OFPPT · SoliCode Tanger</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 14 : BILAN & PROCHAINES ÉTAPES -->
+    <section class="slide" data-title="Bilan et prochaines étapes">
+      <div class="slide-header">
+        <div>
+          <p class="eyebrow">Conclusion</p>
+          <h2 class="slide-title">Bilan du Sprint 0 & feuille de route</h2>
+        </div>
+        <div class="mini-logos">
+          <img src="./assets/ofppt-logo.png" alt="OFPPT">
+          <img src="./assets/solicode-logo.png" alt="SoliCode">
+        </div>
+      </div>
+      <div class="slide-content">
+        <div class="grid-2" style="margin-bottom:1rem;">
+          <div class="card">
+            <h3>Livrables Sprint 0 — Checklist</h3>
+            <ul class="clean">
+              <li><span class="badge ok">✓</span> Dépôt Git (<code>sprint-0</code>), <code>README.md</code>, cadrage & vision produit.</li>
+              <li><span class="badge ok">✓</span> <code>scrum/product-backlog.md</code> (5 Epics, 15 US, 4 tables).</li>
+              <li><span class="badge ok">✓</span> <code>empathie.md</code>, <code>personas.md</code>, <code>user-flow.md</code>, <code>ui-kit.md</code>.</li>
+              <li><span class="badge ok">✓</span> Maquette HTML responsive (<code>docs/conception/maquettes/index.html</code>).</li>
+              <li><span class="badge ok">✓</span> Socle Laravel 13, <code>/hello</code> & <code>HelloWorldTest.php</code> validé.</li>
+              <li><span class="badge ok">✓</span> <code>pv-review-0.md</code> & <code>retrospective-0.md</code>.</li>
+            </ul>
+          </div>
+          <div class="card moss">
+            <h3>Prochaines étapes</h3>
+            <ul class="clean">
+              <li><strong>Sprint 1 :</strong> migrations & modèles Eloquent (<code>Utilisateur</code>, <code>Categorie</code>, <code>Article</code>, <code>Demande</code>), authentification étudiant, catalogue public, recherche et filtres par catégorie.</li>
+              <li><strong>Sprint 2 :</strong> publication / modification / suppression de ses livres, gestion et suivi des demandes, espace d'administration (utilisateurs, catégories, modération).</li>
+            </ul>
+            <p style="margin-top:1.1rem;font-size:1.1rem;font-family:'Fraunces',serif;">Merci pour votre attention !<br><span style="font-size:.86rem;font-family:'DM Sans',sans-serif;opacity:.85;">Questions & validation du Product Owner</span></p>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:1.25rem;font-size:.82rem;color:var(--muted);">
+          <span><strong>Apprenant :</strong> Tasnime Sahli</span>
+          <span>•</span>
+          <span><strong>Formateur :</strong> ESSARRAJ Fouad</span>
+          <span>•</span>
+          <span><strong>OFPPT — SoliCode Tanger</strong></span>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Fin de la présentation — Utilisez ← → pour naviguer</span>
+        <span>OFPPT · SoliCode Tanger</span>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="controls" aria-label="Contrôles de la présentation">
+    <div class="progress-bar" id="progress-bar"></div>
+    <div class="ctrl-group">
+      <button class="ctrl-btn" id="prev-btn" type="button">← Précédent</button>
+      <span class="counter" id="slide-counter">1 / 14</span>
+      <button class="ctrl-btn" id="next-btn" type="button">Suivant →</button>
+    </div>
+    <div class="ctrl-group">
+      <span id="slide-name" style="font-size:.78rem;color:rgba(255,255,255,.7);display:none;"></span>
+      <button class="ctrl-btn" id="fullscreen-btn" type="button">Plein écran</button>
+      <button class="ctrl-btn" id="print-btn" type="button">Imprimer / PDF</button>
+    </div>
+  </nav>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const counter = document.getElementById('slide-counter');
+    const progressBar = document.getElementById('progress-bar');
+    const slideName = document.getElementById('slide-name');
+    let current = 0;
+
+    function showSlide(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      progressBar.style.width = `${((current + 1) / slides.length) * 100}%`;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+      slideName.textContent = slides[current].dataset.title || '';
+      window.location.hash = `slide-${current + 1}`;
+    }
+
+    prevBtn.addEventListener('click', () => showSlide(current - 1));
+    nextBtn.addEventListener('click', () => showSlide(current + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        showSlide(current + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        showSlide(current - 1);
+      } else if (e.key === 'Home') {
+        showSlide(0);
+      } else if (e.key === 'End') {
+        showSlide(slides.length - 1);
+      }
+    });
+
+    document.getElementById('fullscreen-btn').addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    });
+
+    document.getElementById('print-btn').addEventListener('click', () => window.print());
+
+    const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+    showSlide(hashMatch ? Number(hashMatch[1]) - 1 : 0);
+  </script>
+</body>
+</html>

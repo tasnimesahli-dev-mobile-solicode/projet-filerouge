@@ -53,10 +53,10 @@ Le Sprint 0 est considéré comme terminé lorsque :
 - [x] Les documents d'empathie, personas, user flow et UI kit sont rédigés.
 - [x] La maquette HTML responsive est réalisée dans `docs/conception/maquettes/index.html`.
 - [x] Le modèle de données initial (`Utilisateur`, `Article`, `Categorie`, `Demande`) est documenté dans `docs/architecture/README.md`.
-- [ ] Laravel est installé dans `src/`.
-- [ ] Les deux configurations MySQL (`.env` et `.env.testing`) sont en place.
-- [ ] La route `/hello` (`HelloWorldController`, `hello.blade.php`) fonctionne.
-- [ ] `HelloWorldTest.php` passe au vert avec `php artisan test`.
+- [x] Laravel est installé dans `src/`.
+- [x] Les deux configurations MySQL (`.env` et `.env.testing`) sont en place.
+- [x] La route `/hello` (`HelloWorldController`, `hello.blade.php`) fonctionne.
+- [x] `HelloWorldTest.php` passe au vert avec `php artisan test`.
 - [x] `sprints/pv-review-0.md` et `sprints/retrospective-0.md` sont rédigés.
 
 ## 4. Validation du Sprint 0

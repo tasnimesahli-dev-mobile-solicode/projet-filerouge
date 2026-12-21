@@ -40,10 +40,10 @@ La plateforme vise à mettre en relation les étudiants qui possèdent des livre
 
 | Livrable | Description | Statut |
 |---|---|---|
-| Installation Laravel (`src/`) | Projet Laravel 13 installé via Composer dans `src/`. | En cours de vérification |
-| Configuration MySQL (`.env` / `.env.testing`) | Deux environnements MySQL configurés (`partage_livres` et `partage_livres_test`). | Configuré (identifiants locaux à renseigner si requis) |
-| Route `/hello` | `HelloWorldController` et vue `resources/views/hello.blade.php`. | En cours de vérification |
-| Test PHPUnit | `tests/Feature/HelloWorldTest.php` exécuté avec `php artisan test`. | En cours de vérification |
+| Installation Laravel (`src/`) | Projet Laravel 13 (`v13.11.0`, framework `v13.48.0`) installé via Composer dans `src/`. | Réalisé |
+| Configuration MySQL (`.env` / `.env.testing`) | Deux environnements MySQL configurés (`partage_livres` et `partage_livres_test`). | Configuré (`DB_PASSWORD` local à renseigner) |
+| Route `/hello` | `HelloWorldController`, vue `resources/views/hello.blade.php` et route nommée `hello`. | Réalisé |
+| Test PHPUnit | `tests/Feature/HelloWorldTest.php` exécuté avec `php artisan test --filter=HelloWorldTest` : **1 passed, 4 assertions (514 ms)**. | Validé |
 
 ## 3. Points de vigilance et décisions attendues
 

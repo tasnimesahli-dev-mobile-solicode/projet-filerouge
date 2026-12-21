@@ -1,54 +1,71 @@
-# Présentation du produit
+# Présentation du produit & bilan du Sprint 0
 
-Support de présentation du projet **Plateforme de partage de livres entre étudiants**.
+<div align="center">
+
+| ![Logo OFPPT](./assets/ofppt-logo.png) | **OFPPT — Centre SoliCode Tanger** | ![Logo SoliCode](./assets/solicode-logo.png) |
+|:---:|:---:|:---:|
+
+## Plateforme de partage de livres entre étudiants
+### Projet Fil Rouge — Présentation Produit & Sprint 0
+
+| Information | Détail |
+|---|---|
+| **Apprenant** | Tasnime Sahli |
+| **Formateur / Product Owner** | ESSARRAJ Fouad |
+| **Branche Git** | `sprint-0` |
+| **Date** | 21 décembre 2026 |
+| **Diaporama interactif** | [Ouvrir `index.html`](./index.html) |
+
+</div>
+
+---
 
 ## Diapositive 1 — Partage de livres entre étudiants
 
-Une plateforme web pour mettre en relation les étudiants qui possèdent des livres scolaires ou universitaires avec ceux qui souhaitent en obtenir.
+Une plateforme web destinée aux étudiants pour mettre en relation ceux qui possèdent des livres scolaires ou universitaires déjà utilisés avec ceux qui souhaitent en obtenir.
 
-## Diapositive 2 — Constat
+## Diapositive 2 — Constat & Problématique
 
-* Des étudiants possèdent des livres scolaires ou universitaires déjà utilisés qui restent inutilisés.
+* Des étudiants conservent des livres scolaires ou universitaires qu'ils n'utilisent plus.
 * D'autres étudiants recherchent ces mêmes ouvrages pour leurs cours.
 * Les offres et demandes sont dispersées et difficiles à suivre.
 
-## Diapositive 3 — Problématique
+**Problématique :** Comment faciliter le partage et la réutilisation des livres entre étudiants grâce à une plateforme simple, pratique et réalisable dans le cadre d'un projet de formation ?
 
-Comment faciliter le partage et la réutilisation des livres entre étudiants grâce à une plateforme simple, pratique et réalisable dans le cadre d'un projet de formation ?
+## Diapositive 3 — Acteurs du système
 
-## Diapositive 4 — Acteurs du système
+* **Utilisateur (Étudiant)** — compte unique : créer un compte, se connecter/déconnecter, consulter les livres disponibles, rechercher un livre, consulter les détails, publier un livre, modifier et supprimer ses propres publications, effectuer une demande et consulter ses demandes et leur état.
+* **Administrateur** : gérer les utilisateurs, ajouter/modifier/supprimer les catégories, consulter les publications et modérer les publications non conformes.
 
-* **Utilisateur (Étudiant)** : un seul compte pour publier ses propres livres, modifier/supprimer ses publications, rechercher des livres, effectuer une demande et suivre son état.
-* **Administrateur** : gérer les utilisateurs, ajouter/modifier/supprimer les catégories, consulter et modérer les publications non conformes.
-
-## Diapositive 5 — Objectifs du projet
+## Diapositive 4 — Objectifs du projet
 
 * Faciliter l'accès aux livres scolaires et universitaires.
 * Encourager le partage et la réutilisation des livres.
-* Publier, rechercher et organiser les livres par catégories.
+* Permettre de publier, rechercher et consulter les livres par catégories.
 * Faciliter la mise en relation et le suivi des demandes entre étudiants.
 
-## Diapositive 6 — Parcours principal
+## Diapositive 5 — Périmètre du MVP
 
-1. L'étudiant consulte le catalogue des livres disponibles.
-2. Il recherche par titre/auteur ou filtre par catégorie.
-3. Il consulte les détails d'un livre (état, description, auteur).
-4. Il se connecte et envoie une demande au propriétaire.
-5. Le propriétaire accepte ou refuse la demande ; l'étudiant suit son état dans « Mes demandes ».
+* **Inclus :** comptes étudiants, catalogue public, recherche et catégories, gestion de ses publications, demandes et suivi de leur état, administration des utilisateurs/catégories et modération.
+* **Exclu :** paiement, prix de vente, livraison, messagerie instantanée et application mobile native.
 
-## Diapositive 7 — Périmètre du MVP
-
-Comptes étudiants, catalogue public, recherche et catégories, gestion de ses publications, demandes et suivi de leur état, administration des utilisateurs/catégories et modération.
-
-Paiement, prix de vente, livraison, messagerie instantanée et application mobile native sont hors périmètre.
-
-## Diapositive 8 — Modèle de données (4 tables)
+## Diapositive 6 — Modèle de données (4 tables principales)
 
 * `Utilisateur` (`id`, `nom`, `prenom`, `email`, `mot_de_passe`, `role`, `date_inscription`)
 * `Article` (`id`, `titre`, `description`, `auteur`, `image`, `etat`, `date_publication`, `statut`, `utilisateur_id`, `categorie_id`)
 * `Categorie` (`id`, `nom`, `description`)
 * `Demande` (`id`, `utilisateur_id`, `article_id`, `message`, `statut`, `date_demande`)
 
-## Diapositive 9 — Sprint 0 & Suite du projet
+## Diapositive 7 — Tout ce qui a été réalisé dans le Sprint 0
 
-Le Sprint 0 livre le cadrage, l'analyse, la maquette responsive et le socle Laravel / MySQL / PHPUnit (`/hello`). Les sprints suivants développeront progressivement les fonctionnalités du MVP selon les priorités du Product Backlog.
+1. **Cadrage & Backlog :** `README.md`, `docs/cadrage/note-cadrage.md`, `docs/cadrage/stack-technique.md`, `docs/produit/vision-produit.md`, `docs/architecture/README.md`, `scrum/product-backlog.md` (5 Epics, 15 User Stories, 58 SP).
+2. **Analyse & Conception :** `docs/analyse/empathie.md`, `docs/analyse/personas.md` (Lina, Yassine, Samira), `docs/conception/user-flow.md`, `docs/conception/ui-kit.md`.
+3. **Maquette HTML responsive :** `docs/conception/maquettes/index.html` (catalogue, recherche, filtres par catégorie, tri, détails, demande, publication, connexion) + miroir dans `maquette/`.
+4. **Socle technique :** Laravel 13 dans `src/`, configuration MySQL (`.env` et `.env.testing`), route `/hello` (`HelloWorldController` + `hello.blade.php`), test PHPUnit `HelloWorldTest.php` (**1 passed, 4 assertions, 514 ms**).
+5. **Revue, rétrospective & supports :** `sprints/sprint.md`, `sprints/pv-review-0.md`, `sprints/retrospective-0.md`, `rapport/` (9 chapitres) et `presentation/index.html` (diaporama avec logos OFPPT & SoliCode).
+
+## Diapositive 8 — Décisions ouvertes & suite du projet
+
+* **À valider avec le Product Owner :** don/prêt, nom définitif, email institutionnel, contact après acceptation, gestion des demandes concurrentes.
+* **Sprint 1 :** migrations et modèles Eloquent, authentification étudiant, catalogue public, recherche et filtres par catégorie.
+* **Sprint 2 :** CRUD publications propriétaire, gestion/suivi des demandes et espace d'administration.
