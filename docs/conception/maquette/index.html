@@ -3,28 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f5f0">
-  <title>PartageLivres — Plateforme de partage de livres entre étudiants</title>
-  <meta name="description" content="Partagez vos livres scolaires et universitaires entre étudiants. Publiez vos ouvrages, recherchez par catégorie et envoyez une demande.">
+  <meta name="theme-color" content="#F7F8F5">
+  <title>ReBook — Achat, vente et échange de livres entre étudiants au Maroc</title>
+  <meta name="description" content="ReBook met en relation les étudiants partout au Maroc pour acheter, vendre et échanger des livres scolaires et universitaires par filière et par ville.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            paper: '#f6f5f0',
-            ink: '#202820',
-            moss: '#365a43',
-            limewash: '#e5ecd9',
-            tomato: '#d66043',
-            line: '#e4e3dc'
+            forest: '#183D32',
+            'forest-dark': '#122E26',
+            lime: '#C7F36B',
+            'lime-dark': '#B6E653',
+            surface: '#F7F8F5',
+            charcoal: '#252A27',
+            muted: '#747B76',
+            field: '#DDE2DD',
+            borderline: '#E5E9E5',
+            sand: '#EFE8D6',
+            danger: '#D94F4F',
+            success: '#27845A'
           },
           fontFamily: {
-            sans: ['DM Sans', 'sans-serif'],
-            display: ['Fraunces', 'serif']
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          maxWidth: {
+            container: '1200px'
           }
         }
       }
@@ -33,503 +41,1662 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     :root { color-scheme: light; }
-    body { font-family: 'DM Sans', sans-serif; background: #f6f5f0; color: #202820; }
-    .font-display { font-family: 'Fraunces', serif; }
-    .paper-grid {
-      background-image: linear-gradient(rgba(54, 90, 67, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(54, 90, 67, .035) 1px, transparent 1px);
-      background-size: 24px 24px;
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #F7F8F5;
+      color: #252A27;
     }
-    .hs-tooltip-content { left: 50%; top: calc(100% + .5rem); transform: translate(-50%, -2px); transition: opacity .15s ease, transform .15s ease, visibility .15s ease; }
-    .hs-tooltip:hover .hs-tooltip-content, .hs-tooltip:focus-within .hs-tooltip-content { visibility: visible; opacity: 1; transform: translate(-50%, 0); }
-    dialog::backdrop { background: rgba(25, 34, 27, .48); backdrop-filter: blur(3px); }
-    dialog[open] { animation: arrive .18s ease-out; }
-    @keyframes arrive { from { opacity: 0; transform: translateY(8px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; } }
+    .rebook-grid-bg {
+      background-image:
+        linear-gradient(rgba(24, 61, 50, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(24, 61, 50, 0.035) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    /* Compatibilité Preline UI (hs-collapse, hs-tooltip, hs-overlay, hs-tab) avec Tailwind Play CDN */
+    .hs-collapse.open { display: block !important; }
+    @media (min-width: 768px) {
+      #catalog-filters-panel {
+        display: block !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+    }
+    .hs-collapse-toggle.open .icon-menu { display: none; }
+    .hs-collapse-toggle:not(.open) .icon-close { display: none; }
+    .hs-tooltip { position: relative; display: inline-block; }
+    .hs-tooltip-content {
+      left: 50%;
+      top: calc(100% + 0.5rem);
+      transform: translate(-50%, -2px);
+      transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+    }
+    .hs-tooltip:hover .hs-tooltip-content,
+    .hs-tooltip:focus-within .hs-tooltip-content,
+    .hs-tooltip.show .hs-tooltip-content {
+      visibility: visible;
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    .hs-overlay {
+      background-color: rgba(24, 61, 50, 0.45);
+      backdrop-filter: blur(3px);
+    }
+    .hs-overlay.open {
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+    }
+    .hs-overlay.open .hs-overlay-panel {
+      opacity: 1 !important;
+      transform: translateY(0) scale(1) !important;
+    }
+    .hs-overlay-panel {
+      opacity: 0;
+      transform: translateY(10px) scale(0.99);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    [data-hs-tab].active {
+      background-color: #183D32;
+      color: #FFFFFF;
+      border-color: #183D32;
+    }
+    select.rebook-select {
+      padding-top: 0;
+      padding-bottom: 0;
+      padding-right: 0.75rem;
+      line-height: 44px;
+    }
+    /* Cacher la scrollbar native des filtres horizontaux sur mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
   </style>
 </head>
 <body class="min-h-screen antialiased">
-  <div class="border-b border-ink/10 bg-moss px-4 py-2 text-center text-xs font-medium tracking-wide text-white sm:text-sm">
-    Donnez une deuxième vie à vos livres scolaires et universitaires.
-    <a href="#catalogue" class="ml-1 underline decoration-white/50 underline-offset-4">Explorer le catalogue</a>
+
+  <!-- Bandeau d'annonce -->
+  <div class="bg-forest px-4 py-2 text-center text-xs font-medium text-white sm:text-[13px]">
+    <span>Donnez une deuxième vie à vos livres scolaires et universitaires partout au Maroc.</span>
+    <a href="#catalogue" class="ml-1.5 font-semibold text-lime underline decoration-lime/60 underline-offset-4 transition hover:text-white">Explorer le catalogue</a>
   </div>
 
-  <header class="sticky top-0 z-30 border-b border-line bg-paper/95 backdrop-blur">
-    <div class="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-7">
-      <a href="#accueil" class="flex shrink-0 items-center gap-2.5" aria-label="PartageLivres, accueil">
-        <span class="grid h-9 w-9 place-items-center rounded-full bg-moss text-white"><i data-lucide="book-open" class="h-[18px] w-[18px]"></i></span>
-        <span class="font-display text-[22px] font-semibold leading-none tracking-tight sm:text-[24px]">partagelivres<span class="text-tomato">.</span></span>
-      </a>
-      <nav class="hidden items-center gap-7 text-sm font-medium text-ink/70 md:flex" aria-label="Navigation principale">
-        <a class="transition hover:text-moss" href="#catalogue">Les livres</a>
-        <a class="transition hover:text-moss" href="#comment-ca-marche">Comment ça marche</a>
-      </nav>
-      <div class="flex shrink-0 items-center gap-2 sm:gap-3">
-        <button id="open-publish" class="inline-flex h-10 items-center gap-2 rounded-full bg-tomato px-4 text-sm font-semibold text-white transition hover:bg-[#bd5037] focus:outline-none focus:ring-2 focus:ring-tomato focus:ring-offset-2" type="button">
-          <i data-lucide="plus" class="h-4 w-4"></i><span class="hidden sm:inline">Publier un livre</span><span class="sm:hidden">Publier</span>
-        </button>
-        <div class="hs-tooltip [--placement:bottom] relative inline-block">
-          <button id="open-login" class="hs-tooltip-toggle grid h-10 w-10 place-items-center rounded-full border border-line bg-white text-ink transition hover:border-moss hover:text-moss focus:outline-none focus:ring-2 focus:ring-moss focus:ring-offset-2" type="button" aria-label="Se connecter">
-            <i data-lucide="user-round" class="h-[18px] w-[18px]"></i>
-            <span class="hs-tooltip-content invisible absolute z-50 whitespace-nowrap rounded-md bg-ink px-2.5 py-1.5 text-xs font-medium text-white opacity-0 shadow-sm" role="tooltip">Se connecter</span>
+  <!-- Navigation principale (Preline hs-collapse) -->
+  <header class="sticky top-0 z-40 border-b border-borderline bg-surface/95 backdrop-blur">
+    <nav class="mx-auto max-w-container px-4 sm:px-6" aria-label="Navigation principale">
+      <div class="flex h-[70px] items-center justify-between gap-4">
+        <!-- Logo textuel temporaire ReBook (sans logo inventé) -->
+        <a href="#accueil" class="shrink-0 text-[24px] font-bold tracking-tight text-forest focus:outline-none focus:ring-2 focus:ring-forest/30 focus:ring-offset-2 rounded-md" aria-label="ReBook, retour à l'accueil">ReBook</a>
+
+        <!-- Liens desktop -->
+        <div class="hidden items-center gap-7 text-sm font-medium text-charcoal/80 lg:flex">
+          <a href="#accueil" class="transition hover:text-forest">Accueil</a>
+          <a href="#catalogue" class="transition hover:text-forest">Catalogue</a>
+          <a href="#comment-ca-marche" class="transition hover:text-forest">Comment ça marche</a>
+        </div>
+
+        <!-- Actions desktop -->
+        <div class="hidden items-center gap-2.5 lg:flex">
+          <button type="button" id="open-login-btn" class="inline-flex h-10 items-center justify-center rounded-[10px] px-3.5 text-sm font-medium text-charcoal transition hover:bg-white hover:text-forest focus:outline-none focus:ring-2 focus:ring-forest/25">
+            Connexion
+          </button>
+          <button type="button" id="open-register-btn" class="inline-flex h-10 items-center justify-center rounded-[10px] border border-forest px-4 text-sm font-medium text-forest transition hover:bg-forest/5 focus:outline-none focus:ring-2 focus:ring-forest/25">
+            Inscription
+          </button>
+          <button type="button" id="open-publish-btn" class="inline-flex h-10 items-center gap-1.5 rounded-[10px] bg-forest px-4 text-sm font-semibold text-white transition hover:bg-forest-dark focus:outline-none focus:ring-2 focus:ring-forest focus:ring-offset-2">
+            <i data-lucide="plus" class="h-4 w-4"></i>
+            <span>Publier un livre</span>
+          </button>
+        </div>
+
+        <!-- Actions compactes + Menu mobile (Preline Collapse) -->
+        <div class="flex items-center gap-2 lg:hidden">
+          <button type="button" data-open-publish class="inline-flex h-10 items-center gap-1.5 rounded-[10px] bg-forest px-3.5 text-sm font-semibold text-white transition hover:bg-forest-dark">
+            <i data-lucide="plus" class="h-4 w-4"></i>
+            <span>Publier</span>
+          </button>
+          <button type="button"
+                  class="hs-collapse-toggle inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-field bg-white text-charcoal transition hover:border-forest hover:text-forest focus:outline-none focus:ring-2 focus:ring-forest/25"
+                  id="navbar-mobile-toggle"
+                  data-hs-collapse="#navbar-mobile"
+                  aria-controls="navbar-mobile"
+                  aria-expanded="false"
+                  aria-label="Ouvrir le menu de navigation">
+            <i data-lucide="menu" class="icon-menu h-5 w-5"></i>
+            <i data-lucide="x" class="icon-close h-5 w-5"></i>
           </button>
         </div>
       </div>
-    </div>
+
+      <!-- Menu déroulant mobile -->
+      <div id="navbar-mobile" class="hs-collapse hidden overflow-hidden border-t border-borderline pb-4 pt-3 lg:hidden" aria-labelledby="navbar-mobile-toggle">
+        <div class="flex flex-col gap-1">
+          <a href="#accueil" class="mobile-nav-link rounded-[10px] px-3 py-2.5 text-sm font-medium text-charcoal transition hover:bg-white hover:text-forest">Accueil</a>
+          <a href="#catalogue" class="mobile-nav-link rounded-[10px] px-3 py-2.5 text-sm font-medium text-charcoal transition hover:bg-white hover:text-forest">Catalogue</a>
+          <a href="#options-annonces" class="mobile-nav-link rounded-[10px] px-3 py-2.5 text-sm font-medium text-charcoal transition hover:bg-white hover:text-forest">Vente &amp; Échange</a>
+          <a href="#comment-ca-marche" class="mobile-nav-link rounded-[10px] px-3 py-2.5 text-sm font-medium text-charcoal transition hover:bg-white hover:text-forest">Comment ça marche</a>
+        </div>
+        <div class="mt-3 grid grid-cols-2 gap-2 border-t border-borderline pt-3">
+          <button type="button" data-open-login class="h-11 rounded-[10px] border border-field bg-white text-sm font-medium text-charcoal transition hover:border-forest hover:text-forest">Connexion</button>
+          <button type="button" data-open-register class="h-11 rounded-[10px] border border-forest bg-transparent text-sm font-semibold text-forest transition hover:bg-forest/5">Inscription</button>
+        </div>
+      </div>
+    </nav>
   </header>
 
   <main id="accueil">
-    <section class="paper-grid border-b border-line">
-      <div class="mx-auto grid max-w-7xl items-center gap-7 px-4 py-8 sm:px-7 sm:py-11 lg:grid-cols-[1.05fr_.95fr] lg:gap-10 lg:py-12">
-        <div class="relative z-10">
-          <p class="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.14em] text-moss"><span class="h-px w-7 bg-tomato"></span>Communauté de partage étudiante</p>
-          <h1 class="max-w-[620px] font-display text-[40px] font-semibold leading-[1.05] text-ink sm:text-[54px]">Le bon livre.<br><span class="text-moss">Entre étudiants.</span></h1>
-          <p class="mt-4 max-w-lg text-[15px] leading-7 text-ink/65">Propose les livres scolaires et universitaires que tu n'utilises plus. Trouve facilement ceux dont tu as besoin cette année et envoie une demande à leur propriétaire.</p>
-          <form id="hero-search" class="mt-6 flex max-w-[610px] items-center gap-2 rounded-[10px] border border-ink/10 bg-white p-2 shadow-[0_8px_24px_rgba(32,40,32,.07)]" role="search">
-            <i data-lucide="search" class="ml-2 h-5 w-5 shrink-0 text-moss"></i>
-            <label class="sr-only" for="search-input">Rechercher par titre, auteur ou catégorie</label>
-            <input id="search-input" class="h-10 min-w-0 flex-1 bg-transparent px-1 text-sm text-ink outline-none placeholder:text-ink/40" type="search" placeholder="Titre, auteur, catégorie..." autocomplete="off">
-            <button class="h-10 shrink-0 rounded-[7px] bg-moss px-4 text-sm font-semibold text-white transition hover:bg-[#294834]" type="submit">Chercher</button>
+
+    <!-- Section Hero -->
+    <section class="rebook-grid-bg border-b border-borderline">
+      <div class="mx-auto grid max-w-container items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[1.08fr_.92fr] lg:gap-12 lg:py-16">
+        <div>
+          <p class="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-medium text-forest border border-borderline">
+            <span class="h-2 w-2 rounded-full bg-lime ring-2 ring-forest/20"></span>
+            Marketplace étudiante · Tout le Maroc
+          </p>
+
+          <h1 class="mt-4 max-w-[580px] text-[32px] font-bold leading-[1.15] tracking-tight text-charcoal sm:text-[40px]">
+            Achète, vends et échange tes livres <span class="text-forest">entre étudiants.</span>
+          </h1>
+
+          <p class="mt-4 max-w-[520px] text-[16px] leading-7 text-muted">
+            Trouve les livres scolaires et universitaires adaptés à ta filière et à ta ville à prix accessible, ou échange ceux que tu n'utilises plus.
+          </p>
+
+          <!-- Barre de recherche principale (titre et auteur) -->
+          <form id="hero-search-form" class="mt-6 flex max-w-[560px] flex-col gap-2 rounded-[14px] border border-field bg-white p-2 shadow-[0_8px_24px_rgba(24,61,50,0.06)] sm:flex-row sm:items-center" role="search">
+            <div class="flex min-w-0 flex-1 items-center gap-2 px-2">
+              <i data-lucide="search" class="h-5 w-5 shrink-0 text-forest"></i>
+              <label for="hero-search-input" class="sr-only">Rechercher un livre par titre ou auteur</label>
+              <input id="hero-search-input"
+                     type="search"
+                     autocomplete="off"
+                     placeholder="Rechercher un titre ou un auteur..."
+                     class="h-[46px] w-full min-w-0 bg-transparent text-[15px] text-charcoal outline-none placeholder:text-muted">
+            </div>
+            <button type="submit" class="h-[46px] shrink-0 rounded-[10px] bg-forest px-5 text-sm font-semibold text-white transition hover:bg-forest-dark focus:outline-none focus:ring-2 focus:ring-forest focus:ring-offset-2">
+              Rechercher
+            </button>
           </form>
-          <div class="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink/55">
-            <span>Populaires :</span>
-            <button class="quick-search underline decoration-ink/25 underline-offset-2 hover:text-moss" data-query="informatique" type="button">informatique</button>
-            <span>·</span>
-            <button class="quick-search underline decoration-ink/25 underline-offset-2 hover:text-moss" data-query="mathématiques" type="button">mathématiques</button>
-            <span>·</span>
-            <button class="quick-search underline decoration-ink/25 underline-offset-2 hover:text-moss" data-query="droit" type="button">droit</button>
+
+          <!-- Suggestions rapides -->
+          <div class="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-2 text-xs text-muted">
+            <span class="font-medium text-charcoal/70">Populaires :</span>
+            <button type="button" class="quick-search rounded-full border border-borderline bg-white px-3 py-1 font-medium text-charcoal transition hover:border-forest hover:text-forest" data-query="Python">Python</button>
+            <button type="button" class="quick-search rounded-full border border-borderline bg-white px-3 py-1 font-medium text-charcoal transition hover:border-forest hover:text-forest" data-query="Kadiri">M. Kadiri</button>
+            <button type="button" class="quick-search rounded-full border border-borderline bg-white px-3 py-1 font-medium text-charcoal transition hover:border-forest hover:text-forest" data-query="Économie">Économie</button>
+            <button type="button" class="quick-search rounded-full border border-borderline bg-white px-3 py-1 font-medium text-charcoal transition hover:border-forest hover:text-forest" data-query="Droit">Droit</button>
           </div>
         </div>
 
-        <div class="relative mx-auto w-full max-w-[540px] lg:ml-auto">
-          <div class="absolute -right-2 -top-2 z-10 hidden rotate-3 rounded-sm bg-tomato px-3 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-md sm:block">2e vie pour<br>chaque ouvrage</div>
-          <div class="relative h-[260px] overflow-hidden rounded-[12px] bg-[#dfe8d8] sm:h-[310px]">
-            <img class="h-full w-full object-cover" src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Rayonnages de livres universitaires dans une bibliothèque" fetchpriority="high">
-            <div class="absolute inset-0 bg-gradient-to-r from-[#17251b]/70 via-[#17251b]/15 to-transparent"></div>
-            <div class="absolute bottom-5 left-5 max-w-[270px] text-white sm:bottom-7 sm:left-7">
-              <p class="text-[10px] font-bold uppercase tracking-[.18em] text-white/80">De main en main</p>
-              <p class="mt-2 font-display text-[25px] leading-tight sm:text-[30px]">Un livre partagé<br>sert à toute une promo.</p>
-              <a class="mt-4 inline-flex items-center gap-2 text-sm font-semibold underline decoration-white/50 underline-offset-4" href="#catalogue">Voir les livres disponibles <i data-lucide="arrow-down-right" class="h-4 w-4"></i></a>
+        <!-- Visuel Hero conservé -->
+        <div class="relative mx-auto w-full max-w-[520px] lg:ml-auto">
+          <div class="relative h-[270px] overflow-hidden rounded-[14px] border border-borderline bg-forest/10 sm:h-[340px]">
+            <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+                 alt="Étagères remplies de livres universitaires dans une bibliothèque"
+                 class="h-full w-full object-cover"
+                 fetchpriority="high">
+            <div class="absolute inset-0 bg-gradient-to-t from-forest/90 via-forest/40 to-forest/10"></div>
+            <div class="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-lime px-3 py-1 text-xs font-semibold text-forest">
+              <i data-lucide="book-open" class="h-3.5 w-3.5"></i>
+              <span>2e vie pour chaque livre</span>
             </div>
-            <div class="absolute bottom-5 right-5 hidden rounded-full border border-white/40 bg-white/15 px-3 py-2 text-[11px] font-medium text-white backdrop-blur-sm sm:block">Entraide étudiante</div>
+            <div class="absolute bottom-5 left-5 right-5 text-white sm:bottom-6 sm:left-6 sm:right-6">
+              <p class="text-[22px] font-semibold leading-snug sm:text-[26px]">
+                Moins de dépenses, plus d'accès aux livres d'études.
+              </p>
+              <a href="#catalogue" class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-lime underline decoration-lime/60 underline-offset-4 transition hover:text-white">
+                <span>Voir les livres disponibles</span>
+                <i data-lucide="arrow-right" class="h-4 w-4"></i>
+              </a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="catalogue" class="mx-auto max-w-7xl px-4 pb-14 pt-9 sm:px-7 sm:pt-12">
-      <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+    <!-- Options Vente, Échange et Vente et Échange -->
+    <section id="options-annonces" class="mx-auto max-w-container px-4 pt-12 sm:px-6 lg:pt-16">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p class="text-xs font-bold uppercase tracking-[.14em] text-tomato">Le catalogue</p>
-          <h2 class="mt-1 font-display text-[30px] font-semibold leading-tight sm:text-[38px]">Livres disponibles</h2>
+          <p class="text-xs font-semibold uppercase tracking-[0.12em] text-forest">Trois façons de participer</p>
+          <h2 class="mt-1 text-[24px] font-semibold leading-tight text-charcoal sm:text-[28px]">Vente, échange ou les deux</h2>
         </div>
-        <div class="flex items-center gap-2 self-start sm:self-auto">
-          <span class="text-xs text-ink/55">Trier par</span>
-          <label class="sr-only" for="sort-select">Trier les livres</label>
-          <select id="sort-select" class="h-10 rounded-[7px] border border-line bg-white px-3 text-sm text-ink outline-none focus:border-moss">
-            <option value="recent">Plus récents</option>
-            <option value="title">Titre (A–Z)</option>
-            <option value="condition">Meilleur état</option>
-          </select>
-        </div>
+        <p class="max-w-md text-sm text-muted">Chaque annonce indique clairement le type souhaité par son propriétaire.</p>
       </div>
 
-      <div class="mt-6 flex gap-2 overflow-x-auto pb-2" role="group" aria-label="Filtrer par catégorie">
-        <button class="category-filter shrink-0 rounded-full bg-moss px-4 py-2 text-sm font-semibold text-white" data-category="all" aria-pressed="true" type="button">Tout voir</button>
-        <button class="category-filter shrink-0 rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-ink/70 transition hover:border-moss hover:text-moss" data-category="informatique" aria-pressed="false" type="button">Informatique</button>
-        <button class="category-filter shrink-0 rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-ink/70 transition hover:border-moss hover:text-moss" data-category="mathematiques" aria-pressed="false" type="button">Mathématiques</button>
-        <button class="category-filter shrink-0 rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-ink/70 transition hover:border-moss hover:text-moss" data-category="droit" aria-pressed="false" type="button">Droit</button>
-        <button class="category-filter shrink-0 rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-ink/70 transition hover:border-moss hover:text-moss" data-category="langues" aria-pressed="false" type="button">Langues</button>
-        <button class="category-filter shrink-0 rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-ink/70 transition hover:border-moss hover:text-moss" data-category="physique" aria-pressed="false" type="button">Physique</button>
-      </div>
+      <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <!-- Carte Vente -->
+        <button type="button" data-type-shortcut="vente" class="group flex h-full flex-col items-start rounded-[14px] border border-borderline bg-white p-5 text-left transition hover:-translate-y-0.5 hover:border-forest/40 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-forest/30">
+          <span class="inline-flex items-center rounded-full bg-forest px-3 py-1 text-xs font-medium text-white">À vendre</span>
+          <h3 class="mt-3 text-[18px] font-semibold text-charcoal">Vente à prix accessible</h3>
+          <p class="mt-1.5 text-sm leading-6 text-muted">Achète un livre d'occasion avec un prix clair affiché en dirhams (DH) ou vends ceux que tu n'utilises plus.</p>
+          <span class="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-forest transition group-hover:gap-2">
+            Voir les livres à vendre <i data-lucide="arrow-right" class="h-4 w-4"></i>
+          </span>
+        </button>
 
-      <div id="book-grid" class="mt-5 grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-        <article class="book-item group min-w-0" data-title="analyse mathematique cours exercices mathematiques" data-label="Analyse mathématique" data-author="M. Kadiri" data-category="mathematiques" data-category-label="Mathématiques" data-condition="Très bon état" data-condition-rank="2" data-date="Il y a 2 h" data-description="Cours complet d'analyse réelle avec exercices corrigés pour les deux premiers semestres." data-order="1">
-          <div class="relative aspect-[4/3] overflow-hidden rounded-[8px] bg-[#d7dfcd]">
-            <img class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.035]" src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Livre Analyse mathématique" loading="lazy">
-            <span class="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-moss backdrop-blur">Très bon état</span>
-            <button class="favorite absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-ink/70 transition hover:text-tomato" type="button" aria-label="Ajouter aux favoris"><i data-lucide="heart" class="h-[17px] w-[17px]"></i></button>
-          </div>
-          <div class="flex items-start justify-between gap-2 pt-3">
-            <div class="min-w-0">
-              <p class="text-[10px] font-bold uppercase tracking-[.12em] text-moss">Mathématiques</p>
-              <h3 class="mt-1 truncate font-display text-[19px] font-semibold">Analyse mathématique</h3>
-              <p class="mt-1 text-xs text-ink/55">M. Kadiri · Édition 2023</p>
-            </div>
-            <span class="mt-1 shrink-0 rounded-full bg-limewash px-2.5 py-1 text-[11px] font-semibold text-moss">Disponible</span>
-          </div>
-          <div class="mt-3 flex items-center justify-between border-t border-line pt-3">
-            <button class="details-button text-[11px] font-medium text-ink/60 underline decoration-ink/20 underline-offset-2 transition hover:text-moss" type="button">Voir détails</button>
-            <button class="request-button inline-flex items-center gap-1.5 text-xs font-bold text-moss transition hover:text-tomato" type="button">Demander ce livre <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></button>
-          </div>
-        </article>
+        <!-- Carte Échange -->
+        <button type="button" data-type-shortcut="echange" class="group flex h-full flex-col items-start rounded-[14px] border border-borderline bg-white p-5 text-left transition hover:-translate-y-0.5 hover:border-forest/40 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-forest/30">
+          <span class="inline-flex items-center rounded-full bg-lime px-3 py-1 text-xs font-semibold text-forest">À échanger</span>
+          <h3 class="mt-3 text-[18px] font-semibold text-charcoal">Échange entre étudiants</h3>
+          <p class="mt-1.5 text-sm leading-6 text-muted">Propose un livre que tu possèdes pour en obtenir un autre dont tu as besoin, sans dépenser d'argent.</p>
+          <span class="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-forest transition group-hover:gap-2">
+            Voir les livres à échanger <i data-lucide="arrow-right" class="h-4 w-4"></i>
+          </span>
+        </button>
 
-        <article class="book-item group min-w-0" data-title="python pour debutants programmation algorithmique informatique" data-label="Python pour débutants" data-author="N. El Amrani" data-category="informatique" data-category-label="Informatique" data-condition="Bon état" data-condition-rank="3" data-date="Hier" data-description="Initiation pratique à Python, structures de données et exercices d'algorithmique." data-order="2">
-          <div class="relative aspect-[4/3] overflow-hidden rounded-[8px] bg-[#e6ded2]">
-            <img class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.035]" src="https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Livre Python pour débutants" loading="lazy">
-            <span class="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-moss backdrop-blur">Bon état</span>
-            <button class="favorite absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-ink/70 transition hover:text-tomato" type="button" aria-label="Ajouter aux favoris"><i data-lucide="heart" class="h-[17px] w-[17px]"></i></button>
-          </div>
-          <div class="flex items-start justify-between gap-2 pt-3">
-            <div class="min-w-0">
-              <p class="text-[10px] font-bold uppercase tracking-[.12em] text-moss">Informatique</p>
-              <h3 class="mt-1 truncate font-display text-[19px] font-semibold">Python pour débutants</h3>
-              <p class="mt-1 text-xs text-ink/55">N. El Amrani · 2e édition</p>
-            </div>
-            <span class="mt-1 shrink-0 rounded-full bg-limewash px-2.5 py-1 text-[11px] font-semibold text-moss">Disponible</span>
-          </div>
-          <div class="mt-3 flex items-center justify-between border-t border-line pt-3">
-            <button class="details-button text-[11px] font-medium text-ink/60 underline decoration-ink/20 underline-offset-2 transition hover:text-moss" type="button">Voir détails</button>
-            <button class="request-button inline-flex items-center gap-1.5 text-xs font-bold text-moss transition hover:text-tomato" type="button">Demander ce livre <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></button>
-          </div>
-        </article>
-
-        <article class="book-item group min-w-0" data-title="code civil droit prive edition" data-label="Code civil — édition 2025" data-author="Dalloz" data-category="droit" data-category-label="Droit" data-condition="Comme neuf" data-condition-rank="1" data-date="Il y a 1 j" data-description="Exemplaire très peu annoté, idéal pour les étudiants en droit privé." data-order="3">
-          <div class="relative aspect-[4/3] overflow-hidden rounded-[8px] bg-[#d9d9cf]">
-            <img class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.035]" src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Code civil édition 2025" loading="lazy">
-            <span class="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-moss backdrop-blur">Comme neuf</span>
-            <button class="favorite absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-ink/70 transition hover:text-tomato" type="button" aria-label="Ajouter aux favoris"><i data-lucide="heart" class="h-[17px] w-[17px]"></i></button>
-          </div>
-          <div class="flex items-start justify-between gap-2 pt-3">
-            <div class="min-w-0">
-              <p class="text-[10px] font-bold uppercase tracking-[.12em] text-moss">Droit</p>
-              <h3 class="mt-1 truncate font-display text-[19px] font-semibold">Code civil — 2025</h3>
-              <p class="mt-1 text-xs text-ink/55">Dalloz · Édition 2025</p>
-            </div>
-            <span class="mt-1 shrink-0 rounded-full bg-limewash px-2.5 py-1 text-[11px] font-semibold text-moss">Disponible</span>
-          </div>
-          <div class="mt-3 flex items-center justify-between border-t border-line pt-3">
-            <button class="details-button text-[11px] font-medium text-ink/60 underline decoration-ink/20 underline-offset-2 transition hover:text-moss" type="button">Voir détails</button>
-            <button class="request-button inline-flex items-center gap-1.5 text-xs font-bold text-moss transition hover:text-tomato" type="button">Demander ce livre <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></button>
-          </div>
-        </article>
-
-        <article class="book-item group min-w-0" data-title="english grammar in use anglais langues raymond murphy" data-label="English Grammar in Use" data-author="Raymond Murphy" data-category="langues" data-category-label="Langues" data-condition="Bon état" data-condition-rank="3" data-date="Il y a 2 j" data-description="Manuel de référence pour réviser la grammaire anglaise niveau B1/B2." data-order="4">
-          <div class="relative aspect-[4/3] overflow-hidden rounded-[8px] bg-[#e3d8c8]">
-            <img class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.035]" src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Livre English Grammar in Use" loading="lazy">
-            <span class="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-moss backdrop-blur">Bon état</span>
-            <button class="favorite absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-ink/70 transition hover:text-tomato" type="button" aria-label="Ajouter aux favoris"><i data-lucide="heart" class="h-[17px] w-[17px]"></i></button>
-          </div>
-          <div class="flex items-start justify-between gap-2 pt-3">
-            <div class="min-w-0">
-              <p class="text-[10px] font-bold uppercase tracking-[.12em] text-moss">Langues</p>
-              <h3 class="mt-1 truncate font-display text-[19px] font-semibold">English Grammar in Use</h3>
-              <p class="mt-1 text-xs text-ink/55">Raymond Murphy · 5e éd.</p>
-            </div>
-            <span class="mt-1 shrink-0 rounded-full bg-limewash px-2.5 py-1 text-[11px] font-semibold text-moss">Disponible</span>
-          </div>
-          <div class="mt-3 flex items-center justify-between border-t border-line pt-3">
-            <button class="details-button text-[11px] font-medium text-ink/60 underline decoration-ink/20 underline-offset-2 transition hover:text-moss" type="button">Voir détails</button>
-            <button class="request-button inline-flex items-center gap-1.5 text-xs font-bold text-moss transition hover:text-tomato" type="button">Demander ce livre <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></button>
-          </div>
-        </article>
-      </div>
-
-      <div id="empty-state" class="hidden rounded-[8px] border border-dashed border-ink/20 py-14 text-center">
-        <i data-lucide="search-x" class="mx-auto h-7 w-7 text-moss"></i>
-        <p class="mt-3 font-display text-xl font-semibold">Aucun livre trouvé</p>
-        <p class="mt-1 text-sm text-ink/55">Essaie un autre titre, auteur ou catégorie.</p>
-        <button id="reset-filters" class="mt-4 text-sm font-semibold text-moss underline underline-offset-4" type="button">Effacer les filtres</button>
-      </div>
-
-      <div class="mt-9 text-center">
-        <button class="inline-flex h-11 items-center gap-2 rounded-full border border-ink/20 px-5 text-sm font-semibold transition hover:border-moss hover:bg-limewash" id="show-all" type="button">
-          Voir tous les livres <i data-lucide="arrow-right" class="h-4 w-4"></i>
+        <!-- Carte Vente et Échange -->
+        <button type="button" data-type-shortcut="les-deux" class="group flex h-full flex-col items-start rounded-[14px] border border-borderline bg-white p-5 text-left transition hover:-translate-y-0.5 hover:border-forest/40 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-forest/30">
+          <span class="inline-flex items-center rounded-full bg-sand px-3 py-1 text-xs font-semibold text-forest">Vente et échange</span>
+          <h3 class="mt-3 text-[18px] font-semibold text-charcoal">Les deux options</h3>
+          <p class="mt-1.5 text-sm leading-6 text-muted">Le propriétaire accepte aussi bien un achat en DH qu'un échange contre un autre livre adapté.</p>
+          <span class="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-forest transition group-hover:gap-2">
+            Voir ces annonces <i data-lucide="arrow-right" class="h-4 w-4"></i>
+          </span>
         </button>
       </div>
     </section>
 
-    <section id="comment-ca-marche" class="border-y border-line bg-[#edf0e7]">
-      <div class="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-7 sm:py-12 md:grid-cols-[.8fr_1.2fr] md:items-center">
+    <!-- Catalogue -->
+    <section id="catalogue" class="mx-auto max-w-container px-4 py-12 sm:px-6 lg:py-16">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p class="text-xs font-bold uppercase tracking-[.14em] text-tomato">Simple et solidaire</p>
-          <h2 class="mt-2 max-w-sm font-display text-[30px] font-semibold leading-tight sm:text-[34px]">Partager un livre n'a jamais été aussi simple.</h2>
+          <p class="text-xs font-semibold uppercase tracking-[0.12em] text-forest">Catalogue</p>
+          <div class="mt-1 flex flex-wrap items-center gap-3">
+            <h2 class="text-[24px] font-semibold leading-tight text-charcoal sm:text-[28px]">Livres disponibles</h2>
+            <span id="results-count" class="rounded-full bg-white border border-borderline px-3 py-0.5 text-xs font-medium text-muted">8 livres</span>
+          </div>
         </div>
-        <div class="grid gap-5 sm:grid-cols-3">
-          <div class="border-t border-moss/30 pt-3">
-            <span class="font-display text-2xl text-tomato">01</span>
-            <h3 class="mt-1 text-sm font-bold">Recherche</h3>
-            <p class="mt-1 text-xs leading-5 text-ink/60">Trouve un livre par titre, auteur ou catégorie parmi les publications disponibles.</p>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Bouton filtres mobile (Preline hs-collapse) -->
+          <button type="button"
+                  id="mobile-filters-toggle"
+                  data-hs-collapse="#catalog-filters-panel"
+                  aria-controls="catalog-filters-panel"
+                  aria-expanded="false"
+                  class="hs-collapse-toggle inline-flex h-[46px] items-center gap-2 rounded-[10px] border border-field bg-white px-4 text-sm font-medium text-charcoal transition hover:border-forest hover:text-forest md:hidden">
+            <i data-lucide="sliders-horizontal" class="h-4 w-4 text-forest"></i>
+            <span>Filtres</span>
+            <span id="active-filter-badge" class="hidden rounded-full bg-forest px-1.5 py-0.5 text-[11px] font-semibold text-white">0</span>
+          </button>
+
+          <div class="flex items-center gap-2">
+            <label for="sort-select" class="text-xs font-medium text-muted">Trier</label>
+            <select id="sort-select" class="rebook-select h-[46px] rounded-[10px] border border-field bg-white px-3 text-sm text-charcoal outline-none transition focus:border-forest focus:ring-2 focus:ring-forest/15">
+              <option value="recent">Plus récents</option>
+              <option value="price-asc">Prix croissant</option>
+              <option value="price-desc">Prix décroissant</option>
+              <option value="title">Titre (A–Z)</option>
+              <option value="condition">Meilleur état</option>
+            </select>
           </div>
-          <div class="border-t border-moss/30 pt-3">
-            <span class="font-display text-2xl text-tomato">02</span>
-            <h3 class="mt-1 text-sm font-bold">Fais une demande</h3>
-            <p class="mt-1 text-xs leading-5 text-ink/60">Envoie une demande avec un court message au propriétaire et suis son état.</p>
+        </div>
+      </div>
+
+      <!-- Barre de filtres combinés (titre/auteur, catégorie, filière, ville, type) -->
+      <div id="catalog-filters-panel" class="hs-collapse mt-5 hidden rounded-[14px] border border-borderline bg-white p-4 md:block">
+        <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1fr]">
+          <!-- Recherche titre ou auteur -->
+          <div>
+            <label for="catalog-search-input" class="mb-1.5 block text-xs font-medium text-charcoal">Titre ou auteur</label>
+            <div class="relative">
+              <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"></i>
+              <input id="catalog-search-input"
+                     type="search"
+                     autocomplete="off"
+                     placeholder="Ex. Analyse, M. Kadiri..."
+                     class="h-[46px] w-full rounded-[10px] border border-field bg-white pl-9 pr-3 text-sm text-charcoal outline-none transition placeholder:text-muted focus:border-forest focus:ring-2 focus:ring-forest/15">
+            </div>
           </div>
-          <div class="border-t border-moss/30 pt-3">
-            <span class="font-display text-2xl text-tomato">03</span>
-            <h3 class="mt-1 text-sm font-bold">Partage le livre</h3>
-            <p class="mt-1 text-xs leading-5 text-ink/60">Une fois la demande acceptée, organisez la remise et donnez-lui une seconde vie.</p>
+
+          <!-- Filtre Filière -->
+          <div>
+            <label for="filter-filiere" class="mb-1.5 block text-xs font-medium text-charcoal">Filière</label>
+            <select id="filter-filiere" class="rebook-select h-[46px] w-full rounded-[10px] border border-field bg-white px-3 text-sm text-charcoal outline-none transition focus:border-forest focus:ring-2 focus:ring-forest/15">
+              <option value="all">Toutes les filières</option>
+              <option value="Développement Digital">Développement Digital</option>
+              <option value="Mathématiques Appliquées">Mathématiques Appliquées</option>
+              <option value="Économie">Économie</option>
+              <option value="Gestion">Gestion</option>
+              <option value="Droit privé">Droit privé</option>
+              <option value="Langues & Communication">Langues &amp; Communication</option>
+              <option value="Physique-Chimie">Physique-Chimie</option>
+            </select>
+          </div>
+
+          <!-- Filtre Ville -->
+          <div>
+            <label for="filter-ville" class="mb-1.5 block text-xs font-medium text-charcoal">Ville</label>
+            <select id="filter-ville" class="rebook-select h-[46px] w-full rounded-[10px] border border-field bg-white px-3 text-sm text-charcoal outline-none transition focus:border-forest focus:ring-2 focus:ring-forest/15">
+              <option value="all">Toutes les villes</option>
+              <option value="Tanger">Tanger</option>
+              <option value="Rabat">Rabat</option>
+              <option value="Casablanca">Casablanca</option>
+              <option value="Fès">Fès</option>
+              <option value="Marrakech">Marrakech</option>
+              <option value="Tétouan">Tétouan</option>
+              <option value="Agadir">Agadir</option>
+            </select>
+          </div>
+
+          <!-- Filtre Type d'annonce -->
+          <div>
+            <label for="filter-type" class="mb-1.5 block text-xs font-medium text-charcoal">Type d'annonce</label>
+            <select id="filter-type" class="rebook-select h-[46px] w-full rounded-[10px] border border-field bg-white px-3 text-sm text-charcoal outline-none transition focus:border-forest focus:ring-2 focus:ring-forest/15">
+              <option value="all">Tous les types</option>
+              <option value="vente">À vendre</option>
+              <option value="echange">À échanger</option>
+              <option value="les-deux">Vente et échange</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Filtres rapides par catégorie -->
+        <div class="mt-4 flex flex-col gap-3 border-t border-borderline pt-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrer par catégorie">
+            <span class="mr-1 shrink-0 text-xs font-medium text-muted">Catégorie :</span>
+            <button type="button" class="category-filter shrink-0 rounded-full bg-forest px-3.5 py-1.5 text-xs font-semibold text-white transition" data-category="all" aria-pressed="true">Toutes</button>
+            <button type="button" class="category-filter shrink-0 rounded-full border border-field bg-surface px-3.5 py-1.5 text-xs font-medium text-charcoal transition hover:border-forest hover:text-forest" data-category="informatique" aria-pressed="false">Informatique</button>
+            <button type="button" class="category-filter shrink-0 rounded-full border border-field bg-surface px-3.5 py-1.5 text-xs font-medium text-charcoal transition hover:border-forest hover:text-forest" data-category="mathematiques" aria-pressed="false">Mathématiques</button>
+            <button type="button" class="category-filter shrink-0 rounded-full border border-field bg-surface px-3.5 py-1.5 text-xs font-medium text-charcoal transition hover:border-forest hover:text-forest" data-category="economie" aria-pressed="false">Économie</button>
+            <button type="button" class="category-filter shrink-0 rounded-full border border-field bg-surface px-3.5 py-1.5 text-xs font-medium text-charcoal transition hover:border-forest hover:text-forest" data-category="gestion" aria-pressed="false">Gestion</button>
+            <button type="button" class="category-filter shrink-0 rounded-full border border-field bg-surface px-3.5 py-1.5 text-xs font-medium text-charcoal transition hover:border-forest hover:text-forest" data-category="droit" aria-pressed="false">Droit</button>
+            <button type="button" class="category-filter shrink-0 rounded-full border border-field bg-surface px-3.5 py-1.5 text-xs font-medium text-charcoal transition hover:border-forest hover:text-forest" data-category="langues" aria-pressed="false">Langues</button>
+            <button type="button" class="category-filter shrink-0 rounded-full border border-field bg-surface px-3.5 py-1.5 text-xs font-medium text-charcoal transition hover:border-forest hover:text-forest" data-category="physique" aria-pressed="false">Physique</button>
+          </div>
+          <button type="button" id="clear-filters-btn" class="hidden shrink-0 items-center gap-1 self-start text-xs font-semibold text-forest underline underline-offset-4 transition hover:text-danger sm:self-auto">
+            <i data-lucide="rotate-ccw" class="h-3.5 w-3.5"></i>
+            <span>Réinitialiser</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Grille des cartes de livres -->
+      <div id="book-grid" class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+
+        <!-- Carte 1 : Vente et échange -->
+        <article class="book-card group flex flex-col overflow-hidden rounded-[14px] border border-borderline bg-white transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(24,61,50,0.08)]"
+                 data-title="Analyse mathématique"
+                 data-author="M. Kadiri"
+                 data-category="mathematiques"
+                 data-category-label="Mathématiques"
+                 data-filiere="Mathématiques Appliquées"
+                 data-ville="Tanger"
+                 data-condition="Très bon état"
+                 data-condition-rank="2"
+                 data-type="les-deux"
+                 data-type-label="Vente et échange"
+                 data-price="65"
+                 data-available="true"
+                 data-date="Il y a 2 h"
+                 data-description="Cours complet d'analyse réelle avec exercices corrigés pour les deux premiers semestres. Pages propres et sans déchirures."
+                 data-image="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&amp;fit=crop&amp;w=800&amp;q=85"
+                 data-order="1">
+          <div class="relative aspect-[4/3] overflow-hidden bg-[#E7ECE4]">
+            <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Couverture du livre Analyse mathématique" class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]" loading="lazy">
+            <span class="absolute left-3 top-3 rounded-full bg-sand px-2.5 py-1 text-[12px] font-semibold text-forest shadow-sm">Vente et échange</span>
+            <button type="button" class="favorite-btn absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/95 text-muted shadow-sm transition hover:text-danger" aria-label="Ajouter aux favoris" aria-pressed="false">
+              <i data-lucide="heart" class="h-[17px] w-[17px]"></i>
+            </button>
+          </div>
+          <div class="flex flex-1 flex-col p-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[12px] font-medium text-forest">Mathématiques</span>
+              <span class="inline-flex items-center gap-1 rounded-full bg-success/10 px-2 py-0.5 text-[11px] font-medium text-success">Disponible</span>
+            </div>
+            <h3 class="mt-1.5 line-clamp-1 text-[18px] font-semibold leading-snug text-charcoal">Analyse mathématique</h3>
+            <p class="mt-0.5 text-[14px] text-muted">M. Kadiri</p>
+
+            <div class="mt-3 space-y-1.5 text-[12px] text-muted">
+              <p class="flex items-center gap-1.5 truncate"><i data-lucide="graduation-cap" class="h-3.5 w-3.5 shrink-0 text-forest"></i><span class="truncate">Mathématiques Appliquées</span></p>
+              <div class="flex items-center justify-between gap-2">
+                <p class="flex items-center gap-1.5 truncate"><i data-lucide="map-pin" class="h-3.5 w-3.5 shrink-0 text-forest"></i><span>Tanger</span></p>
+                <span class="shrink-0 rounded-md bg-surface px-2 py-0.5 font-medium text-charcoal/80">Très bon état</span>
+              </div>
+            </div>
+
+            <div class="mt-auto pt-3">
+              <div class="flex items-baseline justify-between border-t border-borderline pt-3">
+                <span class="text-[18px] font-bold text-forest">65 DH</span>
+                <span class="text-[11px] font-medium text-muted">ou échange</span>
+              </div>
+              <div class="mt-3 flex flex-col gap-2">
+                <button type="button" class="details-btn h-10 w-full rounded-[10px] border border-forest bg-transparent text-xs font-semibold text-forest transition hover:bg-forest/5">Voir les détails</button>
+                <button type="button" class="proposal-btn h-10 w-full rounded-[10px] bg-lime text-xs font-semibold text-forest transition hover:bg-lime-dark">Acheter / Échanger</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Carte 2 : À vendre -->
+        <article class="book-card group flex flex-col overflow-hidden rounded-[14px] border border-borderline bg-white transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(24,61,50,0.08)]"
+                 data-title="Python pour débutants"
+                 data-author="N. El Amrani"
+                 data-category="informatique"
+                 data-category-label="Informatique"
+                 data-filiere="Développement Digital"
+                 data-ville="Rabat"
+                 data-condition="Bon état"
+                 data-condition-rank="3"
+                 data-type="vente"
+                 data-type-label="À vendre"
+                 data-price="80"
+                 data-available="true"
+                 data-date="Hier"
+                 data-description="Initiation pratique à Python, structures de données et exercices corrigés d'algorithmique. Idéal pour la 1re année."
+                 data-image="https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&amp;fit=crop&amp;w=800&amp;q=85"
+                 data-order="2">
+          <div class="relative aspect-[4/3] overflow-hidden bg-[#E7ECE4]">
+            <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Couverture du livre Python pour débutants" class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]" loading="lazy">
+            <span class="absolute left-3 top-3 rounded-full bg-forest px-2.5 py-1 text-[12px] font-medium text-white shadow-sm">À vendre</span>
+            <button type="button" class="favorite-btn absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/95 text-muted shadow-sm transition hover:text-danger" aria-label="Ajouter aux favoris" aria-pressed="false">
+              <i data-lucide="heart" class="h-[17px] w-[17px]"></i>
+            </button>
+          </div>
+          <div class="flex flex-1 flex-col p-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[12px] font-medium text-forest">Informatique</span>
+              <span class="inline-flex items-center gap-1 rounded-full bg-success/10 px-2 py-0.5 text-[11px] font-medium text-success">Disponible</span>
+            </div>
+            <h3 class="mt-1.5 line-clamp-1 text-[18px] font-semibold leading-snug text-charcoal">Python pour débutants</h3>
+            <p class="mt-0.5 text-[14px] text-muted">N. El Amrani</p>
+
+            <div class="mt-3 space-y-1.5 text-[12px] text-muted">
+              <p class="flex items-center gap-1.5 truncate"><i data-lucide="graduation-cap" class="h-3.5 w-3.5 shrink-0 text-forest"></i><span class="truncate">Développement Digital</span></p>
+              <div class="flex items-center justify-between gap-2">
+                <p class="flex items-center gap-1.5 truncate"><i data-lucide="map-pin" class="h-3.5 w-3.5 shrink-0 text-forest"></i><span>Rabat</span></p>
+                <span class="shrink-0 rounded-md bg-surface px-2 py-0.5 font-medium text-charcoal/80">Bon état</span>
+              </div>
+            </div>
+
+            <div class="mt-auto pt-3">
+              <div class="flex items-baseline justify-between border-t border-borderline pt-3">
+                <span class="text-[18px] font-bold text-forest">80 DH</span>
+                <span class="text-[11px] font-medium text-muted">Prix négociable</span>
+              </div>
+              <div class="mt-3 flex flex-col gap-2">
+                <button type="button" class="details-btn h-10 w-full rounded-[10px] border border-forest bg-transparent text-xs font-semibold text-forest transition hover:bg-forest/5">Voir les détails</button>
+                <button type="button" class="proposal-btn h-10 w-full rounded-[10px] bg-lime text-xs font-semibold text-forest transition hover:bg-lime-dark">Acheter</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Carte 3 : À échanger -->
+        <article class="book-card group flex flex-col overflow-hidden rounded-[14px] border border-borderline bg-white transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(24,61,50,0.08)]"
+                 data-title="Code civil — édition 2025"
+                 data-author="Dalloz"
+                 data-category="droit"
+                 data-category-label="Droit"
+                 data-filiere="Droit privé"
+                 data-ville="Casablanca"
+                 data-condition="Comme neuf"
+                 data-condition-rank="1"
+                 data-type="echange"
+                 data-type-label="À échanger"
+                 data-price="0"
+                 data-available="true"
+                 data-date="Il y a 1 j"
+                 data-description="Exemplaire très peu annoté, idéal pour les étudiants en droit privé. Je cherche un manuel de droit commercial ou administratif en échange."
+                 data-image="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&amp;fit=crop&amp;w=800&amp;q=85"
+                 data-order="3">
+          <div class="relative aspect-[4/3] overflow-hidden bg-[#E7ECE4]">
+            <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Couverture du livre Code civil édition 2025" class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]" loading="lazy">
+            <span class="absolute left-3 top-3 rounded-full bg-lime px-2.5 py-1 text-[12px] font-semibold text-forest shadow-sm">À échanger</span>
+            <button type="button" class="favorite-btn absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/95 text-muted shadow-sm transition hover:text-danger" aria-label="Ajouter aux favoris" aria-pressed="false">
+              <i data-lucide="heart" class="h-[17px] w-[17px]"></i>
+            </button>
+          </div>
+          <div class="flex flex-1 flex-col p-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[12px] font-medium text-forest">Droit</span>
+              <span class="inline-flex items-center gap-1 rounded-full bg-success/10 px-2 py-0.5 text-[11px] font-medium text-success">Disponible</span>
+            </div>
+            <h3 class="mt-1.5 line-clamp-1 text-[18px] font-semibold leading-snug text-charcoal">Code civil — 2025</h3>
+            <p class="mt-0.5 text-[14px] text-muted">Dalloz</p>
+
+            <div class="mt-3 space-y-1.5 text-[12px] text-muted">
+              <p class="flex items-center gap-1.5 truncate"><i data-lucide="graduation-cap" class="h-3.5 w-3.5 shrink-0 text-forest"></i><span class="truncate">Droit privé</span></p>
+              <div class="flex items-center justify-between gap-2">
+                <p class="flex items-center gap-1.5 truncate"><i data-lucide="map-pin" class="h-3.5 w-3.5 shrink-0 text-forest"></i><span>Casablanca</span></p>
+                <span class="shrink-0 rounded-md bg-surface px-2 py-0.5 font-medium text-charcoal/80">Comme neuf</span>
+              </div>
+            </div>
+
+            <div class="mt-auto pt-3">
+              <div class="flex items-baseline justify-between border-t border-borderline pt-3">
+                <span class="text-[16px] font-bold text-forest">Échange</span>
+                <span class="text-[11px] font-medium text-muted">Sans frais</span>
+              </div>
+              <div class="mt-3 flex flex-col gap-2">
+                <button type="button" class="details-btn h-10 w-full rounded-[10px] border border-forest bg-transparent text-xs font-semibold text-forest transition hover:bg-forest/5">Voir les détails</button>
+                <button type="button" class="proposal-btn h-10 w-full rounded-[10px] bg-lime text-xs font-semibold text-forest transition hover:bg-lime-dark">Échanger</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Carte 4 : À vendre -->
+        <article class="book-card group flex flex-col overflow-hidden rounded-[14px] border border-borderline bg-white transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(24,61,50,0.08)]"
+                 data-title="English Grammar in Use"
+                 data-author="Raymond Murphy"
+                 data-category="langues"
+                 data-category-label="Langues"
+                 data-filiere="Langues & Communication"
+                 data-ville="Tétouan"
+                 data-condition="Bon état"
+                 data-condition-rank="3"
+                 data-type="vente"
+                 data-type-label="À vendre"
+                 data-price="55"
+                 data-available="true"
+                 data-date="Il y a 2 j"
+                 data-description="Manuel de référence pour réviser la grammaire anglaise niveau B1/B2 avec exercices et corrigés."
+                 data-image="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&amp;fit=crop&amp;w=800&amp;q=85"
+                 data-order="4">
+          <div class="relative aspect-[4/3] overflow-hidden bg-[#E7ECE4]">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Couverture du livre English Grammar in Use" class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]" loading="lazy">
+            <span class="absolute left-3 top-3 rounded-full bg-forest px-2.5 py-1 text-[12px] font-medium text-white shadow-sm">À vendre</span>
+            <button type="button" class="favorite-btn absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/95 text-muted shadow-sm transition hover:text-danger" aria-label="Ajouter aux favoris" aria-pressed="false">
+              <i data-lucide="heart" class="h-[17px] w-[17px]"></i>
+            </button>
+          </div>
+          <div class="flex flex-1 flex-col p-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[12px] font-medium text-forest">Langues</span>
+              <span class="inline-flex items-center gap-1 rounded-full bg-success/10 px-2 py-0.5 text-[11px] font-medium text-success">Disponible</span>
+            </div>
+            <h3 class="mt-1.5 line-clamp-1 text-[18px] font-semibold leading-snug text-charcoal">English Grammar in Use</h3>
+            <p class="mt-0.5 text-[14px] text-muted">Raymond Murphy</p>
+
+            <div class="mt-3 space-y-1.5 text-[12px] text-muted">
+              <p class="flex items-center gap-1.5 truncate"><i data-lucide="graduation-cap" class="h-3.5 w-3.5 shrink-0 text-forest"></i><span class="truncate">Langues &amp; Communication</span></p>
+              <div class="flex items-center justify-between gap-2">
+                <p class="flex items-center gap-1.5 truncate"><i data-lucide="map-pin" class="h-3.5 w-3.5 shrink-0 text-forest"></i><span>Tétouan</span></p>
+                <span class="shrink-0 rounded-md bg-surface px-2 py-0.5 font-medium text-charcoal/80">Bon état</span>
+              </div>
+            </div>
+
+            <div class="mt-auto pt-3">
+              <div class="flex items-baseline justify-between border-t border-borderline pt-3">
+                <span class="text-[18px] font-bold text-forest">55 DH</span>
+                <span class="text-[11px] font-medium text-muted">5e édition</span>
+              </div>
+              <div class="mt-3 flex flex-col gap-2">
+                <button type="button" class="details-btn h-10 w-full rounded-[10px] border border-forest bg-transparent text-xs font-semibold text-forest transition hover:bg-forest/5">Voir les détails</button>
+                <button type="button" class="proposal-btn h-10 w-full rounded-[10px] bg-lime text-xs font-semibold text-forest transition hover:bg-lime-dark">Acheter</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Carte 5 : Vente et échange -->
+        <article class="book-card group flex flex-col overflow-hidden rounded-[14px] border border-borderline bg-white transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(24,61,50,0.08)]"
+                 data-title="Économie générale et statistiques"
+                 data-author="A. Bennis"
+                 data-category="economie"
+                 data-category-label="Économie"
+                 data-filiere="Économie"
+                 data-ville="Fès"
+                 data-condition="Comme neuf"
+                 data-condition-rank="1"
+                 data-type="les-deux"
+                 data-type-label="Vente et échange"
+                 data-price="75"
+                 data-available="true"
+                 data-date="Il y a 3 j"
+                 data-description="Ouvrage couvrant la microéconomie, la macroéconomie et les bases de statistiques descriptives. Ouvert à l'échange contre un livre de comptabilité."
+                 data-image="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&amp;fit=crop&amp;w=800&amp;q=85"
+                 data-order="5">
+          <div class="relative aspect-[4/3] overflow-hidden bg-[#E7ECE4]">
+            <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Couverture du livre Économie générale et statistiques" class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]" loading="lazy">
+            <span class="absolute left-3 top-3 rounded-full bg-sand px-2.5 py-1 text-[12px] font-semibold text-forest shadow-sm">Vente et échange</span>
+            <button type="button" class="favorite-btn absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/95 text-muted shadow-sm transition hover:text-danger" aria-label="Ajouter aux favoris" aria-pressed="false">
+              <i data-lucide="heart" class="h-[17px] w-[17px]"></i>
+            </button>
+          </div>
+          <div class="flex flex-1 flex-col p-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[12px] font-medium text-forest">Économie</span>
+              <span class="inline-flex items-center gap-1 rounded-full bg-success/10 px-2 py-0.5 text-[11px] font-medium text-success">Disponible</span>
+            </div>
+            <h3 class="mt-1.5 line-clamp-1 text-[18px] font-semibold leading-snug text-charcoal">Économie générale</h3>
+            <p class="mt-0.5 text-[14px] text-muted">A. Bennis</p>
+
+            <div class="mt-3 space-y-1.5 text-[12px] text-muted">
+              <p class="flex items-center gap-1.5 truncate"><i data-lucide="graduation-cap" class="h-3.5 w-3.5 shrink-0 text-forest"></i><span class="truncate">Économie</span></p>
+              <div class="flex items-center justify-between gap-2">
+                <p class="flex items-center gap-1.5 truncate"><i data-lucide="map-pin" class="h-3.5 w-3.5 shrink-0 text-forest"></i><span>Fès</span></p>
+                <span class="shrink-0 rounded-md bg-surface px-2 py-0.5 font-medium text-charcoal/80">Comme neuf</span>
+              </div>
+            </div>
+
+            <div class="mt-auto pt-3">
+              <div class="flex items-baseline justify-between border-t border-borderline pt-3">
+                <span class="text-[18px] font-bold text-forest">75 DH</span>
+                <span class="text-[11px] font-medium text-muted">ou échange</span>
+              </div>
+              <div class="mt-3 flex flex-col gap-2">
+                <button type="button" class="details-btn h-10 w-full rounded-[10px] border border-forest bg-transparent text-xs font-semibold text-forest transition hover:bg-forest/5">Voir les détails</button>
+                <button type="button" class="proposal-btn h-10 w-full rounded-[10px] bg-lime text-xs font-semibold text-forest transition hover:bg-lime-dark">Acheter / Échanger</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Carte 6 : À échanger -->
+        <article class="book-card group flex flex-col overflow-hidden rounded-[14px] border border-borderline bg-white transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(24,61,50,0.08)]"
+                 data-title="Comptabilité générale marocaine"
+                 data-author="S. Chraibi"
+                 data-category="gestion"
+                 data-category-label="Gestion"
+                 data-filiere="Gestion"
+                 data-ville="Marrakech"
+                 data-condition="Bon état"
+                 data-condition-rank="3"
+                 data-type="echange"
+                 data-type-label="À échanger"
+                 data-price="0"
+                 data-available="true"
+                 data-date="Il y a 4 j"
+                 data-description="Plan comptable général marocain illustré avec cas pratiques. Je souhaite l'échanger contre un manuel de gestion financière."
+                 data-image="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&amp;fit=crop&amp;w=800&amp;q=85"
+                 data-order="6">
+          <div class="relative aspect-[4/3] overflow-hidden bg-[#E7ECE4]">
+            <img src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Couverture du livre Comptabilité générale marocaine" class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]" loading="lazy">
+            <span class="absolute left-3 top-3 rounded-full bg-lime px-2.5 py-1 text-[12px] font-semibold text-forest shadow-sm">À échanger</span>
+            <button type="button" class="favorite-btn absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/95 text-muted shadow-sm transition hover:text-danger" aria-label="Ajouter aux favoris" aria-pressed="false">
+              <i data-lucide="heart" class="h-[17px] w-[17px]"></i>
+            </button>
+          </div>
+          <div class="flex flex-1 flex-col p-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[12px] font-medium text-forest">Gestion</span>
+              <span class="inline-flex items-center gap-1 rounded-full bg-success/10 px-2 py-0.5 text-[11px] font-medium text-success">Disponible</span>
+            </div>
+            <h3 class="mt-1.5 line-clamp-1 text-[18px] font-semibold leading-snug text-charcoal">Comptabilité générale</h3>
+            <p class="mt-0.5 text-[14px] text-muted">S. Chraibi</p>
+
+            <div class="mt-3 space-y-1.5 text-[12px] text-muted">
+              <p class="flex items-center gap-1.5 truncate"><i data-lucide="graduation-cap" class="h-3.5 w-3.5 shrink-0 text-forest"></i><span class="truncate">Gestion</span></p>
+              <div class="flex items-center justify-between gap-2">
+                <p class="flex items-center gap-1.5 truncate"><i data-lucide="map-pin" class="h-3.5 w-3.5 shrink-0 text-forest"></i><span>Marrakech</span></p>
+                <span class="shrink-0 rounded-md bg-surface px-2 py-0.5 font-medium text-charcoal/80">Bon état</span>
+              </div>
+            </div>
+
+            <div class="mt-auto pt-3">
+              <div class="flex items-baseline justify-between border-t border-borderline pt-3">
+                <span class="text-[16px] font-bold text-forest">Échange</span>
+                <span class="text-[11px] font-medium text-muted">Sans frais</span>
+              </div>
+              <div class="mt-3 flex flex-col gap-2">
+                <button type="button" class="details-btn h-10 w-full rounded-[10px] border border-forest bg-transparent text-xs font-semibold text-forest transition hover:bg-forest/5">Voir les détails</button>
+                <button type="button" class="proposal-btn h-10 w-full rounded-[10px] bg-lime text-xs font-semibold text-forest transition hover:bg-lime-dark">Échanger</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Carte 7 : À vendre -->
+        <article class="book-card group flex flex-col overflow-hidden rounded-[14px] border border-borderline bg-white transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(24,61,50,0.08)]"
+                 data-title="Algorithmique et structures de données"
+                 data-author="T. Cormen"
+                 data-category="informatique"
+                 data-category-label="Informatique"
+                 data-filiere="Développement Digital"
+                 data-ville="Tanger"
+                 data-condition="Très bon état"
+                 data-condition-rank="2"
+                 data-type="vente"
+                 data-type-label="À vendre"
+                 data-price="110"
+                 data-available="true"
+                 data-date="Il y a 5 j"
+                 data-description="Référence indispensable en algorithmique : tri, graphes, arbres et programmation dynamique. Quelques passages surlignés proprement."
+                 data-image="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&amp;fit=crop&amp;w=800&amp;q=85"
+                 data-order="7">
+          <div class="relative aspect-[4/3] overflow-hidden bg-[#E7ECE4]">
+            <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Couverture du livre Algorithmique et structures de données" class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]" loading="lazy">
+            <span class="absolute left-3 top-3 rounded-full bg-forest px-2.5 py-1 text-[12px] font-medium text-white shadow-sm">À vendre</span>
+            <button type="button" class="favorite-btn absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/95 text-muted shadow-sm transition hover:text-danger" aria-label="Ajouter aux favoris" aria-pressed="false">
+              <i data-lucide="heart" class="h-[17px] w-[17px]"></i>
+            </button>
+          </div>
+          <div class="flex flex-1 flex-col p-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[12px] font-medium text-forest">Informatique</span>
+              <span class="inline-flex items-center gap-1 rounded-full bg-success/10 px-2 py-0.5 text-[11px] font-medium text-success">Disponible</span>
+            </div>
+            <h3 class="mt-1.5 line-clamp-1 text-[18px] font-semibold leading-snug text-charcoal">Algorithmique avancée</h3>
+            <p class="mt-0.5 text-[14px] text-muted">T. Cormen</p>
+
+            <div class="mt-3 space-y-1.5 text-[12px] text-muted">
+              <p class="flex items-center gap-1.5 truncate"><i data-lucide="graduation-cap" class="h-3.5 w-3.5 shrink-0 text-forest"></i><span class="truncate">Développement Digital</span></p>
+              <div class="flex items-center justify-between gap-2">
+                <p class="flex items-center gap-1.5 truncate"><i data-lucide="map-pin" class="h-3.5 w-3.5 shrink-0 text-forest"></i><span>Tanger</span></p>
+                <span class="shrink-0 rounded-md bg-surface px-2 py-0.5 font-medium text-charcoal/80">Très bon état</span>
+              </div>
+            </div>
+
+            <div class="mt-auto pt-3">
+              <div class="flex items-baseline justify-between border-t border-borderline pt-3">
+                <span class="text-[18px] font-bold text-forest">110 DH</span>
+                <span class="text-[11px] font-medium text-muted">Édition complète</span>
+              </div>
+              <div class="mt-3 flex flex-col gap-2">
+                <button type="button" class="details-btn h-10 w-full rounded-[10px] border border-forest bg-transparent text-xs font-semibold text-forest transition hover:bg-forest/5">Voir les détails</button>
+                <button type="button" class="proposal-btn h-10 w-full rounded-[10px] bg-lime text-xs font-semibold text-forest transition hover:bg-lime-dark">Acheter</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Carte 8 : Non disponible (démonstration état UI Kit) -->
+        <article class="book-card group flex flex-col overflow-hidden rounded-[14px] border border-borderline bg-white opacity-90 transition duration-200 hover:shadow-sm"
+                 data-title="Mécanique du point et optique"
+                 data-author="H. Tazi"
+                 data-category="physique"
+                 data-category-label="Physique"
+                 data-filiere="Physique-Chimie"
+                 data-ville="Agadir"
+                 data-condition="État acceptable"
+                 data-condition-rank="4"
+                 data-type="vente"
+                 data-type-label="À vendre"
+                 data-price="45"
+                 data-available="false"
+                 data-date="Il y a 1 sem."
+                 data-description="Cours et travaux dirigés corrigés de mécanique du point et d'optique géométrique. Annonce actuellement réservée."
+                 data-image="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&amp;fit=crop&amp;w=800&amp;q=85"
+                 data-order="8">
+          <div class="relative aspect-[4/3] overflow-hidden bg-[#E7ECE4]">
+            <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Couverture du livre Mécanique du point et optique" class="h-full w-full object-cover grayscale-[30%]" loading="lazy">
+            <span class="absolute left-3 top-3 rounded-full bg-forest px-2.5 py-1 text-[12px] font-medium text-white shadow-sm">À vendre</span>
+            <button type="button" class="favorite-btn absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/95 text-muted shadow-sm transition hover:text-danger" aria-label="Ajouter aux favoris" aria-pressed="false">
+              <i data-lucide="heart" class="h-[17px] w-[17px]"></i>
+            </button>
+          </div>
+          <div class="flex flex-1 flex-col p-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[12px] font-medium text-forest">Physique</span>
+              <span class="inline-flex items-center gap-1 rounded-full bg-borderline px-2 py-0.5 text-[11px] font-medium text-muted">Non disponible</span>
+            </div>
+            <h3 class="mt-1.5 line-clamp-1 text-[18px] font-semibold leading-snug text-charcoal">Mécanique du point</h3>
+            <p class="mt-0.5 text-[14px] text-muted">H. Tazi</p>
+
+            <div class="mt-3 space-y-1.5 text-[12px] text-muted">
+              <p class="flex items-center gap-1.5 truncate"><i data-lucide="graduation-cap" class="h-3.5 w-3.5 shrink-0 text-forest"></i><span class="truncate">Physique-Chimie</span></p>
+              <div class="flex items-center justify-between gap-2">
+                <p class="flex items-center gap-1.5 truncate"><i data-lucide="map-pin" class="h-3.5 w-3.5 shrink-0 text-forest"></i><span>Agadir</span></p>
+                <span class="shrink-0 rounded-md bg-surface px-2 py-0.5 font-medium text-charcoal/80">État acceptable</span>
+              </div>
+            </div>
+
+            <div class="mt-auto pt-3">
+              <div class="flex items-baseline justify-between border-t border-borderline pt-3">
+                <span class="text-[18px] font-bold text-muted">45 DH</span>
+                <span class="text-[11px] font-medium text-muted">Réservé</span>
+              </div>
+              <div class="mt-3 flex flex-col gap-2">
+                <button type="button" class="details-btn h-10 w-full rounded-[10px] border border-forest bg-transparent text-xs font-semibold text-forest transition hover:bg-forest/5">Voir les détails</button>
+                <button type="button" disabled class="h-10 w-full cursor-not-allowed rounded-[10px] bg-borderline text-xs font-medium text-muted">Indisponible</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- État aucun résultat -->
+      <div id="empty-state" class="mt-6 hidden rounded-[14px] border border-dashed border-field bg-white px-6 py-14 text-center">
+        <div class="mx-auto grid h-12 w-12 place-items-center rounded-full bg-surface text-forest">
+          <i data-lucide="search-x" class="h-6 w-6"></i>
+        </div>
+        <h3 class="mt-4 text-[18px] font-semibold text-charcoal">Aucun livre ne correspond à ta recherche</h3>
+        <p class="mx-auto mt-1.5 max-w-md text-sm text-muted">Essaie un autre titre, auteur, ou modifie les filtres de catégorie, filière, ville ou type d'annonce.</p>
+        <button type="button" id="reset-filters-empty" class="mt-5 inline-flex h-[46px] items-center gap-2 rounded-[10px] bg-forest px-5 text-sm font-semibold text-white transition hover:bg-forest-dark">
+          <i data-lucide="rotate-ccw" class="h-4 w-4"></i>
+          <span>Réinitialiser les filtres</span>
+        </button>
+      </div>
+
+      <!-- Action voir tous les livres -->
+      <div class="mt-10 text-center">
+        <button type="button" id="show-all-btn" class="inline-flex h-[46px] items-center gap-2 rounded-[10px] border border-forest bg-transparent px-6 text-sm font-semibold text-forest transition hover:bg-forest/5">
+          <span>Voir tous les livres</span>
+          <i data-lucide="arrow-right" class="h-4 w-4"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- Section Comment ça marche (conservée et alignée sur le User Flow MVP) -->
+    <section id="comment-ca-marche" class="border-y border-borderline bg-[#EDF2EA]">
+      <div class="mx-auto grid max-w-container gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[.85fr_1.15fr] lg:items-center lg:py-16">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.12em] text-forest">Simple et pratique</p>
+          <h2 class="mt-2 max-w-sm text-[24px] font-semibold leading-snug text-charcoal sm:text-[28px]">
+            Trouver ou proposer un livre en 3 étapes.
+          </h2>
+          <p class="mt-3 max-w-sm text-sm leading-6 text-muted">
+            ReBook met directement les étudiants en relation, sans frais cachés ni étapes inutiles.
+          </p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-3">
+          <div class="rounded-[14px] border border-borderline bg-white p-5">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-[10px] bg-lime text-xs font-bold text-forest">01</span>
+            <h3 class="mt-3 text-[16px] font-semibold text-charcoal">Recherche</h3>
+            <p class="mt-1.5 text-sm leading-6 text-muted">Filtre par titre, auteur, catégorie, filière et ville pour trouver le livre qu'il te faut.</p>
+          </div>
+          <div class="rounded-[14px] border border-borderline bg-white p-5">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-[10px] bg-lime text-xs font-bold text-forest">02</span>
+            <h3 class="mt-3 text-[16px] font-semibold text-charcoal">Propose un achat ou échange</h3>
+            <p class="mt-1.5 text-sm leading-6 text-muted">Consulte l'état et le prix en DH, puis contacte le propriétaire pour envoyer ta proposition.</p>
+          </div>
+          <div class="rounded-[14px] border border-borderline bg-white p-5">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-[10px] bg-lime text-xs font-bold text-forest">03</span>
+            <h3 class="mt-3 text-[16px] font-semibold text-charcoal">Organisez la remise</h3>
+            <p class="mt-1.5 text-sm leading-6 text-muted">Une fois la proposition acceptée, convenez ensemble de la remise entre étudiants.</p>
           </div>
         </div>
       </div>
     </section>
+
   </main>
 
-  <footer class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 text-xs text-ink/55 sm:flex-row sm:items-center sm:justify-between sm:px-7">
-    <a href="#accueil" class="font-display text-lg font-semibold text-ink">partagelivres<span class="text-tomato">.</span></a>
-    <p>Plateforme de partage de livres entre étudiants.</p>
-    <p>Maquette Sprint 0 · Projet fil rouge</p>
+  <!-- Pied de page -->
+  <footer class="bg-white">
+    <div class="mx-auto flex max-w-container flex-col gap-3 px-4 py-7 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <a href="#accueil" class="text-[20px] font-bold tracking-tight text-forest">ReBook</a>
+      <p class="text-xs sm:text-sm">Plateforme d'achat, de vente et d'échange de livres entre étudiants au Maroc.</p>
+      <p class="text-xs">Maquette MVP · Accueil</p>
+    </div>
   </footer>
 
-  <!-- Dialogue Détails du livre -->
-  <dialog id="details-dialog" class="w-[calc(100%-2rem)] max-w-md rounded-[10px] border border-line bg-paper p-0 text-ink shadow-2xl">
-    <div class="p-6 sm:p-7">
-      <div class="flex items-start justify-between gap-4">
-        <div>
-          <p id="details-category" class="text-xs font-bold uppercase tracking-[.12em] text-tomato"></p>
-          <h2 id="details-title" class="mt-1 font-display text-2xl font-semibold"></h2>
-          <p id="details-author" class="mt-1 text-sm text-ink/60"></p>
+  <!-- ================= MODALES PRELINE UI (hs-overlay) ================= -->
+
+  <!-- 1. Modale Détails du livre -->
+  <div id="details-modal" class="hs-overlay fixed inset-0 z-50 hidden size-full overflow-y-auto overflow-x-hidden p-4 pointer-events-none" role="dialog" tabindex="-1" aria-labelledby="details-modal-title" aria-modal="true">
+    <div class="hs-overlay-panel pointer-events-auto relative w-full max-w-xl overflow-hidden rounded-[14px] border border-borderline bg-white shadow-2xl">
+      <button type="button" data-close-overlay="#details-modal" class="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-white/95 text-charcoal shadow-sm transition hover:bg-surface" aria-label="Fermer les détails">
+        <i data-lucide="x" class="h-4 w-4"></i>
+      </button>
+
+      <div class="grid sm:grid-cols-[0.9fr_1.1fr]">
+        <div class="relative aspect-[4/3] bg-[#E7ECE4] sm:aspect-auto sm:min-h-[280px]">
+          <img id="details-image" src="" alt="" class="h-full w-full object-cover">
+          <span id="details-type-badge" class="absolute left-3 top-3 rounded-full px-2.5 py-1 text-xs font-semibold shadow-sm"></span>
         </div>
-        <button class="close-dialog grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line bg-white" type="button" aria-label="Fermer"><i data-lucide="x" class="h-4 w-4"></i></button>
+
+        <div class="flex flex-col p-5 sm:p-6">
+          <div class="flex flex-wrap items-center gap-2 pr-8">
+            <span id="details-category" class="text-xs font-medium text-forest"></span>
+            <span id="details-availability" class="rounded-full px-2 py-0.5 text-[11px] font-medium"></span>
+          </div>
+          <h2 id="details-modal-title" class="mt-1.5 text-[20px] font-semibold leading-snug text-charcoal"></h2>
+          <p id="details-author" class="mt-0.5 text-sm text-muted"></p>
+
+          <dl class="mt-4 grid grid-cols-2 gap-2.5 rounded-[10px] bg-surface p-3 text-xs">
+            <div>
+              <dt class="text-muted">Filière</dt>
+              <dd id="details-filiere" class="mt-0.5 font-medium text-charcoal"></dd>
+            </div>
+            <div>
+              <dt class="text-muted">Ville</dt>
+              <dd id="details-ville" class="mt-0.5 font-medium text-charcoal"></dd>
+            </div>
+            <div>
+              <dt class="text-muted">État</dt>
+              <dd id="details-condition" class="mt-0.5 font-medium text-charcoal"></dd>
+            </div>
+            <div>
+              <dt class="text-muted">Publié</dt>
+              <dd id="details-date" class="mt-0.5 font-medium text-charcoal"></dd>
+            </div>
+          </dl>
+
+          <p id="details-description" class="mt-4 text-sm leading-6 text-charcoal/80"></p>
+
+          <div class="mt-auto pt-5">
+            <div class="flex items-baseline justify-between border-t border-borderline pt-3">
+              <span class="text-xs font-medium text-muted">Tarif / Mode</span>
+              <span id="details-price" class="text-[20px] font-bold text-forest"></span>
+            </div>
+            <p class="mt-2 text-[11px] text-muted">Connexion requise pour contacter le propriétaire. Remise directement entre étudiants.</p>
+            <button type="button" id="details-action-btn" class="mt-3 h-[46px] w-full rounded-[10px] bg-lime text-sm font-semibold text-forest transition hover:bg-lime-dark disabled:cursor-not-allowed disabled:bg-borderline disabled:text-muted"></button>
+          </div>
+        </div>
       </div>
-      <div class="mt-4 flex flex-wrap gap-2">
-        <span id="details-condition" class="rounded-full bg-white px-3 py-1 text-xs font-semibold text-moss border border-line"></span>
-        <span class="rounded-full bg-limewash px-3 py-1 text-xs font-semibold text-moss">Disponible</span>
-        <span id="details-date" class="rounded-full bg-white px-3 py-1 text-xs text-ink/60 border border-line"></span>
-      </div>
-      <p id="details-description" class="mt-4 text-sm leading-6 text-ink/75"></p>
-      <button id="details-request-btn" class="mt-6 h-11 w-full rounded-[7px] bg-moss text-sm font-semibold text-white transition hover:bg-[#294834]" type="button">Demander ce livre</button>
     </div>
-  </dialog>
+  </div>
 
-  <!-- Dialogue Demander un livre -->
-  <dialog id="request-dialog" class="w-[calc(100%-2rem)] max-w-md rounded-[10px] border border-line bg-paper p-0 text-ink shadow-2xl">
-    <form id="request-form" class="p-6 sm:p-7">
+  <!-- 2. Modale Proposition d'achat ou d'échange -->
+  <div id="proposal-modal" class="hs-overlay fixed inset-0 z-50 hidden size-full overflow-y-auto overflow-x-hidden p-4 pointer-events-none" role="dialog" tabindex="-1" aria-labelledby="proposal-modal-title" aria-modal="true">
+    <form id="proposal-form" novalidate class="hs-overlay-panel pointer-events-auto relative w-full max-w-md rounded-[14px] border border-borderline bg-white p-6 shadow-2xl">
       <div class="flex items-start justify-between gap-4">
         <div>
-          <p class="text-xs font-bold uppercase tracking-[.12em] text-tomato">Demande de partage</p>
-          <h2 id="request-title" class="mt-1 font-display text-2xl font-semibold"></h2>
+          <p id="proposal-kicker" class="text-xs font-semibold uppercase tracking-[0.12em] text-forest">Proposition</p>
+          <h2 id="proposal-modal-title" class="mt-1 text-[20px] font-semibold text-charcoal"></h2>
         </div>
-        <button class="close-dialog grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line bg-white" type="button" aria-label="Fermer"><i data-lucide="x" class="h-4 w-4"></i></button>
+        <button type="button" data-close-overlay="#proposal-modal" class="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-borderline bg-surface text-charcoal transition hover:border-forest" aria-label="Fermer">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
       </div>
-      <p id="request-meta" class="mt-2 text-sm text-ink/60"></p>
-      <label class="mt-5 block text-sm font-semibold" for="request-message">Message au propriétaire (facultatif)</label>
-      <textarea id="request-message" rows="3" class="mt-2 w-full rounded-[7px] border border-line bg-white p-3 text-sm outline-none focus:border-moss focus:ring-2 focus:ring-moss/15" placeholder="Ex. Bonjour, je prépare le partiel d'analyse ce semestre. Ce livre est-il encore disponible ?"></textarea>
-      <p class="mt-2 text-xs text-ink/50">Le propriétaire pourra accepter ou refuser ta demande. Tu pourras suivre son état dans « Mes demandes ».</p>
-      <button class="mt-5 h-11 w-full rounded-[7px] bg-moss text-sm font-semibold text-white transition hover:bg-[#294834]" type="submit">Envoyer ma demande</button>
-      <p id="request-feedback" class="mt-3 hidden rounded-[7px] bg-limewash p-3 text-sm font-medium text-moss" role="status"></p>
+      <p id="proposal-meta" class="mt-1 text-sm text-muted"></p>
+
+      <!-- Choix Vente / Échange si les deux options sont proposées -->
+      <fieldset id="proposal-choice-group" class="mt-4 hidden">
+        <legend class="mb-2 text-xs font-medium text-charcoal">Que souhaites-tu proposer ?</legend>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="flex cursor-pointer items-center gap-2 rounded-[10px] border border-field bg-surface px-3 py-2.5 text-sm font-medium text-charcoal has-[:checked]:border-forest has-[:checked]:bg-lime/25">
+            <input type="radio" name="proposal-mode" value="achat" class="accent-forest" checked>
+            <span id="proposal-buy-label">Acheter</span>
+          </label>
+          <label class="flex cursor-pointer items-center gap-2 rounded-[10px] border border-field bg-surface px-3 py-2.5 text-sm font-medium text-charcoal has-[:checked]:border-forest has-[:checked]:bg-lime/25">
+            <input type="radio" name="proposal-mode" value="echange" class="accent-forest">
+            <span>Échanger</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Champ livre proposé en échange -->
+      <div id="exchange-book-group" class="mt-4 hidden">
+        <label for="exchange-book-input" class="mb-1.5 block text-xs font-medium text-charcoal">Livre proposé en échange *</label>
+        <input id="exchange-book-input" type="text" placeholder="Ex. Algèbre linéaire — 1re année" class="h-[46px] w-full rounded-[10px] border border-field bg-white px-3 text-sm text-charcoal outline-none transition placeholder:text-muted focus:border-forest focus:ring-2 focus:ring-forest/15">
+        <p id="exchange-book-error" class="mt-1 hidden text-xs text-danger">Indique le titre du livre que tu proposes en échange.</p>
+      </div>
+
+      <div class="mt-4">
+        <label for="proposal-message" class="mb-1.5 block text-xs font-medium text-charcoal">Message au propriétaire (facultatif)</label>
+        <textarea id="proposal-message" rows="3" placeholder="Ex. Bonjour, ce livre m'intéresse pour ce semestre. Est-il toujours disponible ?" class="w-full rounded-[10px] border border-field bg-white p-3 text-sm text-charcoal outline-none transition placeholder:text-muted focus:border-forest focus:ring-2 focus:ring-forest/15"></textarea>
+      </div>
+
+      <p class="mt-2.5 text-xs text-muted">Dans le MVP, la demande est transmise au propriétaire qui pourra l'accepter ou la refuser (sans paiement en ligne ni livraison intégrée).</p>
+
+      <button type="submit" id="proposal-submit-btn" class="mt-5 h-[46px] w-full rounded-[10px] bg-forest text-sm font-semibold text-white transition hover:bg-forest-dark">Envoyer ma proposition</button>
+      <p id="proposal-feedback" class="mt-3 hidden rounded-[10px] px-3 py-2.5 text-xs font-medium" role="status"></p>
     </form>
-  </dialog>
+  </div>
 
-  <!-- Dialogue Publier un livre -->
-  <dialog id="publish-dialog" class="w-[calc(100%-2rem)] max-w-lg rounded-[10px] border border-line bg-paper p-0 text-ink shadow-2xl">
-    <form id="publish-form" class="p-6 sm:p-7">
+  <!-- 3. Modale Publier un livre -->
+  <div id="publish-modal" class="hs-overlay fixed inset-0 z-50 hidden size-full overflow-y-auto overflow-x-hidden p-4 pointer-events-none" role="dialog" tabindex="-1" aria-labelledby="publish-modal-title" aria-modal="true">
+    <form id="publish-form" novalidate class="hs-overlay-panel pointer-events-auto relative my-auto w-full max-w-lg rounded-[14px] border border-borderline bg-white p-6 shadow-2xl">
       <div class="flex items-start justify-between gap-4">
         <div>
-          <p class="text-xs font-bold uppercase tracking-[.12em] text-tomato">Nouvelle publication</p>
-          <h2 class="mt-1 font-display text-2xl font-semibold">Publier un livre</h2>
+          <p class="text-xs font-semibold uppercase tracking-[0.12em] text-forest">Nouvelle annonce</p>
+          <h2 id="publish-modal-title" class="mt-1 text-[20px] font-semibold text-charcoal">Publier un livre</h2>
         </div>
-        <button class="close-dialog grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line bg-white" type="button" aria-label="Fermer"><i data-lucide="x" class="h-4 w-4"></i></button>
+        <button type="button" data-close-overlay="#publish-modal" class="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-borderline bg-surface text-charcoal transition hover:border-forest" aria-label="Fermer">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
       </div>
-      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+
+      <div class="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
         <div class="sm:col-span-2">
-          <label class="text-sm font-semibold" for="publish-title">Titre du livre</label>
-          <input id="publish-title" class="mt-1.5 h-11 w-full rounded-[7px] border border-line bg-white px-3 text-sm outline-none focus:border-moss" placeholder="Ex. Algorithmique et structures de données" required>
+          <label for="publish-title" class="mb-1.5 block text-xs font-medium text-charcoal">Titre du livre *</label>
+          <input id="publish-title" type="text" required placeholder="Ex. Algorithmique et structures de données" class="h-[46px] w-full rounded-[10px] border border-field bg-white px-3 text-sm text-charcoal outline-none placeholder:text-muted focus:border-forest focus:ring-2 focus:ring-forest/15">
         </div>
         <div>
-          <label class="text-sm font-semibold" for="publish-author">Auteur</label>
-          <input id="publish-author" class="mt-1.5 h-11 w-full rounded-[7px] border border-line bg-white px-3 text-sm outline-none focus:border-moss" placeholder="Ex. T. Cormen" required>
+          <label for="publish-author" class="mb-1.5 block text-xs font-medium text-charcoal">Auteur *</label>
+          <input id="publish-author" type="text" required placeholder="Ex. T. Cormen" class="h-[46px] w-full rounded-[10px] border border-field bg-white px-3 text-sm text-charcoal outline-none placeholder:text-muted focus:border-forest focus:ring-2 focus:ring-forest/15">
         </div>
         <div>
-          <label class="text-sm font-semibold" for="publish-category">Catégorie</label>
-          <select id="publish-category" class="mt-1.5 h-11 w-full rounded-[7px] border border-line bg-white px-3 text-sm outline-none focus:border-moss" required>
+          <label for="publish-category" class="mb-1.5 block text-xs font-medium text-charcoal">Catégorie *</label>
+          <select id="publish-category" required class="rebook-select h-[46px] w-full rounded-[10px] border border-field bg-white px-3 text-sm text-charcoal outline-none focus:border-forest focus:ring-2 focus:ring-forest/15">
             <option value="">Choisir...</option>
             <option>Informatique</option>
             <option>Mathématiques</option>
-            <option>Physique</option>
+            <option>Économie</option>
+            <option>Gestion</option>
             <option>Droit</option>
             <option>Langues</option>
+            <option>Physique</option>
           </select>
         </div>
-        <div class="sm:col-span-2">
-          <label class="text-sm font-semibold" for="publish-condition">État du livre</label>
-          <select id="publish-condition" class="mt-1.5 h-11 w-full rounded-[7px] border border-line bg-white px-3 text-sm outline-none focus:border-moss" required>
+        <div>
+          <label for="publish-filiere" class="mb-1.5 block text-xs font-medium text-charcoal">Filière concernée *</label>
+          <select id="publish-filiere" required class="rebook-select h-[46px] w-full rounded-[10px] border border-field bg-white px-3 text-sm text-charcoal outline-none focus:border-forest focus:ring-2 focus:ring-forest/15">
+            <option value="">Choisir...</option>
+            <option>Développement Digital</option>
+            <option>Mathématiques Appliquées</option>
+            <option>Économie</option>
+            <option>Gestion</option>
+            <option>Droit privé</option>
+            <option>Langues &amp; Communication</option>
+            <option>Physique-Chimie</option>
+          </select>
+        </div>
+        <div>
+          <label for="publish-ville" class="mb-1.5 block text-xs font-medium text-charcoal">Ville *</label>
+          <select id="publish-ville" required class="rebook-select h-[46px] w-full rounded-[10px] border border-field bg-white px-3 text-sm text-charcoal outline-none focus:border-forest focus:ring-2 focus:ring-forest/15">
+            <option value="">Choisir...</option>
+            <option>Tanger</option>
+            <option>Rabat</option>
+            <option>Casablanca</option>
+            <option>Fès</option>
+            <option>Marrakech</option>
+            <option>Tétouan</option>
+            <option>Agadir</option>
+          </select>
+        </div>
+        <div>
+          <label for="publish-condition" class="mb-1.5 block text-xs font-medium text-charcoal">État du livre *</label>
+          <select id="publish-condition" required class="rebook-select h-[46px] w-full rounded-[10px] border border-field bg-white px-3 text-sm text-charcoal outline-none focus:border-forest focus:ring-2 focus:ring-forest/15">
             <option value="">Choisir...</option>
             <option>Comme neuf</option>
             <option>Très bon état</option>
             <option>Bon état</option>
-            <option>Usagé</option>
+            <option>État acceptable</option>
           </select>
         </div>
+        <div>
+          <label for="publish-type" class="mb-1.5 block text-xs font-medium text-charcoal">Type d'annonce *</label>
+          <select id="publish-type" required class="rebook-select h-[46px] w-full rounded-[10px] border border-field bg-white px-3 text-sm text-charcoal outline-none focus:border-forest focus:ring-2 focus:ring-forest/15">
+            <option value="vente">Vente</option>
+            <option value="echange">Échange</option>
+            <option value="les-deux">Vente et échange</option>
+          </select>
+        </div>
+        <div id="publish-price-group" class="sm:col-span-2">
+          <label for="publish-price" class="mb-1.5 block text-xs font-medium text-charcoal">Prix en DH *</label>
+          <input id="publish-price" type="number" min="1" step="1" placeholder="Ex. 60" class="h-[46px] w-full rounded-[10px] border border-field bg-white px-3 text-sm text-charcoal outline-none placeholder:text-muted focus:border-forest focus:ring-2 focus:ring-forest/15">
+        </div>
         <div class="sm:col-span-2">
-          <label class="text-sm font-semibold" for="publish-description">Description</label>
-          <textarea id="publish-description" rows="2" class="mt-1.5 w-full rounded-[7px] border border-line bg-white p-3 text-sm outline-none focus:border-moss" placeholder="Édition, matière concernée, annotations éventuelles..." required></textarea>
+          <label for="publish-description" class="mb-1.5 block text-xs font-medium text-charcoal">Description *</label>
+          <textarea id="publish-description" rows="2" required placeholder="Édition, annotations éventuelles, livre recherché si échange..." class="w-full rounded-[10px] border border-field bg-white p-3 text-sm text-charcoal outline-none placeholder:text-muted focus:border-forest focus:ring-2 focus:ring-forest/15"></textarea>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="publish-photo" class="mb-1.5 block text-xs font-medium text-charcoal">Photo du livre (facultatif)</label>
+          <input id="publish-photo" type="file" accept="image/*" class="block w-full rounded-[10px] border border-field bg-surface text-xs text-muted file:mr-3 file:h-[44px] file:border-0 file:bg-forest file:px-4 file:text-xs file:font-semibold file:text-white hover:file:bg-forest-dark">
         </div>
       </div>
-      <p class="mt-3 text-xs text-ink/50">L'ajout d'une image de couverture sera facultatif dans l'application finale.</p>
-      <button class="mt-5 h-11 w-full rounded-[7px] bg-tomato text-sm font-semibold text-white transition hover:bg-[#bd5037]" type="submit">Publier mon annonce</button>
-      <p id="publish-feedback" class="mt-3 hidden rounded-[7px] bg-limewash p-3 text-sm font-medium text-moss" role="status"></p>
-    </form>
-  </dialog>
 
-  <!-- Dialogue Connexion -->
-  <dialog id="login-dialog" class="w-[calc(100%-2rem)] max-w-sm rounded-[10px] border border-line bg-paper p-0 text-ink shadow-2xl">
-    <form id="login-form" class="p-6 sm:p-7">
+      <p id="publish-feedback" class="mt-4 hidden rounded-[10px] px-3 py-2.5 text-xs font-medium" role="status"></p>
+      <button type="submit" class="mt-4 h-[46px] w-full rounded-[10px] bg-forest text-sm font-semibold text-white transition hover:bg-forest-dark">Publier mon annonce</button>
+    </form>
+  </div>
+
+  <!-- 4. Modale Connexion / Inscription (Preline Tabs) -->
+  <div id="auth-modal" class="hs-overlay fixed inset-0 z-50 hidden size-full overflow-y-auto overflow-x-hidden p-4 pointer-events-none" role="dialog" tabindex="-1" aria-labelledby="auth-modal-title" aria-modal="true">
+    <div class="hs-overlay-panel pointer-events-auto relative w-full max-w-md rounded-[14px] border border-borderline bg-white p-6 shadow-2xl">
       <div class="flex items-start justify-between gap-4">
         <div>
-          <p class="text-xs font-bold uppercase tracking-[.12em] text-tomato">Compte étudiant</p>
-          <h2 class="mt-1 font-display text-2xl font-semibold">Se connecter</h2>
+          <p class="text-xs font-semibold uppercase tracking-[0.12em] text-forest">Compte étudiant</p>
+          <h2 id="auth-modal-title" class="mt-1 text-[20px] font-semibold text-charcoal">Accéder à ReBook</h2>
         </div>
-        <button class="close-dialog grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line bg-white" type="button" aria-label="Fermer"><i data-lucide="x" class="h-4 w-4"></i></button>
+        <button type="button" data-close-overlay="#auth-modal" class="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-borderline bg-surface text-charcoal transition hover:border-forest" aria-label="Fermer">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
       </div>
-      <label class="mt-5 block text-sm font-semibold" for="login-email">Email</label>
-      <input id="login-email" type="email" class="mt-1.5 h-11 w-full rounded-[7px] border border-line bg-white px-3 text-sm outline-none focus:border-moss" placeholder="etudiant@exemple.edu" required>
-      <label class="mt-4 block text-sm font-semibold" for="login-password">Mot de passe</label>
-      <input id="login-password" type="password" class="mt-1.5 h-11 w-full rounded-[7px] border border-line bg-white px-3 text-sm outline-none focus:border-moss" placeholder="••••••••" required>
-      <button class="mt-5 h-11 w-full rounded-[7px] bg-moss text-sm font-semibold text-white transition hover:bg-[#294834]" type="submit">Connexion</button>
-      <p id="login-feedback" class="mt-3 hidden rounded-[7px] bg-limewash p-3 text-sm font-medium text-moss" role="status"></p>
-    </form>
-  </dialog>
 
+      <!-- Onglets Preline UI -->
+      <div class="mt-4 grid grid-cols-2 gap-2 rounded-[10px] bg-surface p-1" role="tablist" aria-label="Connexion ou inscription">
+        <button type="button" id="tab-login-btn" data-hs-tab="#tab-login" aria-controls="tab-login" role="tab" class="active h-9 rounded-[8px] border border-transparent text-xs font-semibold text-charcoal transition">Connexion</button>
+        <button type="button" id="tab-register-btn" data-hs-tab="#tab-register" aria-controls="tab-register" role="tab" class="h-9 rounded-[8px] border border-transparent text-xs font-semibold text-charcoal transition">Inscription</button>
+      </div>
+
+      <!-- Formulaire Connexion -->
+      <div id="tab-login" role="tabpanel" aria-labelledby="tab-login-btn" class="mt-4">
+        <form id="login-form" novalidate>
+          <div>
+            <label for="login-email" class="mb-1.5 block text-xs font-medium text-charcoal">Email *</label>
+            <input id="login-email" type="email" required placeholder="etudiant@exemple.ma" class="h-[46px] w-full rounded-[10px] border border-field bg-white px-3 text-sm text-charcoal outline-none placeholder:text-muted focus:border-forest focus:ring-2 focus:ring-forest/15">
+          </div>
+          <div class="mt-3.5">
+            <label for="login-password" class="mb-1.5 block text-xs font-medium text-charcoal">Mot de passe *</label>
+            <input id="login-password" type="password" required placeholder="••••••••" class="h-[46px] w-full rounded-[10px] border border-field bg-white px-3 text-sm text-charcoal outline-none placeholder:text-muted focus:border-forest focus:ring-2 focus:ring-forest/15">
+          </div>
+          <p id="login-feedback" class="mt-3 hidden rounded-[10px] px-3 py-2.5 text-xs font-medium" role="status"></p>
+          <button type="submit" class="mt-4 h-[46px] w-full rounded-[10px] bg-forest text-sm font-semibold text-white transition hover:bg-forest-dark">Se connecter</button>
+        </form>
+      </div>
+
+      <!-- Formulaire Inscription -->
+      <div id="tab-register" role="tabpanel" aria-labelledby="tab-register-btn" class="mt-4 hidden">
+        <form id="register-form" novalidate>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div class="sm:col-span-2">
+              <label for="register-name" class="mb-1.5 block text-xs font-medium text-charcoal">Nom complet *</label>
+              <input id="register-name" type="text" required placeholder="Ex. Sara Benali" class="h-[46px] w-full rounded-[10px] border border-field bg-white px-3 text-sm text-charcoal outline-none placeholder:text-muted focus:border-forest focus:ring-2 focus:ring-forest/15">
+            </div>
+            <div class="sm:col-span-2">
+              <label for="register-email" class="mb-1.5 block text-xs font-medium text-charcoal">Email *</label>
+              <input id="register-email" type="email" required placeholder="sara@exemple.ma" class="h-[46px] w-full rounded-[10px] border border-field bg-white px-3 text-sm text-charcoal outline-none placeholder:text-muted focus:border-forest focus:ring-2 focus:ring-forest/15">
+            </div>
+            <div>
+              <label for="register-ville" class="mb-1.5 block text-xs font-medium text-charcoal">Ville *</label>
+              <select id="register-ville" required class="rebook-select h-[46px] w-full rounded-[10px] border border-field bg-white px-3 text-sm text-charcoal outline-none focus:border-forest focus:ring-2 focus:ring-forest/15">
+                <option value="">Choisir...</option>
+                <option>Tanger</option>
+                <option>Rabat</option>
+                <option>Casablanca</option>
+                <option>Fès</option>
+                <option>Marrakech</option>
+                <option>Tétouan</option>
+                <option>Agadir</option>
+              </select>
+            </div>
+            <div>
+              <label for="register-filiere" class="mb-1.5 block text-xs font-medium text-charcoal">Filière</label>
+              <input id="register-filiere" type="text" placeholder="Ex. Gestion, Droit..." class="h-[46px] w-full rounded-[10px] border border-field bg-white px-3 text-sm text-charcoal outline-none placeholder:text-muted focus:border-forest focus:ring-2 focus:ring-forest/15">
+            </div>
+            <div class="sm:col-span-2">
+              <label for="register-password" class="mb-1.5 block text-xs font-medium text-charcoal">Mot de passe *</label>
+              <input id="register-password" type="password" required placeholder="8 caractères minimum" class="h-[46px] w-full rounded-[10px] border border-field bg-white px-3 text-sm text-charcoal outline-none placeholder:text-muted focus:border-forest focus:ring-2 focus:ring-forest/15">
+            </div>
+          </div>
+          <p id="register-feedback" class="mt-3 hidden rounded-[10px] px-3 py-2.5 text-xs font-medium" role="status"></p>
+          <button type="submit" class="mt-4 h-[46px] w-full rounded-[10px] bg-lime text-sm font-semibold text-forest transition hover:bg-lime-dark">Créer mon compte</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Preline UI JS -->
+  <script src="https://cdn.jsdelivr.net/npm/preline@2.7.0/dist/preline.js"></script>
   <script>
     lucide.createIcons();
 
-    const searchInput = document.querySelector('#search-input');
-    const cards = [...document.querySelectorAll('.book-item')];
+    if (window.HSStaticMethods) {
+      window.HSStaticMethods.autoInit();
+    }
+
+    // Normalisation pour recherche insensible aux accents et à la casse
+    function normalizeText(value) {
+      return (value || '')
+        .toString()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLocaleLowerCase('fr')
+        .trim();
+    }
+
+    // Ouverture / fermeture fiable des modales Preline hs-overlay
+    function openOverlay(selector) {
+      const el = document.querySelector(selector);
+      if (!el) return;
+      if (window.HSOverlay && typeof window.HSOverlay.open === 'function') {
+        window.HSOverlay.open(el);
+      } else {
+        el.classList.remove('hidden');
+        requestAnimationFrame(() => el.classList.add('open'));
+        document.body.classList.add('overflow-hidden');
+      }
+    }
+
+    function closeOverlay(selector) {
+      const el = document.querySelector(selector);
+      if (!el) return;
+      if (window.HSOverlay && typeof window.HSOverlay.close === 'function') {
+        window.HSOverlay.close(el);
+      } else {
+        el.classList.remove('open');
+        setTimeout(() => el.classList.add('hidden'), 180);
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
+
+    document.querySelectorAll('[data-close-overlay]').forEach((btn) => {
+      btn.addEventListener('click', () => closeOverlay(btn.dataset.closeOverlay));
+    });
+
+    document.querySelectorAll('.hs-overlay').forEach((overlay) => {
+      overlay.addEventListener('click', (event) => {
+        if (event.target === overlay) closeOverlay('#' + overlay.id);
+      });
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        document.querySelectorAll('.hs-overlay.open').forEach((overlay) => {
+          closeOverlay('#' + overlay.id);
+        });
+      }
+    });
+
+    // Helper feedback conforme UI Kit (succès vert #27845A / erreur rouge #D94F4F)
+    function showFeedback(el, message, isError = false) {
+      el.textContent = message;
+      el.classList.remove('hidden', 'bg-success/10', 'text-success', 'bg-danger/10', 'text-danger');
+      el.classList.add(isError ? 'bg-danger/10' : 'bg-success/10', isError ? 'text-danger' : 'text-success');
+    }
+
+    // Références catalogue & filtres
+    const heroSearchInput = document.querySelector('#hero-search-input');
+    const catalogSearchInput = document.querySelector('#catalog-search-input');
+    const filiereSelect = document.querySelector('#filter-filiere');
+    const villeSelect = document.querySelector('#filter-ville');
+    const typeSelect = document.querySelector('#filter-type');
+    const sortSelect = document.querySelector('#sort-select');
     const categoryButtons = [...document.querySelectorAll('.category-filter')];
+    const bookGrid = document.querySelector('#book-grid');
+    const cards = [...document.querySelectorAll('.book-card')];
     const emptyState = document.querySelector('#empty-state');
+    const resultsCount = document.querySelector('#results-count');
+    const clearFiltersBtn = document.querySelector('#clear-filters-btn');
+    const activeFilterBadge = document.querySelector('#active-filter-badge');
+
     let activeCategory = 'all';
     let currentCard = null;
 
+    function syncCategoryButtons(selectedCategory) {
+      activeCategory = selectedCategory;
+      categoryButtons.forEach((btn) => {
+        const selected = btn.dataset.category === selectedCategory;
+        btn.setAttribute('aria-pressed', String(selected));
+        btn.classList.toggle('bg-forest', selected);
+        btn.classList.toggle('text-white', selected);
+        btn.classList.toggle('font-semibold', selected);
+        btn.classList.toggle('border', !selected);
+        btn.classList.toggle('border-field', !selected);
+        btn.classList.toggle('bg-surface', !selected);
+        btn.classList.toggle('text-charcoal', !selected);
+        btn.classList.toggle('font-medium', !selected);
+      });
+    }
+
     function updateCatalog() {
-      const query = searchInput.value.trim().toLocaleLowerCase('fr');
+      const query = normalizeText(catalogSearchInput.value);
+      const selectedFiliere = filiereSelect.value;
+      const selectedVille = villeSelect.value;
+      const selectedType = typeSelect.value;
+
       const visibleCards = cards.filter((card) => {
-        const matchesText = card.dataset.title.includes(query)
-          || card.dataset.author.toLocaleLowerCase('fr').includes(query)
-          || card.dataset.categoryLabel.toLocaleLowerCase('fr').includes(query);
+        const searchableText = normalizeText(`${card.dataset.title} ${card.dataset.author}`);
+        const matchesQuery = !query || searchableText.includes(query);
         const matchesCategory = activeCategory === 'all' || card.dataset.category === activeCategory;
-        return matchesText && matchesCategory;
+        const matchesFiliere = selectedFiliere === 'all' || card.dataset.filiere === selectedFiliere;
+        const matchesVille = selectedVille === 'all' || card.dataset.ville === selectedVille;
+        const matchesType = selectedType === 'all' || card.dataset.type === selectedType;
+        return matchesQuery && matchesCategory && matchesFiliere && matchesVille && matchesType;
       });
 
-      const sortOrder = document.querySelector('#sort-select').value;
-      if (sortOrder === 'title') visibleCards.sort((a, b) => a.dataset.label.localeCompare(b.dataset.label, 'fr'));
-      if (sortOrder === 'condition') visibleCards.sort((a, b) => Number(a.dataset.conditionRank) - Number(b.dataset.conditionRank));
-      if (sortOrder === 'recent') visibleCards.sort((a, b) => Number(a.dataset.order) - Number(b.dataset.order));
+      const sortOrder = sortSelect.value;
+      visibleCards.sort((a, b) => {
+        if (sortOrder === 'title') return a.dataset.title.localeCompare(b.dataset.title, 'fr');
+        if (sortOrder === 'condition') return Number(a.dataset.conditionRank) - Number(b.dataset.conditionRank);
+        if (sortOrder === 'price-asc') {
+          const pa = Number(a.dataset.price) || Number.MAX_SAFE_INTEGER;
+          const pb = Number(b.dataset.price) || Number.MAX_SAFE_INTEGER;
+          return pa - pb;
+        }
+        if (sortOrder === 'price-desc') {
+          return Number(b.dataset.price) - Number(a.dataset.price);
+        }
+        return Number(a.dataset.order) - Number(b.dataset.order);
+      });
 
-      const grid = document.querySelector('#book-grid');
-      cards.forEach((card) => { card.hidden = !visibleCards.includes(card); });
-      visibleCards.forEach((card) => grid.append(card));
-      emptyState.classList.toggle('hidden', visibleCards.length > 0);
+      cards.forEach((card) => card.classList.add('hidden'));
+      visibleCards.forEach((card) => {
+        card.classList.remove('hidden');
+        bookGrid.append(card);
+      });
+
+      const count = visibleCards.length;
+      resultsCount.textContent = count > 1 ? `${count} livres` : `${count} livre`;
+      emptyState.classList.toggle('hidden', count > 0);
+
+      // Nombre de filtres actifs
+      const activeCount = [
+        Boolean(query),
+        activeCategory !== 'all',
+        selectedFiliere !== 'all',
+        selectedVille !== 'all',
+        selectedType !== 'all'
+      ].filter(Boolean).length;
+
+      clearFiltersBtn.classList.toggle('hidden', activeCount === 0);
+      clearFiltersBtn.classList.toggle('inline-flex', activeCount > 0);
+      activeFilterBadge.textContent = String(activeCount);
+      activeFilterBadge.classList.toggle('hidden', activeCount === 0);
     }
 
-    document.querySelector('#hero-search').addEventListener('submit', (event) => {
+    function resetAllFilters() {
+      heroSearchInput.value = '';
+      catalogSearchInput.value = '';
+      filiereSelect.value = 'all';
+      villeSelect.value = 'all';
+      typeSelect.value = 'all';
+      sortSelect.value = 'recent';
+      syncCategoryButtons('all');
+      updateCatalog();
+    }
+
+    // Synchronisation bidirectionnelle recherche Hero <-> Catalogue
+    heroSearchInput.addEventListener('input', () => {
+      catalogSearchInput.value = heroSearchInput.value;
+      updateCatalog();
+    });
+    catalogSearchInput.addEventListener('input', () => {
+      heroSearchInput.value = catalogSearchInput.value;
+      updateCatalog();
+    });
+
+    document.querySelector('#hero-search-form').addEventListener('submit', (event) => {
       event.preventDefault();
-      document.querySelector('#catalogue').scrollIntoView({ behavior: 'smooth' });
+      catalogSearchInput.value = heroSearchInput.value;
       updateCatalog();
+      document.querySelector('#catalogue').scrollIntoView({ behavior: 'smooth' });
     });
-    searchInput.addEventListener('input', updateCatalog);
-    document.querySelector('#sort-select').addEventListener('change', updateCatalog);
 
-    categoryButtons.forEach((button) => button.addEventListener('click', () => {
-      activeCategory = button.dataset.category;
-      categoryButtons.forEach((item) => {
-        const selected = item === button;
-        item.setAttribute('aria-pressed', String(selected));
-        item.classList.toggle('bg-moss', selected);
-        item.classList.toggle('text-white', selected);
-        item.classList.toggle('font-semibold', selected);
-        item.classList.toggle('border', !selected);
-        item.classList.toggle('border-line', !selected);
-        item.classList.toggle('bg-white', !selected);
-        item.classList.toggle('text-ink/70', !selected);
-        item.classList.toggle('font-medium', !selected);
+    // Raccourcis de recherche Hero
+    document.querySelectorAll('.quick-search').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const q = btn.dataset.query;
+        // Si le raccourci correspond exactement à une catégorie, on active le filtre catégorie
+        const matchingCat = categoryButtons.find(
+          (cb) => normalizeText(cb.textContent) === normalizeText(q)
+        );
+        resetAllFilters();
+        if (matchingCat) {
+          syncCategoryButtons(matchingCat.dataset.category);
+        } else {
+          heroSearchInput.value = q;
+          catalogSearchInput.value = q;
+        }
+        updateCatalog();
+        document.querySelector('#catalogue').scrollIntoView({ behavior: 'smooth' });
       });
-      updateCatalog();
-    }));
+    });
 
-    document.querySelectorAll('.quick-search').forEach((button) => button.addEventListener('click', () => {
-      searchInput.value = button.dataset.query;
-      activeCategory = 'all';
-      categoryButtons[0].click();
-      updateCatalog();
+    // Raccourcis cartes Vente / Échange / Vente et échange
+    document.querySelectorAll('[data-type-shortcut]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        typeSelect.value = btn.dataset.typeShortcut;
+        updateCatalog();
+        document.querySelector('#catalogue').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Filtres selects & catégories
+    [filiereSelect, villeSelect, typeSelect, sortSelect].forEach((el) => {
+      el.addEventListener('change', updateCatalog);
+    });
+    categoryButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        syncCategoryButtons(btn.dataset.category);
+        updateCatalog();
+      });
+    });
+
+    clearFiltersBtn.addEventListener('click', resetAllFilters);
+    document.querySelector('#reset-filters-empty').addEventListener('click', resetAllFilters);
+    document.querySelector('#show-all-btn').addEventListener('click', () => {
+      resetAllFilters();
       document.querySelector('#catalogue').scrollIntoView({ behavior: 'smooth' });
-    }));
+    });
 
-    document.querySelectorAll('.favorite').forEach((button) => button.addEventListener('click', () => {
-      const saved = button.getAttribute('aria-pressed') !== 'true';
-      button.setAttribute('aria-pressed', String(saved));
-      button.setAttribute('aria-label', saved ? 'Retirer des favoris' : 'Ajouter aux favoris');
-      button.classList.toggle('text-tomato', saved);
-      button.querySelector('svg, i')?.setAttribute('fill', saved ? 'currentColor' : 'none');
-    }));
+    // Fermer le menu mobile après un clic sur un lien
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        const mobileMenu = document.querySelector('#navbar-mobile');
+        const toggle = document.querySelector('#navbar-mobile-toggle');
+        if (mobileMenu.classList.contains('open')) {
+          mobileMenu.classList.remove('open');
+          mobileMenu.classList.add('hidden');
+          toggle.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
 
-    const detailsDialog = document.querySelector('#details-dialog');
-    const requestDialog = document.querySelector('#request-dialog');
-    const publishDialog = document.querySelector('#publish-dialog');
-    const loginDialog = document.querySelector('#login-dialog');
+    // Favoris (Could Have — US-15)
+    document.querySelectorAll('.favorite-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isSaved = btn.getAttribute('aria-pressed') !== 'true';
+        btn.setAttribute('aria-pressed', String(isSaved));
+        btn.setAttribute('aria-label', isSaved ? 'Retirer des favoris' : 'Ajouter aux favoris');
+        btn.classList.toggle('text-danger', isSaved);
+        btn.classList.toggle('text-muted', !isSaved);
+        const icon = btn.querySelector('svg');
+        if (icon) icon.setAttribute('fill', isSaved ? 'currentColor' : 'none');
+      });
+    });
 
-    function openRequestDialog(card) {
-      currentCard = card;
-      document.querySelector('#request-title').textContent = card.dataset.label;
-      document.querySelector('#request-meta').textContent = `${card.dataset.author} · ${card.dataset.categoryLabel} · ${card.dataset.condition}`;
-      document.querySelector('#request-message').value = '';
-      document.querySelector('#request-feedback').classList.add('hidden');
-      requestDialog.showModal();
+    // Style dynamique badge type d'annonce
+    function styleTypeBadge(el, type, label) {
+      el.textContent = label;
+      el.className = 'absolute left-3 top-3 rounded-full px-2.5 py-1 text-xs shadow-sm ';
+      if (type === 'vente') el.className += 'bg-forest font-medium text-white';
+      else if (type === 'echange') el.className += 'bg-lime font-semibold text-forest';
+      else el.className += 'bg-sand font-semibold text-forest';
     }
 
-    document.querySelectorAll('.details-button').forEach((button) => button.addEventListener('click', () => {
-      const card = button.closest('.book-item');
-      currentCard = card;
-      document.querySelector('#details-category').textContent = card.dataset.categoryLabel;
-      document.querySelector('#details-title').textContent = card.dataset.label;
-      document.querySelector('#details-author').textContent = card.dataset.author;
-      document.querySelector('#details-condition').textContent = card.dataset.condition;
-      document.querySelector('#details-date').textContent = card.dataset.date;
-      document.querySelector('#details-description').textContent = card.dataset.description;
-      detailsDialog.showModal();
-    }));
+    // Ouverture modale Détails
+    document.querySelectorAll('.details-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.book-card');
+        currentCard = card;
+        const available = card.dataset.available === 'true';
 
-    document.querySelector('#details-request-btn').addEventListener('click', () => {
-      detailsDialog.close();
-      if (currentCard) openRequestDialog(currentCard);
+        const img = document.querySelector('#details-image');
+        img.src = card.dataset.image;
+        img.alt = 'Couverture du livre ' + card.dataset.title;
+
+        styleTypeBadge(document.querySelector('#details-type-badge'), card.dataset.type, card.dataset.typeLabel);
+        document.querySelector('#details-category').textContent = card.dataset.categoryLabel;
+
+        const availEl = document.querySelector('#details-availability');
+        availEl.textContent = available ? 'Disponible' : 'Non disponible';
+        availEl.className = available
+          ? 'rounded-full bg-success/10 px-2 py-0.5 text-[11px] font-medium text-success'
+          : 'rounded-full bg-borderline px-2 py-0.5 text-[11px] font-medium text-muted';
+
+        document.querySelector('#details-modal-title').textContent = card.dataset.title;
+        document.querySelector('#details-author').textContent = card.dataset.author;
+        document.querySelector('#details-filiere').textContent = card.dataset.filiere;
+        document.querySelector('#details-ville').textContent = card.dataset.ville;
+        document.querySelector('#details-condition').textContent = card.dataset.condition;
+        document.querySelector('#details-date').textContent = card.dataset.date;
+        document.querySelector('#details-description').textContent = card.dataset.description;
+
+        const priceEl = document.querySelector('#details-price');
+        if (card.dataset.type === 'echange') {
+          priceEl.textContent = 'Échange uniquement';
+        } else if (card.dataset.type === 'les-deux') {
+          priceEl.textContent = `${card.dataset.price} DH ou échange`;
+        } else {
+          priceEl.textContent = `${card.dataset.price} DH`;
+        }
+
+        const actionBtn = document.querySelector('#details-action-btn');
+        actionBtn.disabled = !available;
+        if (!available) {
+          actionBtn.textContent = 'Annonce indisponible';
+        } else if (card.dataset.type === 'vente') {
+          actionBtn.textContent = `Acheter (${card.dataset.price} DH)`;
+        } else if (card.dataset.type === 'echange') {
+          actionBtn.textContent = 'Proposer un échange';
+        } else {
+          actionBtn.textContent = 'Acheter ou proposer un échange';
+        }
+
+        openOverlay('#details-modal');
+      });
     });
 
-    document.querySelectorAll('.request-button').forEach((button) => button.addEventListener('click', () => {
-      openRequestDialog(button.closest('.book-item'));
-    }));
+    // Modale Proposition (Achat / Échange)
+    function updateExchangeFieldVisibility(type) {
+      const choiceGroup = document.querySelector('#proposal-choice-group');
+      const exchangeGroup = document.querySelector('#exchange-book-group');
+      const selectedMode = document.querySelector('input[name="proposal-mode"]:checked')?.value;
 
-    document.querySelector('#open-publish').addEventListener('click', () => {
+      if (type === 'les-deux') {
+        choiceGroup.classList.remove('hidden');
+        exchangeGroup.classList.toggle('hidden', selectedMode !== 'echange');
+      } else if (type === 'echange') {
+        choiceGroup.classList.add('hidden');
+        exchangeGroup.classList.remove('hidden');
+      } else {
+        choiceGroup.classList.add('hidden');
+        exchangeGroup.classList.add('hidden');
+      }
+      document.querySelector('#exchange-book-error').classList.add('hidden');
+    }
+
+    function openProposalModal(card) {
+      currentCard = card;
+      const type = card.dataset.type;
+      document.querySelector('#proposal-kicker').textContent =
+        type === 'vente' ? 'Proposition d\'achat' : type === 'echange' ? 'Proposition d\'échange' : 'Achat ou échange';
+      document.querySelector('#proposal-modal-title').textContent = card.dataset.title;
+      document.querySelector('#proposal-meta').textContent =
+        `${card.dataset.author} · ${card.dataset.ville} · ${card.dataset.condition}`;
+      document.querySelector('#proposal-buy-label').textContent = `Acheter (${card.dataset.price} DH)`;
+      document.querySelector('#exchange-book-input').value = '';
+      document.querySelector('#proposal-message').value = '';
+      document.querySelector('#proposal-feedback').classList.add('hidden');
+      const buyRadio = document.querySelector('input[name="proposal-mode"][value="achat"]');
+      if (buyRadio) buyRadio.checked = true;
+      updateExchangeFieldVisibility(type);
+      openOverlay('#proposal-modal');
+    }
+
+    document.querySelectorAll('.proposal-btn').forEach((btn) => {
+      btn.addEventListener('click', () => openProposalModal(btn.closest('.book-card')));
+    });
+
+    document.querySelector('#details-action-btn').addEventListener('click', () => {
+      if (!currentCard || currentCard.dataset.available !== 'true') return;
+      closeOverlay('#details-modal');
+      openProposalModal(currentCard);
+    });
+
+    document.querySelectorAll('input[name="proposal-mode"]').forEach((radio) => {
+      radio.addEventListener('change', () => {
+        if (currentCard) updateExchangeFieldVisibility(currentCard.dataset.type);
+      });
+    });
+
+    document.querySelector('#proposal-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!currentCard) return;
+      const type = currentCard.dataset.type;
+      const mode = type === 'les-deux'
+        ? document.querySelector('input[name="proposal-mode"]:checked')?.value
+        : type === 'echange' ? 'echange' : 'achat';
+      const exchangeInput = document.querySelector('#exchange-book-input');
+      const exchangeErr = document.querySelector('#exchange-book-error');
+      const feedback = document.querySelector('#proposal-feedback');
+
+      if (mode === 'echange' && !exchangeInput.value.trim()) {
+        exchangeErr.classList.remove('hidden');
+        exchangeInput.focus();
+        showFeedback(feedback, 'Veuillez renseigner le livre que vous proposez en échange.', true);
+        return;
+      }
+      exchangeErr.classList.add('hidden');
+
+      const label = mode === 'echange' ? 'Proposition d\'échange' : 'Proposition d\'achat';
+      showFeedback(
+        feedback,
+        `${label} prête (simulation). Dans l'application finale, la connexion sera requise pour l'envoyer au propriétaire.`,
+        false
+      );
+    });
+
+    // Modale Publier un livre
+    const publishTypeSelect = document.querySelector('#publish-type');
+    const publishPriceGroup = document.querySelector('#publish-price-group');
+    const publishPriceInput = document.querySelector('#publish-price');
+
+    function syncPublishPriceField() {
+      const needsPrice = publishTypeSelect.value !== 'echange';
+      publishPriceGroup.classList.toggle('hidden', !needsPrice);
+      publishPriceInput.required = needsPrice;
+    }
+    publishTypeSelect.addEventListener('change', syncPublishPriceField);
+
+    function openPublish() {
       document.querySelector('#publish-feedback').classList.add('hidden');
-      publishDialog.showModal();
-    });
-    document.querySelector('#open-login').addEventListener('click', () => {
-      document.querySelector('#login-feedback').classList.add('hidden');
-      loginDialog.showModal();
-    });
-    document.querySelectorAll('.close-dialog').forEach((button) => button.addEventListener('click', () => button.closest('dialog').close()));
-
-    document.querySelector('#request-form').addEventListener('submit', (event) => {
-      event.preventDefault();
-      const feedback = document.querySelector('#request-feedback');
-      feedback.textContent = 'Demande préparée (simulation). Dans l\'application Laravel, la connexion sera requise pour l\'enregistrer.';
-      feedback.classList.remove('hidden');
-    });
+      syncPublishPriceField();
+      openOverlay('#publish-modal');
+    }
+    document.querySelector('#open-publish-btn').addEventListener('click', openPublish);
+    document.querySelectorAll('[data-open-publish]').forEach((b) => b.addEventListener('click', openPublish));
 
     document.querySelector('#publish-form').addEventListener('submit', (event) => {
       event.preventDefault();
+      const form = event.currentTarget;
       const feedback = document.querySelector('#publish-feedback');
-      feedback.textContent = 'Publication prête (simulation). Dans l\'application Laravel, elle sera rattachée à votre compte étudiant.';
-      feedback.classList.remove('hidden');
+      if (!form.checkValidity()) {
+        showFeedback(feedback, 'Merci de compléter tous les champs obligatoires (y compris le prix en DH si le livre est à vendre).', true);
+        return;
+      }
+      showFeedback(
+        feedback,
+        'Annonce validée (simulation). Dans l\'application finale, la connexion sera requise pour la publier dans le catalogue.',
+        false
+      );
     });
+
+    // Modale Connexion / Inscription (gestion propre des onglets Preline)
+    function activateAuthTab(tabName) {
+      const isLogin = tabName === 'login';
+      const loginBtn = document.querySelector('#tab-login-btn');
+      const registerBtn = document.querySelector('#tab-register-btn');
+      const loginPanel = document.querySelector('#tab-login');
+      const registerPanel = document.querySelector('#tab-register');
+
+      loginBtn.classList.toggle('active', isLogin);
+      registerBtn.classList.toggle('active', !isLogin);
+      loginBtn.setAttribute('aria-selected', String(isLogin));
+      registerBtn.setAttribute('aria-selected', String(!isLogin));
+      loginPanel.classList.toggle('hidden', !isLogin);
+      registerPanel.classList.toggle('hidden', isLogin);
+
+      document.querySelector('#login-feedback').classList.add('hidden');
+      document.querySelector('#register-feedback').classList.add('hidden');
+    }
+
+    document.querySelector('#tab-login-btn').addEventListener('click', () => activateAuthTab('login'));
+    document.querySelector('#tab-register-btn').addEventListener('click', () => activateAuthTab('register'));
+
+    function openAuth(tabName) {
+      activateAuthTab(tabName);
+      openOverlay('#auth-modal');
+    }
+    document.querySelector('#open-login-btn').addEventListener('click', () => openAuth('login'));
+    document.querySelector('#open-register-btn').addEventListener('click', () => openAuth('register'));
+    document.querySelectorAll('[data-open-login]').forEach((b) => b.addEventListener('click', () => openAuth('login')));
+    document.querySelectorAll('[data-open-register]').forEach((b) => b.addEventListener('click', () => openAuth('register')));
 
     document.querySelector('#login-form').addEventListener('submit', (event) => {
       event.preventDefault();
       const feedback = document.querySelector('#login-feedback');
-      feedback.textContent = 'Maquette statique : l\'authentification sécurisée sera gérée par Laravel.';
-      feedback.classList.remove('hidden');
+      if (!event.currentTarget.checkValidity()) {
+        showFeedback(feedback, 'Veuillez saisir une adresse email valide et un mot de passe.', true);
+        return;
+      }
+      showFeedback(feedback, 'Maquette statique : la connexion sécurisée sera gérée dans l\'application finale.', false);
     });
 
-    document.querySelector('#reset-filters').addEventListener('click', () => {
-      searchInput.value = '';
-      categoryButtons[0].click();
-      document.querySelector('#sort-select').value = 'recent';
-      updateCatalog();
+    document.querySelector('#register-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const feedback = document.querySelector('#register-feedback');
+      if (!event.currentTarget.checkValidity()) {
+        showFeedback(feedback, 'Veuillez remplir tous les champs obligatoires pour créer un compte.', true);
+        return;
+      }
+      showFeedback(feedback, 'Maquette statique : l\'inscription sera enregistrée dans l\'application finale.', false);
     });
 
-    document.querySelector('#show-all').addEventListener('click', () => {
-      searchInput.value = '';
-      categoryButtons[0].click();
-      updateCatalog();
+    // Initialisation du compteur
+    updateCatalog();
+
+    // Réinitialiser la hauteur inline ajoutée par Preline Collapse lors du redimensionnement vers desktop
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 768) {
+        const panel = document.querySelector('#catalog-filters-panel');
+        if (panel) panel.style.height = '';
+      }
     });
   </script>
 </body>

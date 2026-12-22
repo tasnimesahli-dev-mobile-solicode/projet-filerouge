@@ -1,50 +1,77 @@
-# Vision produit — Plateforme de partage de livres entre étudiants
+# Vision Produit — ReBook
 
-**Nom de travail :** Plateforme de partage de livres entre étudiants  
-**Statut :** proposition initiale à valider avec le Product Owner.
+**Nom du produit :** ReBook  
+**Statut :** Proposition initiale à valider avec le Product Owner.
 
 ## 1. Point de vue
 
 ### Public cible
 
-- Les **étudiants** qui possèdent des livres scolaires ou universitaires qu'ils n'utilisent plus et souhaitent les partager.
-- Les **étudiants** qui recherchent un ouvrage utile à leurs cours ou à leur parcours universitaire.
-- L'**administrateur** chargé de gérer les utilisateurs, maintenir les catégories et modérer les publications non conformes.
+- Les **étudiants** qui possèdent des livres scolaires ou universitaires qu'ils n'utilisent plus et souhaitent les vendre ou les échanger.
+- Les **étudiants** qui recherchent des livres à prix accessible pour leurs études.
+- Les **étudiants** qui souhaitent échanger leurs livres avec d'autres étudiants.
+- L'**administrateur** chargé de gérer les utilisateurs, les catégories et les publications non conformes.
 
 ### Problème identifié
 
-Des livres scolaires et universitaires encore utilisables dorment sur des étagères, tandis que d'autres étudiants peinent à trouver les ouvrages nécessaires à leurs études. Les propositions sont dispersées entre plusieurs groupes ou canaux informels et difficiles à suivre.
+Les livres scolaires et universitaires peuvent être chers pour les étudiants. Certains étudiants ont des livres qu'ils n'utilisent plus, tandis que d'autres cherchent ces mêmes livres à un prix plus accessible.
+
+Les annonces sont souvent publiées dans différents groupes ou réseaux sociaux. Il est donc difficile de trouver rapidement un livre adapté à sa filière et disponible dans sa ville.
 
 ### Besoin
 
-> Créer un espace commun, simple et pratique, où les étudiants peuvent publier leurs livres, découvrir les ouvrages disponibles par catégorie et entrer en relation avec leur propriétaire grâce à un suivi clair des demandes.
+> Créer une plateforme simple et pratique qui permet aux étudiants de tout le Maroc de publier, rechercher, acheter, vendre et échanger des livres scolaires et universitaires.
 
 ## 2. Vision produit
 
-La plateforme met en relation les étudiants qui proposent des livres avec ceux qui souhaitent en obtenir. Elle centralise les annonces, organise les ouvrages par catégories (Informatique, Mathématiques, Physique, Droit, Langues, Économie, etc.) et permet de suivre les demandes jusqu'à leur traitement par le propriétaire.
+ReBook est une plateforme web qui met en relation les étudiants de tout le Maroc autour des livres scolaires et universitaires.
 
-Le projet privilégie la simplicité et la réutilisation : aucune transaction financière ni paiement en ligne n'est inclus dans le MVP. Les modalités pratiques de don ou de prêt et de remise du livre sont à confirmer selon les règles définies avec le Product Owner.
+Elle permet aux étudiants de :
+
+- Publier des annonces pour vendre leurs livres.
+- Rechercher et acheter des livres d'occasion à prix accessible.
+- Proposer des échanges avec d'autres étudiants.
+- Rechercher des livres par titre, auteur ou catégorie.
+- Filtrer les annonces par filière et par ville.
+- Consulter les informations du livre : photo, description, état et prix si le livre est à vendre.
+
+Un étudiant peut être acheteur, vendeur et échangeur selon ses besoins.
+
+Le projet privilégie la simplicité, l'accessibilité et la réutilisation des livres. Les modalités de contact et de remise du livre seront définies avec le Product Owner.
 
 ## 3. Piliers
 
 | Pilier | Description |
 |---|---|
-| Réemploi | Donner une deuxième vie aux livres scolaires et universitaires déjà utilisés. |
-| Accessibilité | Faciliter l'accès aux ouvrages et leur découverte par titre, auteur ou catégorie. |
-| Communauté | Créer une dynamique d'entraide et de partage entre étudiants. |
-| Simplicité | Offrir un parcours clair et responsive pour publier, rechercher et demander un livre. |
+| Réutilisation | Donner une deuxième vie aux livres déjà utilisés. |
+| Accessibilité | Permettre aux étudiants de trouver des livres à des prix accessibles. |
+| Économie | Aider les étudiants à réduire leurs dépenses liées aux livres. |
+| Échange | Faciliter l'échange de livres entre étudiants. |
+| Recherche | Trouver des livres par titre, auteur, catégorie, filière et ville. |
+| Simplicité | Proposer une plateforme claire, facile à utiliser et responsive. |
 
 ## 4. Indicateurs de réussite proposés
 
-Les objectifs chiffrés ci-dessous sont des hypothèses à valider après définition de la durée du pilote.
+Les objectifs chiffrés ci-dessous sont des hypothèses à valider avec le Product Owner.
 
 | Indicateur | Cible initiale proposée |
 |---|---:|
-| Annonces complètes publiées pendant le pilote | 30 |
-| Annonces avec catégorie et état renseignés | 95 % |
+| Annonces de livres publiées pendant le pilote | 30 |
+| Annonces avec les informations obligatoires complètes | 95 % |
+| Annonces avec une catégorie, une filière et une ville renseignées | 95 % |
 | Demandes recevant une réponse du propriétaire | 70 % |
 | Pages consultables confortablement sur mobile | 100 % |
 
 ## 5. Hors vision immédiate
 
-Paiement en ligne, commission, livraison intégrée, messagerie instantanée, application mobile native, recommandations algorithmiques et système d'avis ne font pas partie du MVP.
+Les fonctionnalités suivantes ne font pas partie du MVP :
+
+- Paiement en ligne.
+- Commission sur les ventes.
+- Service de livraison intégré.
+- Messagerie instantanée.
+- Application mobile native.
+- Recommandations automatiques par intelligence artificielle.
+- Système d'avis et de notation.
+
+Les modalités de contact et de remise des livres restent à définir avec le Product Owner.

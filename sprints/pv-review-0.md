@@ -1,72 +1,70 @@
-# Procès-verbal — Sprint Review 0
+# Procès-Verbal de Sprint Review 0 : Cadrage & Prototype
 
-**Projet :** Plateforme de partage de livres entre étudiants  
-**Product Owner :** ESSARRAJ Fouad  
-**Réalisé par :** Tasnime Sahli  
-**Branche Git :** `sprint-0`  
-**Sprint :** Sprint 0 — Cadrage, conception et socle technique  
-**Date :** 21/12/2026
+## 1. Fiche d'Identification de la Séance
 
-## 1. Objectif du Sprint 0
+- **Projet :** ReBook — Plateforme de vente et d'échange de livres entre étudiants
+- **Sprint évalué :** Sprint 0 — Cadrage, Analyse des Besoins et Conception UX/UI
+- **Participants :** Product Owner, Scrum Master et équipe de réalisation — noms à compléter.
+- **Sprint Goal rappelé :** Comprendre les besoins des étudiants, définir le périmètre du MVP, organiser le Product Backlog et préparer une première maquette de la plateforme ReBook.
 
-L'objectif du Sprint 0 était de cadrer la **Plateforme de partage de livres entre étudiants**, d'analyser les besoins des étudiants et de l'administrateur, de définir le Product Backlog et le modèle de données initial, de produire la maquette HTML responsive et de mettre en place le socle technique Laravel / MySQL / PHPUnit.
+## 2. Démonstration & Vérification du Prototype
 
-La plateforme vise à mettre en relation les étudiants qui possèdent des livres scolaires ou universitaires déjà utilisés avec ceux qui souhaitent en obtenir, afin d'encourager le partage et la réutilisation.
+La démonstration porte sur la maquette de la page d'accueil ReBook, préparée en HTML, Tailwind CSS et Preline UI.
 
-## 2. Présentation des livrables
+- **Scénario 1 — Page d'accueil :** Présentation de ReBook et accès au catalogue des livres.
+- **Scénario 2 — Recherche de livres :** Recherche par titre ou auteur.
+- **Scénario 3 — Filtrage :** Filtrage des livres par catégorie, filière et ville.
+- **Scénario 4 — Consultation d'un livre :** Affichage des informations du livre : titre, auteur, catégorie, description, état, photos, prix et type d'annonce.
+- **Scénario 5 — Vente :** Présentation d'une annonce de vente avec son prix.
+- **Scénario 6 — Échange :** Présentation d'une annonce permettant aux étudiants de proposer un échange.
+- **Scénario 7 — Publication :** Présentation du parcours pour publier un livre à vendre ou à échanger.
+- **Scénario 8 — Affichage responsive :** Vérification de la maquette sur ordinateur, tablette et mobile à réaliser avant validation définitive.
 
-### A. Cadrage, vision produit et Product Backlog
+**Limite de la maquette :** Les livres et les annonces sont des données de démonstration. La maquette ne possède pas encore de backend, de base de données ni d'authentification réelle. Les ventes et les échanges ne sont pas encore fonctionnels.
 
-| Livrable | Description | Statut |
-|---|---|---|
-| `README.md` | Présentation du projet, organisation du dépôt et guide d'installation du socle Laravel. | Réalisé |
-| `docs/cadrage/note-cadrage.md` | Contexte, objectifs, périmètre MVP, acteurs, règles métier et risques. | Réalisé |
-| `docs/cadrage/stack-technique.md` | Stack technique retenue (PHP 8.3, Laravel 13, MySQL 8, Blade, Tailwind CSS, PHPUnit). | Réalisé |
-| `docs/produit/vision-produit.md` | Vision produit, piliers (réemploi, accessibilité, communauté, simplicité) et indicateurs. | Réalisé |
-| `docs/architecture/README.md` | Modèle relationnel initial à 4 tables (`Utilisateur`, `Article`, `Categorie`, `Demande`). | Réalisé |
-| `scrum/product-backlog.md` | Epics, 15 User Stories priorisées (MoSCoW), règles de gestion et estimations initiales. | Réalisé |
+## 3. Audit de Conformité à la Definition of Done (DoD)
 
-### B. Analyse utilisateurs et conception visuelle
+- **Documentation de cadrage :** Note de cadrage et Vision Produit ReBook préparées.
+- **Analyse utilisateur :** Questions d'entretien, cartes d'empathie et personas préparés. Les hypothèses restent à vérifier avec des entretiens réels.
+- **Conception UX :** User Flow de la page d'accueil défini avec les parcours acheteur, vendeur, échangeur et visiteur.
+- **Filtres :** Recherche et filtres par catégorie, filière et ville intégrés dans le parcours prévu.
+- **UI Kit :** Identité visuelle, couleurs, typographie, boutons, cartes et composants définis.
+- **Maquette :** Maquette existante dans le dossier `maquette/`, à améliorer et à vérifier sur les différents écrans.
+- **Product Backlog :** Epics, User Stories, priorités MoSCoW et estimations initiales préparés.
+- **Stack technique :** À confirmer avec le Product Owner avant le développement.
+- **Tests automatisés :** Aucun test automatisé déclaré à ce stade. Ils seront préparés pendant le développement.
 
-| Livrable | Description | Statut |
-|---|---|---|
-| `docs/analyse/empathie.md` | Synthèse des besoins, attentes et frustrations des étudiants et de l'administrateur. | Réalisé |
-| `docs/analyse/personas.md` | Trois personas de travail (Lina, Yassine, Samira). | Réalisé |
-| `docs/conception/user-flow.md` | Parcours principal de recherche et de demande de livre, plus publication et administration. | Réalisé |
-| `docs/conception/ui-kit.md` | Palette, typographie, grille responsive, composants et états métier. | Réalisé |
-| `docs/conception/maquettes/index.html` | Maquette HTML responsive (catalogue, recherche, filtres par catégorie, détails, publication, demande, connexion). | Réalisé |
+**État de la DoD :** Les livrables de cadrage et de conception sont préparés. Les entretiens, la validation du MVP, les tests utilisateurs, la vérification responsive et la confirmation de la stack technique restent à effectuer.
 
-### C. Socle technique (`src/`)
+## 4. Bilan du Périmètre Sprint 0
 
-| Livrable | Description | Statut |
-|---|---|---|
-| Installation Laravel (`src/`) | Projet Laravel 13 (`v13.11.0`, framework `v13.48.0`) installé via Composer dans `src/`. | Réalisé |
-| Configuration MySQL (`.env` / `.env.testing`) | Deux environnements MySQL configurés (`partage_livres` et `partage_livres_test`). | Configuré (`DB_PASSWORD` local à renseigner) |
-| Route `/hello` | `HelloWorldController`, vue `resources/views/hello.blade.php` et route nommée `hello`. | Réalisé |
-| Test PHPUnit | `tests/Feature/HelloWorldTest.php` exécuté avec `php artisan test --filter=HelloWorldTest` : **1 passed, 4 assertions (514 ms)**. | Validé |
+- **Cadrage & Vision Produit :** `note-cadrage.md` et `vision-produit.md` — Première version préparée.
+- **Empathie & Personas :** `cartes-empathie.md` et `personas.md` — Première version disponible ; collecte terrain à compléter.
+- **Product Backlog :** `product-backlog-initial.md` — Backlog organisé par Epics, User Stories et priorités MoSCoW.
+- **Planification Scrum :** `planification-sprint-0.md` — Plan du Sprint 0 préparé.
+- **Rétrospective :** `retrospective-sprint-0.md` — Bilan du Sprint 0 préparé.
+- **User Flow :** `user-flow-accueil.md` — Parcours de recherche, consultation, vente et échange décrits.
+- **UI Kit :** `ui-kit.md` — Première identité visuelle et composants définis.
+- **Maquette :** `maquette/` — Maquette de la page d'accueil préparée ; améliorations et tests à compléter.
+- **Socle technique :** Non réalisé dans ce Sprint 0 — développement backend, base de données et authentification à planifier.
 
-## 3. Points de vigilance et décisions attendues
+## 5. Décision & Suites à Donner
 
-- Confirmer le nom définitif de la plateforme.
-- Trancher les modalités de partage (don, prêt, ou choix laissé au propriétaire sur chaque annonce).
-- Préciser si une adresse email institutionnelle est exigée pour prouver le statut étudiant.
-- Définir les informations de contact visibles après acceptation d'une demande.
-- Définir le comportement exact lorsqu'un livre reçoit plusieurs demandes simultanées.
+- **Décision proposée :** **GO conditionnel** pour le Sprint 1, consacré à la préparation du socle technique et au développement des premières fonctionnalités de ReBook.
 
-## 4. Retour du Product Owner
+- **Conditions avant ou pendant le Sprint 1 :**
+  - Compléter les entretiens avec des étudiants.
+  - Valider le MVP avec le Product Owner.
+  - Vérifier la maquette sur ordinateur, tablette et mobile.
+  - Confirmer la stack technique.
+  - Préparer l'environnement de développement.
 
-*À compléter après la présentation réelle devant le Product Owner :*
+- **Objectif proposé du Sprint 1 :** Préparer le projet technique, créer la base de données et commencer le développement du catalogue des livres avec la recherche par titre ou auteur et les filtres par catégorie, filière et ville.
 
-- Points positifs relevés :
-- Remarques et axes d'amélioration :
-
-## 5. Décision
-
-**Décision du Product Owner :** À compléter (`GO` / `NO-GO`).
-
-**Proposition :** Passage au Sprint 1 (migrations et modèles `Utilisateur`, `Categorie`, `Article`, `Demande`, authentification étudiant, catalogue public, recherche et filtrage par catégorie), sous réserve de validation par le Product Owner.
-
----
-
-**Validation du Product Owner :** À compléter.  
-**Date de validation :** À compléter.
+- **Points à suivre :**
+  - Prix accessibles pour les étudiants.
+  - État et qualité des livres publiés.
+  - Fiabilité des annonces.
+  - Pertinence des filtres par filière et ville.
+  - Simplicité des propositions de vente et d'échange.
+  - Organisation du contact entre les étudiants, à définir avec le Product Owner.

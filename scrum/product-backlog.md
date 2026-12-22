@@ -1,149 +1,179 @@
-# Product Backlog Initial : Plateforme de Partage de Livres
+# Product Backlog Initial — ReBook
 
-**Version :** 1.0 — Backlog initial du Sprint 0  
-**Zone pilote envisagée :** Tanger  
-**Statut :** Proposition à valider avec les étudiants.
+**Version :** 2.0 — Backlog initial du Sprint 0  
+**Zone cible :** Tout le Maroc  
+**Statut :** Proposition initiale à valider avec le Product Owner.
 
 ## 1. Règles du Backlog
 
-Le backlog s'appuie sur la note de cadrage et la vision produit. Les besoins détaillés devront être confirmés après la recherche utilisateur.
+Le backlog s'appuie sur la Vision Produit et la Note de Cadrage de ReBook.
 
 - **Format User Story :** « En tant que [Persona], je veux [Action] afin de [Bénéfice] ».
 - **Critères INVEST :** Indépendante, Négociable, Valeur, Estimable, Petite et Testable.
 - **Priorisation MoSCoW :**
-  - **Must Have :** indispensable pour le MVP.
-  - **Should Have :** important, mais le MVP peut fonctionner sans.
-  - **Could Have :** amélioration utile si le temps le permet.
-  - **Won't Have (pour cette version) :** volontairement exclu du MVP actuel.
-- **Estimation :** les points sont des Story Points indicatifs (échelle relative 1, 2, 3, 5, 8). Ils ne représentent pas des heures ou des jours.
-- **Règle de validation :** chaque User Story devra avoir des critères d'acceptation avant son intégration dans un Sprint.
+  - Must Have : indispensable pour le MVP.
+  - Should Have : important.
+  - Could Have : amélioration utile.
+  - Won't Have : exclu du MVP actuel.
+- **Estimation :** Story Points indicatifs (1, 2, 3, 5, 8). Ils ne représentent pas des heures ou des jours.
+- Chaque User Story devra avoir des critères d'acceptation avant son intégration dans un Sprint.
 
 ## 2. Grands Blocs (Epics)
 
-- **Epic 1 — Découverte des livres :** consulter les livres publiés, rechercher un livre et filtrer les résultats par catégorie.
-- **Epic 2 — Gestion des comptes :** permettre aux étudiants de créer un compte et de se connecter.
-- **Epic 3 — Gestion des publications :** permettre aux étudiants de publier, modifier et supprimer leurs livres.
-- **Epic 4 — Gestion des demandes de partage :** permettre aux étudiants d'envoyer des demandes et aux propriétaires de les gérer.
-- **Epic 5 — Administration :** permettre à l'administrateur de gérer les utilisateurs, les catégories et les publications.
+- **Epic 1 — Découverte des livres :** consulter, rechercher et filtrer les livres par catégorie, filière et ville.
+- **Epic 2 — Gestion des comptes :** créer un compte et se connecter.
+- **Epic 3 — Gestion des publications :** publier, modifier et supprimer une annonce de vente ou d'échange.
+- **Epic 4 — Gestion des ventes et échanges :** envoyer une demande d'achat ou proposer un échange et gérer les demandes.
+- **Epic 5 — Administration :** gérer les utilisateurs, les catégories et les publications.
 
 ## 3. Liste des User Stories (MoSCoW)
 
-### Must Have (Indispensable pour le MVP)
+### Must Have — Indispensable pour le MVP
 
-- **US-01 — Consulter les livres disponibles (Epic 1, 3 pts) :**
+**US-01 — Consulter les livres disponibles (Epic 1, 3 pts)**
 
-  En tant qu'étudiant, je veux consulter la liste des livres publiés afin de découvrir les livres disponibles.
+En tant qu'étudiant, je veux consulter les livres publiés afin de découvrir les livres disponibles.
 
-  - **Critères d'acceptation :** seuls les livres publiés sont affichés ; chaque livre présente au minimum son titre, son auteur, son état et une image lorsqu'elle est disponible.
+Critères d'acceptation :
+- Seules les annonces disponibles sont affichées.
+- Chaque annonce présente le titre, l'auteur, l'image si disponible et le type d'annonce.
 
-- **US-02 — Rechercher un livre (Epic 1, 5 pts) :**
+**US-02 — Rechercher un livre (Epic 1, 5 pts)**
 
-  En tant qu'étudiant, je veux rechercher un livre par son titre ou son auteur afin de trouver rapidement le livre souhaité.
+En tant qu'étudiant, je veux rechercher un livre par titre ou auteur afin de trouver rapidement le livre souhaité.
 
-  - **Critères d'acceptation :** la recherche affiche les livres correspondants ; un message apparaît lorsqu'aucun livre ne correspond à la recherche.
+Critères d'acceptation :
+- Les résultats correspondent à la recherche.
+- Un message apparaît si aucun résultat n'est trouvé.
 
-- **US-03 — Filtrer les livres par catégorie (Epic 1, 3 pts) :**
+**US-03 — Filtrer les livres par catégorie (Epic 1, 3 pts)**
 
-  En tant qu'étudiant, je veux filtrer les livres par catégorie afin de trouver les livres d'un domaine précis.
+En tant qu'étudiant, je veux filtrer les livres par catégorie afin de trouver les ouvrages d'un domaine précis.
 
-  - **Critères d'acceptation :** les livres affichés correspondent à la catégorie choisie ; l'étudiant peut revenir à la liste complète.
+Critères d'acceptation :
+- Les résultats correspondent à la catégorie choisie.
+- Je peux réinitialiser le filtre.
 
-- **US-04 — Consulter le détail d'un livre (Epic 1, 3 pts) :**
+**US-04 — Filtrer les livres par filière (Epic 1, 3 pts)**
 
-  En tant qu'étudiant, je veux consulter les détails d'un livre afin de connaître ses informations avant d'envoyer une demande.
+En tant qu'étudiant, je veux filtrer les livres par filière afin de trouver les ouvrages adaptés à mes études.
 
-  - **Critères d'acceptation :** la fiche présente le titre, l'auteur, la description, l'état, l'image lorsqu'elle existe et la catégorie du livre.
+Critères d'acceptation :
+- Chaque annonce possède une filière concernée.
+- Les résultats correspondent à la filière choisie.
 
-- **US-05 — Créer un compte et se connecter (Epic 2, 5 pts) :**
+**US-05 — Filtrer les livres par ville (Epic 1, 3 pts)**
 
-  En tant qu'étudiant, je veux créer un compte et me connecter afin d'utiliser les fonctionnalités de la plateforme.
+En tant qu'étudiant, je veux filtrer les livres par ville afin de trouver des livres proposés dans une ville qui me convient.
 
-  - **Critères d'acceptation :** l'étudiant peut créer un compte, se connecter et se déconnecter ; les mots de passe sont enregistrés de manière sécurisée ; les fonctionnalités réservées aux membres nécessitent une connexion.
+Critères d'acceptation :
+- Chaque annonce indique la ville du propriétaire.
+- Les résultats correspondent à la ville choisie.
 
-- **US-06 — Publier un livre (Epic 3, 5 pts) :**
+**US-06 — Consulter le détail d'un livre (Epic 1, 3 pts)**
 
-  En tant qu'étudiant, je veux publier un livre avec ses informations afin de le proposer aux autres étudiants.
+En tant qu'étudiant, je veux consulter les détails d'un livre afin de connaître son état et ses conditions de vente ou d'échange.
 
-  - **Critères d'acceptation :** le formulaire demande le titre, l'auteur, la description, l'état, la catégorie et une image si disponible ; les champs obligatoires sont contrôlés ; le livre est associé à son propriétaire.
+Critères d'acceptation :
+- La fiche affiche le titre, l'auteur, la description, la catégorie, la filière, la ville et l'état.
+- Le prix est affiché si le livre est à vendre.
+- Le type d'annonce est visible.
 
-- **US-07 — Modifier sa publication (Epic 3, 3 pts) :**
+**US-07 — Créer un compte et se connecter (Epic 2, 5 pts)**
 
-  En tant qu'étudiant, je veux modifier les informations de mon livre afin de garder ma publication à jour.
+En tant qu'étudiant, je veux créer un compte et me connecter afin d'utiliser les fonctionnalités réservées aux membres.
 
-  - **Critères d'acceptation :** un étudiant peut modifier uniquement ses propres publications ; les modifications sont enregistrées.
+Critères d'acceptation :
+- L'étudiant peut créer un compte, se connecter et se déconnecter.
+- Le mot de passe est enregistré de manière sécurisée.
+- Les fonctionnalités réservées aux membres nécessitent une connexion.
 
-- **US-08 — Supprimer sa publication (Epic 3, 3 pts) :**
+**US-08 — Publier une annonce (Epic 3, 8 pts)**
 
-  En tant qu'étudiant, je veux supprimer ma publication afin de retirer un livre que je ne souhaite plus partager.
+En tant qu'étudiant, je veux publier un livre afin de le vendre, l'échanger ou proposer les deux possibilités.
 
-  - **Critères d'acceptation :** un étudiant peut supprimer uniquement ses propres publications ; une confirmation est demandée avant la suppression.
+Critères d'acceptation :
+- Le formulaire contient le titre, l'auteur, la description, la catégorie, la filière, la ville, l'état et les photos.
+- L'étudiant choisit le type d'annonce : Vente, Échange ou Vente et Échange.
+- Le prix est obligatoire pour une annonce de vente.
+- L'annonce est associée à son propriétaire.
 
-- **US-09 — Envoyer une demande de partage (Epic 4, 5 pts) :**
+**US-09 — Modifier sa publication (Epic 3, 3 pts)**
 
-  En tant qu'étudiant, je veux envoyer une demande au propriétaire d'un livre afin de demander son partage.
+En tant qu'étudiant, je veux modifier mon annonce afin de garder ses informations à jour.
 
-  - **Critères d'acceptation :** l'étudiant connecté peut envoyer une demande depuis la fiche du livre ; la demande est enregistrée avec le statut « en attente » ; le propriétaire du livre ne peut pas demander son propre livre.
+Critères d'acceptation :
+- L'étudiant peut modifier uniquement ses propres annonces.
+- Les modifications sont enregistrées.
 
-- **US-10 — Consulter les demandes reçues (Epic 4, 3 pts) :**
+**US-10 — Supprimer sa publication (Epic 3, 3 pts)**
 
-  En tant que propriétaire d'un livre, je veux consulter les demandes reçues afin de savoir quels étudiants souhaitent partager mes livres.
+En tant qu'étudiant, je veux supprimer mon annonce afin de retirer un livre que je ne propose plus.
 
-  - **Critères d'acceptation :** le propriétaire voit les demandes concernant ses publications ; chaque demande présente le livre concerné, l'étudiant demandeur, le message et le statut.
+Critères d'acceptation :
+- Seul le propriétaire peut supprimer son annonce.
+- Une confirmation est demandée avant la suppression.
 
-### Should Have (Important)
+**US-11 — Envoyer une demande d'achat (Epic 4, 5 pts)**
 
-- **US-11 — Accepter ou refuser une demande (Epic 4, 5 pts) :**
+En tant qu'étudiant, je veux contacter le propriétaire d'un livre à vendre afin de manifester mon intérêt pour l'achat.
 
-  En tant que propriétaire d'un livre, je veux accepter ou refuser une demande afin de gérer le partage de mes livres.
+Critères d'acceptation :
+- L'étudiant connecté peut envoyer une demande.
+- La demande concerne un livre proposé à la vente.
+- Le propriétaire ne peut pas demander son propre livre.
 
-  - **Critères d'acceptation :** le propriétaire peut accepter ou refuser une demande concernant son livre ; le statut de la demande est mis à jour ; seul le propriétaire concerné peut effectuer cette action.
+**US-12 — Proposer un échange (Epic 4, 5 pts)**
 
-- **US-12 — Gérer les comptes utilisateurs (Epic 5, 5 pts) :**
+En tant qu'étudiant, je veux proposer un échange contre un livre afin d'échanger mes livres avec un autre étudiant.
 
-  En tant qu'administrateur, je veux consulter et gérer les comptes utilisateurs afin de maintenir une plateforme organisée.
+Critères d'acceptation :
+- L'étudiant peut proposer un échange sur une annonce compatible.
+- Il peut préciser le livre qu'il propose.
+- Le propriétaire peut consulter la proposition.
 
-  - **Critères d'acceptation :** l'administrateur peut consulter la liste des utilisateurs et effectuer les actions de gestion autorisées ; un étudiant ne peut pas accéder à cette partie.
+### Should Have — Important
 
-- **US-13 — Gérer les catégories (Epic 5, 3 pts) :**
+**US-13 — Gérer les demandes (Epic 4, 5 pts)**
 
-  En tant qu'administrateur, je veux ajouter, modifier et supprimer les catégories afin d'organiser les livres publiés.
+En tant que propriétaire, je veux accepter ou refuser les demandes reçues afin de gérer mes annonces.
 
-  - **Critères d'acceptation :** l'administrateur peut ajouter une catégorie, modifier son nom ou sa description et supprimer une catégorie selon les règles définies.
+Critères d'acceptation :
+- Le propriétaire consulte ses demandes.
+- Il peut accepter ou refuser une demande.
+- Le statut est mis à jour.
 
-### Could Have (Confort / Évolution)
+**US-14 — Gérer les comptes utilisateurs (Epic 5, 5 pts)**
 
-- **US-14 — Modérer les publications (Epic 5, 4 pts) :**
+En tant qu'administrateur, je veux gérer les comptes afin de maintenir une plateforme organisée.
 
-  En tant qu'administrateur, je veux examiner les publications non conformes afin de garder un catalogue de livres organisé et adapté aux étudiants.
+**US-15 — Gérer les catégories (Epic 5, 3 pts)**
 
-  - **Critères d'acceptation :** l'administrateur peut consulter les publications à examiner et effectuer une action de modération ; une publication modérée ne doit plus être affichée publiquement si elle est retirée.
+En tant qu'administrateur, je veux gérer les catégories afin d'organiser les livres.
 
-- **US-15 — Ajouter un livre aux favoris (Epic 3, 3 pts) :**
+### Could Have — Améliorations
 
-  En tant qu'étudiant, je veux ajouter un livre à mes favoris afin de le retrouver facilement plus tard.
+**US-16 — Ajouter un livre aux favoris (Epic 1, 3 pts)**
 
-  - **Critères d'acceptation :** un étudiant connecté peut ajouter ou retirer un livre de ses favoris ; il peut consulter sa liste de favoris.
+En tant qu'étudiant, je veux ajouter un livre à mes favoris afin de le retrouver facilement.
 
-### Won't Have (Exclu du MVP actuel)
+**US-17 — Modérer les publications (Epic 5, 3 pts)**
 
-Les fonctionnalités suivantes ne sont pas prévues dans la première version. Elles pourront être réévaluées après les retours des utilisateurs :
+En tant qu'administrateur, je veux modérer les annonces non conformes afin de maintenir un catalogue organisé.
 
-- **WO-01 — Paiement en ligne :** payer pour emprunter ou partager un livre directement sur la plateforme.
-- **WO-02 — Livraison :** organiser automatiquement la livraison des livres entre étudiants.
-- **WO-03 — Messagerie instantanée intégrée :** discuter en temps réel sur la plateforme.
-- **WO-04 — Application mobile native :** développer une application Android ou iOS distincte du site Web.
-- **WO-05 — Système de notation :** noter les étudiants ou les livres après un partage.
-- **WO-06 — Recommandations automatiques :** proposer des livres automatiquement selon les préférences de chaque étudiant.
+### Won't Have — Exclu du MVP actuel
 
-## 4. Résumé du Backlog
+- WO-01 — Paiement en ligne.
+- WO-02 — Livraison intégrée.
+- WO-03 — Messagerie instantanée.
+- WO-04 — Application mobile native.
+- WO-05 — Système de notation.
+- WO-06 — Recommandations automatiques par intelligence artificielle.
 
-| Epic | Nombre de User Stories | Story Points |
-|---|---:|---:|
-| Epic 1 — Découverte des livres | 4 | 14 |
-| Epic 2 — Gestion des comptes | 1 | 5 |
-| Epic 3 — Gestion des publications | 4 | 14 |
-| Epic 4 — Gestion des demandes | 3 | 13 |
-| Epic 5 — Administration | 3 | 12 |
-| **Total** | **15** | **58** |
+## 4. Remarques
 
-**Remarque :** ce backlog est une première proposition. Les priorités et les estimations pourront changer après la validation des besoins avec les étudiants.
+Ce backlog est une proposition initiale. Les priorités et les estimations seront validées avec le Product Owner et pourront évoluer après les retours des étudiants.
+
+Les modalités pratiques de contact et de remise des livres restent à définir.
+
+Les Story Points sont indicatifs et devront être réestimés par l'équipe.

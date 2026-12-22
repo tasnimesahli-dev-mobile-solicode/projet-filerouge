@@ -1,112 +1,233 @@
-# Personas : Plateforme de Partage de Livres entre Étudiants
+# Personas — Projet ReBook
+## Plateforme de vente et d'échange de livres entre étudiants
 
-Ce document présente les profils types des utilisateurs de la plateforme de partage de livres entre étudiants. Il s'appuie sur le périmètre du projet et sur les premiers besoins identifiés.
+## 1. Présentation
 
-> **Niveau de fiabilité :** les personas présentés sont des profils provisoires. Les informations sur leurs comportements, leurs frustrations et leurs attentes devront être confirmées par des interviews avec les étudiants.
+Les personas représentent les profils types des utilisateurs de ReBook.
 
-## 1. Persona principal : Étudiant à la recherche d'un livre
+Ils permettent de comprendre leurs objectifs, leurs besoins, leurs frustrations et leurs comportements.
 
-- **Profil :** Étudiant qui cherche des livres pour ses études et souhaite trouver des livres proposés par d'autres étudiants.
-- **Objectif principal :** Trouver facilement un livre adapté à ses besoins et demander à le partager avec son propriétaire.
+Les quatre profils suivants sont provisoires. Ils sont basés sur les hypothèses du projet et devront être validés par les interviews des étudiants.
 
-### Ses objectifs
-- Trouver facilement les livres nécessaires à ses études.
-- Rechercher un livre par son titre ou son auteur.
-- Découvrir les livres disponibles dans différentes catégories.
-- Consulter les informations et l'état du livre avant d'envoyer une demande.
-- Envoyer une demande de partage au propriétaire.
+---
 
-### Ses besoins et attentes
+## 2. Persona 1 — Israe, l'étudiante acheteuse
+
+**Identité :**
+- **Nom :** Israe
+- **Âge :** 16 ans
+- **Profil :** Étudiante
+- **Rôle :** Acheteuse
+
+**Objectif principal :** Trouver et acheter les livres nécessaires à ses études à un prix accessible.
+
+### Objectifs
+- Trouver facilement les livres dont elle a besoin.
+- Acheter des livres à des prix accessibles.
+- Rechercher des livres selon sa filière.
+- Trouver des livres dans sa ville.
+- Consulter l'état du livre avant l'achat.
+
+### Besoins et attentes
 - Un catalogue de livres facile à consulter.
-- Une recherche simple par titre ou auteur.
-- Des filtres par catégorie.
-- Une fiche détaillée avec le titre, l'auteur, la description et l'état du livre.
-- Un moyen simple d'envoyer une demande de partage.
-- Une interface (UX) claire et facile à utiliser.
+- Une recherche par titre ou auteur.
+- Des filtres par catégorie, filière et ville.
+- Des photos et une description du livre.
+- Le prix et l'état du livre.
+- Un moyen simple de contacter le vendeur.
 
-### Ses frustrations (Pains)
-- Difficulté à trouver certains livres nécessaires aux études.
-- Difficulté à connaître les livres proposés par les autres étudiants.
-- Manque d'informations sur l'état d'un livre.
-- Difficulté à contacter le propriétaire d'un livre.
-- Perte de temps dans la recherche de livres.
+### Frustrations (Pains)
+- Prix élevés de certains livres neufs.
+- Budget limité pour acheter tous les livres nécessaires.
+- Difficulté à trouver des livres adaptés à sa filière.
+- Difficulté à trouver des livres dans sa ville.
+- Manque d'informations sur l'état des livres.
 
-*Ces frustrations sont des hypothèses à confirmer pendant les interviews.*
-
-### Ses comportements
-- **Éléments liés au projet :** le parcours prévu consiste à consulter le catalogue, rechercher un livre, consulter ses détails et envoyer une demande de partage.
-- **À approfondir :** les moyens qu'il utilise actuellement pour trouver des livres, ses habitudes de partage, les catégories de livres recherchées et les difficultés rencontrées.
+### Comportements
+- Recherche les livres nécessaires à ses études.
+- Compare les prix avant d'acheter.
+- Utilise les filtres pour trouver un livre adapté à ses besoins.
+- Peut choisir un livre d'occasion pour réduire ses dépenses.
 
 ### Citation représentative
-> « Je veux trouver facilement les livres dont j'ai besoin et pouvoir demander à les partager avec d'autres étudiants. »
+« Je veux trouver les livres dont j'ai besoin à un prix adapté à mon budget. »
 
-*Cette phrase représente un besoin possible ; ce n'est pas une citation issue d'une interview.*
+*Citation illustrative, non issue d'une interview réelle.*
 
-## 2. Persona secondaire provisoire : Étudiant qui partage ses livres
+---
 
-- **Profil :** Étudiant qui possède des livres qu'il souhaite proposer aux autres étudiants.
-- **Statut :** Persona hypothétique à confirmer par des entretiens avec des étudiants qui partagent déjà leurs livres.
+## 3. Persona 2 — Sara, l'étudiante vendeuse
 
-### Ses objectifs
-- Publier les livres qu'il souhaite partager.
-- Présenter clairement les informations de chaque livre.
-- Recevoir des demandes de partage.
-- Accepter ou refuser les demandes reçues.
-- Garder ses publications à jour.
+**Identité :**
+- **Nom :** Sara
+- **Âge :** 16 ans
+- **Profil :** Étudiante
+- **Rôle :** Vendeuse
 
-### Ses besoins et attentes supposés
+**Objectif principal :** Vendre facilement ses anciens livres à d'autres étudiants.
+
+### Objectifs
+- Publier ses livres sur la plateforme.
+- Fixer un prix adapté à l'état du livre.
+- Présenter clairement ses livres.
+- Atteindre des étudiants intéressés dans différentes villes.
+- Modifier ou supprimer ses annonces.
+
+### Besoins et attentes
 - Un formulaire simple pour publier un livre.
-- La possibilité d'ajouter le titre, l'auteur, la description, l'état, la catégorie et une image.
-- La possibilité de modifier ou supprimer ses propres publications.
-- Un espace pour consulter les demandes reçues.
-- Un moyen simple d'accepter ou de refuser une demande.
+- La possibilité d'ajouter le titre et l'auteur.
+- La possibilité d'ajouter des photos.
+- Un champ pour indiquer le prix.
+- Un champ pour décrire l'état du livre.
+- La possibilité d'indiquer la filière concernée.
+- La possibilité d'indiquer sa ville.
+- Un espace pour gérer ses annonces.
 
-### Ses frustrations possibles — à vérifier
-- Difficulté à trouver des étudiants intéressés par ses livres.
-- Recevoir des demandes sans informations suffisantes.
-- Avoir des difficultés à gérer plusieurs demandes.
-- Devoir modifier manuellement ses publications lorsque les informations changent.
+### Frustrations (Pains)
+- Difficulté à trouver des acheteurs.
+- Difficulté à faire connaître ses annonces.
+- Perte de temps pour vendre ses anciens livres.
+- Questions répétitives sur l'état et le prix du livre.
 
-### Comportements à étudier
-- Comment partage-t-il actuellement ses livres ?
-- Où propose-t-il ses livres aux autres étudiants ?
-- Quelles informations souhaite-t-il afficher dans une publication ?
-- Comment préfère-t-il recevoir et gérer les demandes ?
-- Dans quelles conditions accepte-t-il de partager un livre ?
-
-### Citation représentative
-> « Je souhaite publier facilement mes livres et gérer les demandes des étudiants intéressés. »
-
-*Cette phrase est une formulation représentative d'un besoin supposé ; ce n'est pas une citation issue d'une interview.*
-
-## 3. Persona tertiaire : Administrateur
-
-- **Profil :** Personne responsable de la gestion et de l'organisation de la plateforme.
-- **Statut :** Profil défini selon les responsabilités prévues dans le périmètre fonctionnel du projet.
-
-### Ses objectifs
-- Gérer les comptes des utilisateurs.
-- Organiser les catégories de livres.
-- Maintenir un catalogue bien organisé.
-- Examiner les publications non conformes.
-
-### Ses besoins et attentes
-- Un espace d'administration sécurisé.
-- Une liste des utilisateurs.
-- Des fonctionnalités pour ajouter, modifier et supprimer les catégories.
-- Un moyen de consulter et modérer les publications.
-
-### Ses frustrations possibles — à vérifier
-- Difficulté à gérer un grand nombre de publications.
-- Présence d'informations incorrectes dans le catalogue.
-- Difficulté à organiser les catégories et les comptes utilisateurs.
-
-### Comportements à étudier
-- Comment organise-t-il les catégories ?
-- Quelles règles utilise-t-il pour examiner les publications ?
-- Quelles actions doit-il pouvoir effectuer sur les comptes utilisateurs ?
+### Comportements
+- Identifie les livres qu'elle n'utilise plus.
+- Prépare les informations et les photos des livres.
+- Fixe un prix.
+- Publie une annonce et attend les demandes des acheteurs.
 
 ### Citation représentative
-> « Je souhaite gérer les utilisateurs et organiser les publications pour garder une plateforme bien structurée. »
+« Je veux donner une deuxième vie à mes livres et les vendre facilement. »
 
-*Cette phrase représente le rôle prévu de l'administrateur ; ce n'est pas une citation issue d'une interview.*
+*Citation illustrative, non issue d'une interview réelle.*
+
+---
+
+## 4. Persona 3 — Jannat, l'étudiante qui souhaite échanger
+
+**Identité :**
+- **Nom :** Jannat
+- **Âge :** 15 ans
+- **Profil :** Étudiante
+- **Rôle :** Échangeuse
+
+**Objectif principal :** Obtenir un autre livre sans devoir dépenser de l'argent pour un nouvel achat.
+
+### Objectifs
+- Publier un livre à échanger.
+- Consulter les livres proposés par les autres étudiants.
+- Trouver un livre qui l'intéresse.
+- Rechercher des livres selon sa filière.
+- Proposer un échange.
+- Consulter et gérer les propositions reçues.
+
+### Besoins et attentes
+- Un espace pour publier un livre à échanger.
+- Des informations claires sur chaque livre.
+- Des photos pour montrer l'état du livre.
+- Des filtres par filière et par ville.
+- Une possibilité de proposer un autre livre en échange.
+- Un moyen de contacter l'autre étudiant.
+
+### Frustrations (Pains)
+- Difficulté à trouver un étudiant intéressé.
+- Difficulté à trouver un livre correspondant à ses besoins.
+- Manque d'informations sur les livres proposés.
+- Difficulté à trouver des étudiants dans une ville qui lui convient.
+- Difficulté à organiser un échange.
+
+### Comportements
+- Identifie les livres qu'elle souhaite échanger.
+- Consulte les propositions des autres étudiants.
+- Compare les livres disponibles.
+- Contacte un étudiant pour proposer un échange.
+
+### Citation représentative
+« Je préfère échanger un livre que je n'utilise plus contre un livre dont j'ai besoin. »
+
+*Citation illustrative, non issue d'une interview réelle.*
+
+---
+
+## 5. Persona 4 — Romaissae, l'étudiante acheteuse et vendeuse
+
+**Identité :**
+- **Nom :** Romaissae
+- **Âge :** 20 ans
+- **Profil :** Étudiante
+- **Rôle :** Acheteuse et vendeuse
+
+**Objectif principal :** Trouver des livres utiles pour ses études et vendre ceux dont elle n'a plus besoin.
+
+### Objectifs
+- Trouver des livres d'occasion.
+- Acheter des livres à des prix accessibles.
+- Vendre les livres qu'elle n'utilise plus.
+- Comparer les annonces disponibles.
+- Rechercher des livres selon sa filière et sa ville.
+
+### Besoins et attentes
+- Un catalogue de livres organisé.
+- Une recherche par titre et auteur.
+- Des filtres par catégorie, filière et ville.
+- La possibilité d'acheter et de vendre.
+- Des photos et des descriptions détaillées.
+- Un espace pour gérer ses propres annonces.
+
+### Frustrations (Pains)
+- Prix élevés des livres neufs.
+- Difficulté à trouver certains livres.
+- Manque d'informations sur les annonces.
+- Difficulté à trouver des acheteurs pour ses anciens livres.
+
+### Comportements
+- Recherche les livres dont elle a besoin.
+- Compare les prix et l'état des livres.
+- Publie les livres qu'elle souhaite vendre.
+- Consulte régulièrement les nouvelles annonces.
+
+### Citation représentative
+« Je veux acheter les livres dont j'ai besoin et vendre ceux que je n'utilise plus. »
+
+*Citation illustrative, non issue d'une interview réelle.*
+
+---
+
+## 6. Synthèse des personas
+
+| Persona | Âge | Rôle | Objectif principal |
+|---|---:|---|---|
+| Israe | 16 ans | Acheteuse | Acheter des livres à un prix accessible. |
+| Sara | 16 ans | Vendeuse | Vendre ses anciens livres. |
+| Jannat | 15 ans | Échangeuse | Échanger ses livres. |
+| Romaissae | 20 ans | Acheteuse et vendeuse | Acheter et vendre des livres. |
+
+## 7. Relation avec ReBook
+
+Les quatre personas utilisent la même plateforme, mais avec des objectifs différents :
+
+- Israe recherche des livres adaptés à ses études.
+- Sara publie ses livres pour les vendre.
+- Jannat recherche des possibilités d'échange.
+- Romaissae utilise ReBook pour acheter et vendre des livres.
+
+Un même étudiant peut utiliser plusieurs fonctionnalités selon ses besoins.
+
+## 8. Validation des personas
+
+Ces personas sont provisoires. Après les interviews, nous allons vérifier :
+
+- Les difficultés liées au prix des livres.
+- Les habitudes d'achat des étudiants.
+- Les expériences de vente.
+- Les expériences d'échange.
+- Les besoins de recherche par filière.
+- Les besoins de recherche par ville.
+- Les attentes concernant la plateforme.
+
+Les informations seront corrigées selon les réponses réelles des étudiants.
+
+## Conclusion
+
+Les personas permettent d'identifier les différents utilisateurs de ReBook et de mieux comprendre leurs besoins.
+
+Ils serviront de base pour préparer les parcours utilisateurs (User Flow) et concevoir les interfaces de la plateforme.
