@@ -523,5 +523,4 @@ ReBook permet aux étudiants de tout le Maroc de publier, rechercher, acheter, v
   <h1>Merci pour votre attention</h1>
   <p class="subtitle">Achète · vends · échange</p>
   <div class="rule" style="margin:20px auto"></div>
-  <p class="small muted">Questions et échanges</p>
 </div>
