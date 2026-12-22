@@ -1,95 +1,72 @@
-# User Flow — Partage de livres entre étudiants
+# User Flow : Page d'Accueil de la Plateforme de Partage de Livres entre Étudiants
 
-**Projet :** Plateforme de partage de livres entre étudiants  
-**Référence visuelle :** [maquettes/index.html](./maquettes/index.html)  
-**Statut :** parcours aligné sur la documentation générale et le Product Backlog initial.
+Ce document décrit le parcours proposé depuis la page d'accueil de la plateforme de partage de livres entre étudiants.
 
-## Objectif
+Le projet prévoit un premier lancement à Tanger. Les parcours et fonctionnalités ci-dessous constituent une proposition initiale à valider avec les étudiants.
 
-Décrire le parcours complet permettant à un étudiant de découvrir un livre disponible, d'envoyer une demande de partage au propriétaire et de suivre son état, ainsi que les parcours de publication et d'administration.
+## 1. Objectifs & Acteurs du Flux
 
-## Acteurs
+### Acteurs Cibles
 
-| Acteur | Objectif |
-|---|---|
-| Visiteur | Parcourir, rechercher et filtrer les livres disponibles. |
-| Étudiant (connecté) | Publier/modifier/supprimer ses livres, effectuer des demandes et suivre leur état. |
-| Administrateur | Gérer les utilisateurs, gérer les catégories et modérer les publications non conformes. |
+- **Étudiant (chercheur de livre) :** souhaite trouver un livre, consulter ses informations et envoyer une demande de partage à son propriétaire.
+- **Étudiant (propriétaire de livre) :** souhaite publier ses livres, recevoir des demandes et accepter ou refuser les demandes de partage.
+- **Visiteur :** consulte la plateforme sans nécessairement être connecté et peut découvrir les livres publiés.
 
-Un étudiant possède un seul compte lui permettant à la fois de publier ses livres et d'effectuer des demandes sur les livres d'autres étudiants.
+### Objectifs Majeurs du Parcours
 
-## Parcours principal — Rechercher et demander un livre
+1. Comprendre immédiatement que la plateforme permet de découvrir et partager des livres entre étudiants.
+2. Permettre à l'étudiant de rechercher un livre par son titre ou son auteur.
+3. Aider l'étudiant à trouver un livre à l'aide de filtres par catégorie.
+4. Afficher des livres avec des informations claires : titre, auteur, catégorie et état.
+5. Permettre de consulter les détails d'un livre et d'envoyer une demande de partage.
+6. Donner aux étudiants un accès identifiable pour publier et gérer leurs livres.
+
+## 2. Modélisation Arborescente du Parcours Utilisateur
+
+Le parcours principal commence sur la page d'accueil et mène l'étudiant vers un livre, puis vers l'envoi d'une demande de partage.
 
 ```mermaid
 flowchart TD
-    A([Arrivée sur la plateforme]) --> B[Accueil et catalogue des livres disponibles]
-    B --> C{Action de découverte}
-    C -->|Mot-clé| D[Rechercher par titre ou auteur]
-    C -->|Catégorie| E[Filtrer par catégorie]
-    C -->|Parcourir| F[Afficher les livres disponibles]
-    D --> G[Afficher les résultats]
-    E --> G
+    A["1. Arrivée sur la page d'accueil (/)"] --> B["2. Découverte de la plateforme et du catalogue"]
+    B --> C["3. Rechercher un livre"]
+
+    C --> D{"Choix de recherche"}
+    D -->|Titre ou auteur| E["Saisir le titre ou le nom de l'auteur"]
+    D -->|Catégorie| F["Choisir une catégorie"]
+
+    E --> G["Afficher les résultats"]
     F --> G
-    G --> H{Résultats trouvés ?}
-    H -->|Non| I[Afficher l'état vide]
-    I --> J[Modifier ou effacer les filtres]
-    J --> B
-    H -->|Oui| K[Consulter les détails du livre]
-    K --> L{Livre disponible ?}
-    L -->|Non| M[Afficher le statut réservé ou indisponible]
-    M --> B
-    L -->|Oui| N{Étudiant connecté ?}
-    N -->|Non| O[Créer un compte ou se connecter]
-    O --> P[Revenir aux détails du livre]
-    N -->|Oui| P
-    P --> Q{Propriétaire du livre ?}
-    Q -->|Oui| R[Empêcher la demande sur son propre livre]
-    R --> S[Ouvrir Mes publications]
-    Q -->|Non| T[Rédiger une demande avec message facultatif]
-    T --> U[Envoyer la demande]
-    U --> V[Enregistrer la demande au statut En attente]
-    V --> W[Le propriétaire consulte les demandes reçues]
-    W --> X{Décision du propriétaire}
-    X -->|Refuser| Y[Passer la demande au statut Refusée]
-    Y --> Z[L'étudiant consulte l'état dans Mes demandes]
-    X -->|Accepter| AA[Passer la demande au statut Acceptée]
-    AA --> AB[Mettre à jour le statut du livre : Réservé ou Indisponible]
-    AB --> AC[Mise en relation des deux étudiants]
-    AC --> AD([Partage du livre convenu entre étudiants])
+
+    G --> H{"Des livres correspondent-ils ?"}
+    H -->|Oui| I["4. Consulter les livres"]
+    H -->|Non| J["Afficher aucun résultat et proposer de modifier la recherche"]
+    J --> C
+
+    I --> K{"Action de l'étudiant"}
+    K -->|Modifier la recherche| C
+    K -->|Consulter un livre| L["5. Voir les détails du livre"]
+
+    L --> M{"L'étudiant est-il connecté ?"}
+    M -->|Oui| N["6. Envoyer une demande de partage"]
+    M -->|Non| O["Connexion / Inscription"]
+    O --> N
+
+    N --> P["Demande enregistrée avec le statut en attente"]
+
+    B --> Q["Accès : Publier un livre"]
+    Q --> R["Connexion / Inscription"]
+    R --> S["Accéder au formulaire de publication"]
+    S --> T["Enregistrer le livre"]
+
+    T --> U["Le propriétaire consulte les demandes reçues"]
+    U --> V{"Accepter ou refuser la demande"}
+    V -->|Accepter| W["Statut : acceptée"]
+    V -->|Refuser| X["Statut : refusée"]
 ```
 
-## Parcours complémentaires
+## 3. Description Étape par Étape des Actions & Réponses Système
 
-### Publication et gestion de ses livres (Étudiant)
+### Étape 1 : Arrivée & En-tête de Navigation (Navbar)
 
-1. L'étudiant clique sur **« Publier un livre »**.
-2. Il saisit le titre, l'auteur, la catégorie, l'état du livre, la description et ajoute éventuellement une image.
-3. Il valide le formulaire : le livre est rattaché à son compte et visible dans le catalogue (`Disponible`).
-4. Depuis **« Mes publications »**, il peut **modifier** ou **supprimer** uniquement ses propres publications.
-
-### Suivi des demandes (Étudiant)
-
-Dans **« Mes demandes »**, l'étudiant consulte uniquement les demandes qu'il a envoyées, avec le livre concerné, la date et l'état actuel (`En attente`, `Acceptée`, `Refusée`, `Annulée`).
-
-### Administration (Administrateur)
-
-L'administrateur dispose d'un espace protégé pour :
-- **Gérer les utilisateurs** (consultation et gestion des comptes).
-- **Ajouter, modifier et supprimer des catégories** (ex. Informatique, Mathématiques) en respectant les publications associées.
-- **Consulter et modérer les publications non conformes** (masquage ou retrait du catalogue public).
-
-## Règles et cas limites
-
-- La création d'une demande nécessite d'être connecté.
-- Un étudiant ne peut pas effectuer une demande pour son propre livre.
-- Seul le propriétaire d'une publication peut la modifier ou la supprimer.
-- Une publication indisponible ou masquée par l'administrateur n'apparaît plus dans le catalogue public.
-- En cas de recherche sans résultat, l'interface affiche un état vide et un bouton pour effacer les filtres.
-- Les formulaires valident les champs côté serveur et conservent les saisies en cas d'erreur.
-
-## Décisions à confirmer
-
-- Modalités exactes affichées sur les annonces : don, prêt, ou choix laissé au propriétaire.
-- Traitement automatique des autres demandes en attente lorsqu'une demande est acceptée.
-- Informations de contact échangées entre les deux étudiants après acceptation.
-- Règles de modération détaillées (motif de masquage, notification au propriétaire).
+- **Point d'entrée :** URL racine du site `/`.
+- **Composants proposés :** logo de la plateforme, lien «

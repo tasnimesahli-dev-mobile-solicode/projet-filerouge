@@ -1,161 +1,397 @@
-# Présentation complète — Sprint 0
+---
+marp: true
+title: Plateforme de partage de livres — Présentation du Sprint 0
+description: Présentation du projet, du cadrage, de l'analyse des besoins, de la conception et de la préparation technique.
+lang: fr-FR
+paginate: true
+size: 16:9
+theme: default
+style: |
+  :root {
+    --green: #365A43;
+    --green-dark: #243D2D;
+    --green-soft: #E5ECD9;
+    --orange: #D66043;
+    --ink: #202820;
+    --muted: #667268;
+    --paper: #F6F5F0;
+    --line: #E4E3DC;
+  }
 
-<div align="center">
+  section {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "DM Sans", "Arial", sans-serif;
+    font-size: 21px;
+    padding: 45px 60px;
+  }
 
-| ![Logo OFPPT](./assets/ofppt-logo.png) | **OFPPT — Centre SoliCode Tanger** | ![Logo SoliCode](./assets/solicode-logo.png) |
-|:---:|:---:|:---:|
+  h1, h2, h3 {
+    color: var(--green);
+    font-family: "Fraunces", Georgia, serif;
+  }
 
-## Plateforme de partage de livres entre étudiants
-### Projet Fil Rouge — Bilan et revue complète du Sprint 0
+  h1 {
+    font-size: 1.8em;
+    line-height: 1.12;
+    border-bottom: 3px solid var(--orange);
+    padding-bottom: 10px;
+  }
 
-| Information | Détail |
-|---|---|
-| **Apprenant** | Tasnime Sahli |
-| **Formateur / Product Owner** | ESSARRAJ Fouad |
-| **Branche Git** | `sprint-0` |
-| **Date** | 21 décembre 2026 |
-| **Support interactif** | [Ouvrir le diaporama HTML (`index.html`)](./index.html) |
+  h2 { font-size: 1.35em; }
+  h3 { color: var(--orange); font-size: 1em; }
+  p, li { line-height: 1.3; }
+  strong { color: var(--green); }
 
+  table {
+    font-size: 0.72em;
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th {
+    background: var(--green);
+    color: white;
+  }
+
+  td, th {
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+  }
+
+  td { background: var(--green-soft); }
+
+  blockquote {
+    border-left: 6px solid var(--orange);
+    background: white;
+    padding: 12px 20px;
+    color: var(--muted);
+  }
+
+  .cover {
+    background: var(--green);
+    color: var(--paper);
+    text-align: center;
+    justify-content: center;
+  }
+
+  .cover h1 {
+    color: white;
+    border: none;
+    font-size: 2em;
+  }
+
+  .cover h2 { color: var(--green-soft); }
+  .cover p { color: var(--paper); }
+
+  .eyebrow {
+    color: var(--orange);
+    font-size: 0.65em;
+    font-weight: bold;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .subtitle { color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+  .card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 17px;
+  }
+
+  .card h3 { margin-top: 0; }
+
+  .tag {
+    display: inline-block;
+    background: var(--green-soft);
+    color: var(--green);
+    font-weight: bold;
+    font-size: 0.65em;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .small { font-size: 0.75em; }
+  .tiny { font-size: 0.62em; }
+  .muted { color: var(--muted); }
+  .center { text-align: center; }
+  .right { text-align: right; }
+
+  .big-number {
+    color: var(--green);
+    font-size: 2.2em;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 18px 0;
+  }
+
+  .step {
+    flex: 1;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 8px;
+    text-align: center;
+    font-size: 0.7em;
+  }
+
+  .arrow { color: var(--orange); font-weight: bold; }
+  .rule { border-top: 3px solid var(--orange); width: 85px; margin: 18px 0; }
+
+  .backlog table { font-size: 0.66em; }
+  .backlog td, .backlog th { padding: 6px 7px; }
+
+---
+
+<!-- _class: cover -->
+
+![width:110px](./assets/ofppt-logo.png) ![width:90px](./assets/solicode-logo.png)
+
+# PLATEFORME DE PARTAGE
+# DE LIVRES ENTRE ÉTUDIANTS
+
+## Projet Fil Rouge
+### Présentation du Sprint 0
+
+<br>
+
+**Réalisé par : Tasnime Sahli**
+
+**Formateur : ESSARRAJ Fouad**
+
+OFPPT — Centre SoliCode Tanger
+
+---
+
+<div class="eyebrow">Sommaire</div>
+
+# Plan de la présentation
+
+<div class="grid2">
+  <div class="card"><span class="tag">01</span><h3>Introduction</h3><p class="small muted">Présentation et objectifs du produit.</p></div>
+  <div class="card"><span class="tag">02</span><h3>Contexte du projet</h3><p class="small muted">Constat, problématique et solution.</p></div>
+  <div class="card"><span class="tag">03</span><h3>Méthodologie</h3><p class="small muted">Design Thinking, Scrum et Sprint 0.</p></div>
+  <div class="card"><span class="tag">04</span><h3>Analyse des besoins</h3><p class="small muted">Acteurs, fonctionnalités et Product Backlog.</p></div>
+  <div class="card"><span class="tag">05</span><h3>Conception</h3><p class="small muted">Parcours utilisateur, UI Kit et maquette.</p></div>
+  <div class="card"><span class="tag">06</span><h3>Préparation technique</h3><p class="small muted">Environnement, base de données et tests.</p></div>
 </div>
 
 ---
 
-## Diapositive 1 — Page de garde
+<div class="eyebrow">01 · Introduction</div>
 
-- **Établissement :** OFPPT — SoliCode Tanger
-- **Projet Fil Rouge :** Plateforme de partage de livres entre étudiants
-- **Sprint présenté :** Sprint 0 — Cadrage, conception et socle technique
-- **Apprenant :** Tasnime Sahli
-- **Formateur / Product Owner :** ESSARRAJ Fouad
-- **Logos :** OFPPT & SoliCode (`./assets/ofppt-logo.png`, `./assets/solicode-logo.png`)
+# Présentation du produit
+
+## Une plateforme de partage entre étudiants
+
+La **Plateforme de partage de livres** est une application web qui permet aux étudiants de partager leurs livres scolaires et universitaires déjà utilisés.
+
+<div class="grid2">
+  <div class="card">
+    <h3>Pour l'étudiant qui partage</h3>
+    <ul>
+      <li>Publier un livre.</li>
+      <li>Présenter les informations du livre.</li>
+      <li>Gérer ses publications.</li>
+      <li>Recevoir des demandes de partage.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Pour l'étudiant qui recherche</h3>
+    <ul>
+      <li>Consulter le catalogue.</li>
+      <li>Rechercher un livre.</li>
+      <li>Voir les détails.</li>
+      <li>Envoyer une demande de partage.</li>
+    </ul>
+  </div>
+</div>
+
+> Un livre inutilisé chez un étudiant peut être utile à un autre étudiant.
 
 ---
 
-## Diapositive 2 — Objectif & Plan du Sprint 0
+<div class="eyebrow">01 · Introduction</div>
 
-Cadrer intégralement le projet **Plateforme de partage de livres entre étudiants**, produire les livrables d'analyse et de conception responsive, mettre en place le socle Laravel / MySQL / PHPUnit et préparer le Sprint 1.
+# Fonctionnement général
 
-1. **Cadrage & Backlog** (`README.md`, `docs/cadrage/`, `docs/produit/`, `docs/architecture/`, `scrum/product-backlog.md`).
-2. **Analyse & Maquette** (`docs/analyse/`, `docs/conception/`, `docs/conception/maquettes/index.html`).
-3. **Socle technique** (`src/` Laravel 13, MySQL `.env` & `.env.testing`, `/hello`, `HelloWorldTest.php`).
-4. **Revue & Rétrospective** (`sprints/sprint.md`, `sprints/pv-review-0.md`, `sprints/retrospective-0.md`).
+<div class="flow">
+  <div class="step"><strong>Étudiant A</strong><br>Possède un livre</div>
+  <div class="arrow">→</div>
+  <div class="step"><strong>Publication</strong><br>Publie le livre</div>
+  <div class="arrow">→</div>
+  <div class="step"><strong>Catalogue</strong><br>Affiche le livre</div>
+  <div class="arrow">→</div>
+  <div class="step"><strong>Étudiant B</strong><br>Envoie une demande</div>
+</div>
+
+### Exemple
+
+Un étudiant possède un livre de mathématiques qu'il n'utilise plus.
+
+1. Il publie le livre sur la plateforme.
+2. Un autre étudiant recherche ce livre.
+3. Il consulte les détails.
+4. Il envoie une demande de partage.
+5. Le propriétaire consulte la demande et peut l'accepter ou la refuser.
 
 ---
 
-## Diapositive 3 — Contexte, problématique & objectifs
+<div class="eyebrow">02 · Contexte du projet</div>
 
-- **Constat :** des livres scolaires et universitaires encore utilisables restent inutilisés alors que d'autres étudiants en ont besoin pour leurs cours.
-- **Objectifs :**
-  - Faciliter l'accès aux livres scolaires et universitaires.
-  - Encourager le partage et la réutilisation des livres.
-  - Permettre aux étudiants de publier, rechercher et consulter les livres.
-  - Organiser les livres par catégories.
-  - Faciliter la mise en relation et le suivi des demandes.
+# Constat et problématique
+
+<div class="grid2">
+  <div class="card">
+    <h3>Situation actuelle</h3>
+    <ul>
+      <li>Des étudiants gardent des livres qu'ils n'utilisent plus.</li>
+      <li>D'autres étudiants recherchent les mêmes livres.</li>
+      <li>Les offres de partage sont dispersées.</li>
+      <li>Il est difficile de trouver rapidement un livre disponible.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Problème à résoudre</h3>
+    <p>Comment faciliter la recherche et le partage des livres entre étudiants dans un espace simple et organisé ?</p>
+    <div class="rule"></div>
+    <span class="tag">Opportunité</span>
+    <p class="small">Créer un espace commun pour publier, consulter et demander des livres.</p>
+  </div>
+</div>
 
 ---
 
-## Diapositive 4 — Périmètre du MVP
+<div class="eyebrow">02 · Contexte du projet</div>
 
-| Inclus dans le MVP | Exclu du MVP |
+# Solution proposée
+
+La plateforme centralise les offres de livres dans un catalogue accessible aux visiteurs.
+
+<div class="grid3">
+  <div class="card">
+    <h3>Consulter</h3>
+    <p class="small">Voir les livres disponibles et leurs informations.</p>
+  </div>
+  <div class="card">
+    <h3>Partager</h3>
+    <p class="small">Publier un livre et gérer ses propres publications.</p>
+  </div>
+  <div class="card">
+    <h3>Demander</h3>
+    <p class="small">Envoyer une demande et suivre son état.</p>
+  </div>
+</div>
+
+### Objectif principal
+
+> Faciliter la réutilisation des livres scolaires et universitaires entre étudiants.
+
+---
+
+<div class="eyebrow">02 · Contexte du projet</div>
+
+# Objectifs du produit
+
+| Objectif | Description |
 |---|---|
-| Inscription, connexion, déconnexion | Paiement, prix de vente, commission |
-| Catalogue public des livres disponibles | Livraison et suivi logistique |
-| Recherche (titre/auteur) et filtre par catégorie | Messagerie instantanée (chat) |
-| Détails, publication, modification et suppression de ses livres | Application mobile native |
-| Demande de partage et suivi de son état | Avis, notation, recommandations automatiques |
-| Administration (utilisateurs, catégories, modération) | Vérification automatique du statut étudiant |
+| Accès | Faciliter l'accès aux livres scolaires et universitaires. |
+| Partage | Encourager la réutilisation des livres. |
+| Publication | Permettre aux étudiants de publier leurs livres. |
+| Recherche | Rechercher par titre et auteur. |
+| Organisation | Organiser les livres par catégories. |
+| Suivi | Faciliter la gestion des demandes de partage. |
 
 ---
 
-## Diapositive 5 — Acteurs du système
+<div class="eyebrow">02 · Contexte du projet</div>
 
-- **A. Utilisateur (Étudiant)** — compte unique : créer un compte, se connecter/déconnecter, consulter les livres disponibles, rechercher un livre, consulter les détails, publier un livre, modifier/supprimer ses propres publications, effectuer une demande et consulter ses demandes et leur état.
-- **B. Administrateur** : gérer les utilisateurs, ajouter/modifier/supprimer des catégories, consulter les publications et modérer les publications non conformes.
+# Périmètre du MVP
+
+## Fonctionnalités incluses
+
+<div class="grid2">
+  <div class="card">
+    <h3>Compte et consultation</h3>
+    <ul>
+      <li>Inscription, connexion et déconnexion.</li>
+      <li>Catalogue public.</li>
+      <li>Recherche par titre et auteur.</li>
+      <li>Filtrage par catégorie.</li>
+      <li>Consultation des détails d'un livre.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Partage et administration</h3>
+    <ul>
+      <li>Publication d'un livre.</li>
+      <li>Modification de ses publications.</li>
+      <li>Suppression de ses publications.</li>
+      <li>Demandes de partage et suivi.</li>
+      <li>Gestion des utilisateurs et catégories.</li>
+      <li>Modération des publications non conformes.</li>
+    </ul>
+  </div>
+</div>
 
 ---
 
-## Diapositive 6 — Product Backlog initial
+<div class="eyebrow">02 · Contexte du projet</div>
 
-5 Epics et **15 User Stories** priorisées (MoSCoW), totalisant **58 Story Points** initiaux :
+# Fonctionnalités exclues du MVP
 
-- **EP-01 — Découverte des livres** (`US-01` à `US-04`, Must)
-- **EP-02 — Gestion des comptes** (`US-05`, Must)
-- **EP-03 — Publication et gestion des livres** (`US-06` à `US-08`, Must ; `US-15`, Could)
-- **EP-04 — Gestion des demandes** (`US-09` à `US-10`, Must ; `US-11`, Should)
-- **EP-05 — Administration** (`US-12` à `US-13`, Should ; `US-14`, Could)
-
----
-
-## Diapositive 7 — Modèle de données (4 tables principales)
-
-| Table | Attributs principaux |
+| Fonctionnalité | Décision |
 |---|---|
-| `Utilisateur` | `id`, `nom`, `prenom`, `email`, `mot_de_passe` (haché), `role`, `date_inscription` |
-| `Article` | `id`, `titre`, `description`, `auteur`, `image`, `etat`, `date_publication`, `statut`, `utilisateur_id`, `categorie_id` |
-| `Categorie` | `id`, `nom`, `description` (ex. Informatique, Mathématiques, Physique, Droit, Langues) |
-| `Demande` | `id`, `utilisateur_id`, `article_id`, `message`, `statut`, `date_demande` *(4e table déduite du suivi des demandes, sans prix)* |
+| Paiement | Non prévu |
+| Vente des livres et commission sur les ventes | Non prévue |
+| Livraison | Non prévue |
+| Messagerie instantanée | Non prévue |
+| Application mobile native | Non prévue |
+| Avis et notation | Non prévus |
+| Recommandations automatiques | Non prévues |
+| Vérification automatique du statut étudiant | Non prévue |
+
+> Le MVP se concentre sur le partage et la gestion des demandes, sans système de vente.
 
 ---
 
-## Diapositive 8 — Analyse utilisateurs (Empathie & Personas)
+<div class="eyebrow">03 · Méthodologie</div>
 
-- **Lina (Étudiante à la recherche d'un livre)** : consulte sur mobile, filtre par matière, veut des informations d'état et de disponibilité fiables.
-- **Yassine (Étudiant qui partage ses livres)** : publie avec un seul compte, souhaite un formulaire simple et la gestion facile de ses annonces.
-- **Samira (Administratrice)** : maintient la cohérence des catégories, gère les utilisateurs et modère les publications non conformes.
+# Deux approches complémentaires
 
----
-
-## Diapositive 9 — Conception fonctionnelle (User Flow)
-
-1. Découvrir le catalogue (recherche titre/auteur ou filtre par catégorie).
-2. Consulter les détails d'un livre (auteur, description, état, disponibilité).
-3. Vérifier la connexion et que l'étudiant n'est pas propriétaire du livre.
-4. Envoyer une demande avec message facultatif (statut initial : *En attente*).
-5. Acceptation ou refus par le propriétaire et suivi dans **« Mes demandes »**.
-
----
-
-## Diapositive 10 — UI Kit & Direction visuelle
-
-- **Palette :** `paper` (`#F6F5F0`), `ink` (`#202820`), `moss` (`#365A43`), `limewash` (`#E5ECD9`), `tomato` (`#D66043`), `line` (`#E4E3DC`).
-- **Typographie :** `Fraunces` (titres) et `DM Sans` (interface & lecture).
-- **Composants :** navigation responsive, recherche, filtres en pilule, cartes livre `4:3`, dialogues natifs `<dialog>`.
-- **Accessibilité :** contrastes élevés, statuts textuels, navigation clavier, `prefers-reduced-motion`, responsive dès `320px`.
-
----
-
-## Diapositive 11 — Maquette HTML responsive
-
-- Livrable principal : [`docs/conception/maquettes/index.html`](../docs/conception/maquettes/index.html) (copie miroir dans `maquette/index.html`).
-- Interactions simulées en JavaScript : recherche instantanée, filtres par catégorie, tri (récents / titre A–Z / meilleur état), état vide, modales *Voir détails*, *Demander ce livre*, *Publier un livre*, *Se connecter* et favoris.
-- Aucune notion de prix ni de vente.
-
----
-
-## Diapositive 12 — Socle technique (Laravel, MySQL & PHPUnit)
-
-- **Environnement vérifié :** PHP 8.3.33, Composer 2.10.3, MySQL 8.0 (`MySQL80` actif).
-- **Framework :** Laravel 13 (`v13.11.0`, framework `v13.48.0`) installé dans `src/`.
-- **Bases MySQL configurées :** `.env` (`partage_livres`) et `.env.testing` (`partage_livres_test`) — `DB_PASSWORD` local à renseigner.
-- **Route `/hello` :** `HelloWorldController@index` + `resources/views/hello.blade.php`.
-- **Test PHPUnit validé :** `php artisan test --filter=HelloWorldTest` → **1 passed, 4 assertions (514 ms)**.
-
----
-
-## Diapositive 13 — Revue, rétrospective & décisions ouvertes
-
-- **Ce qui a bien fonctionné :** réalignement intégral de tous les fichiers du dépôt sur le vrai sujet (*partage de livres entre étudiants*), modèle à 4 tables clair, maquette responsive interactive et test `HelloWorldTest.php` validé.
-- **Points à améliorer :** audit des anciens fichiers contradictoires, harmonisation de l'arborescence maquette, configuration locale du mot de passe MySQL.
-- **Décisions attendues du Product Owner :** don/prêt ou choix par annonce, nom définitif, email institutionnel, contact après acceptation et gestion des demandes concurrentes.
-
----
-
-## Diapositive 14 — Bilan & Prochaines étapes
-
-- **Sprint 0 :** cadrage, vision produit, backlog, empathie, personas, user flow, UI kit, maquette responsive, socle Laravel `/hello` + `HelloWorldTest.php`, PV de revue et rétrospective.
-- **Sprint 1 (prévu) :** migrations & modèles (`Utilisateur`, `Categorie`, `Article`, `Demande`), authentification étudiant, catalogue public, recherche et filtres.
-- **Sprint 2 (prévu) :** gestion des publications (CRUD propriétaire), demandes & suivi, espace d'administration (utilisateurs, catégories, modération).
-
----
-
-*Présentation réalisée par **Tasnime Sahli** — Encadrée par **ESSARRAJ Fouad** (Formateur / Product Owner) — **OFPPT · SoliCode Tanger**.*
+<div class="grid2">
+  <div class="card">
+    <span class="tag">Comprendre et concevoir</span>
+    <h2>Design Thinking</h2>
+    <div class="step">1. Empathie<br><span class="muted">Comprendre les utilisateurs</span></div>
+    <div class="arrow center">↓</div>
+    <div class="step">2. Définition<br><span class="muted">Identifier les problèmes</span></div>
+    <div class="arrow center">↓</div>
+    <div class="step">3. Idéation<br><span class="muted">Imaginer des solutions</span></div>
+    <div class="arrow center">↓</div>
+    <div class="step">4. Prototype<br><span class="muted">Créer une maquette</span></div>
+    <div class="arrow center">↓</div>
+    <div class="step">5. Test<br><span class="muted">Recueillir les retours</span></div>
+  </div>
+  <div class="card">
+    <span class="tag">Organiser et livrer</span>
+    <h2>Scrum</h2>
+    <ul>
+      <li><strong>Product Backlog :</strong> liste des besoins.</li>
+      <li><strong>Sprint Planning :</strong> préparation du travail.</li>
+      <li><strong>Sprint :</strong> réalisation des tâches.</li>
+      <li><strong>Daily Scrum :</strong> suivi de l'équipe.</li>
+      <li><strong>Sprint Review :</strong> présentation du résultat.</li>
+      <li><strong>Retrospective :</strong> amélioration du travail.</li>
+    </ul>
+ 

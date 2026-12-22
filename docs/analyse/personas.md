@@ -1,27 +1,112 @@
-# Personas provisoires
+# Personas : Plateforme de Partage de Livres entre Étudiants
 
-> Ces profils illustrent les acteurs de la **Plateforme de partage de livres entre étudiants**. Ils constituent des hypothèses de conception à valider avec des utilisateurs réels.
+Ce document présente les profils types des utilisateurs de la plateforme de partage de livres entre étudiants. Il s'appuie sur le périmètre du projet et sur les premiers besoins identifiés.
 
-## Lina — Étudiante à la recherche d'un livre
+> **Niveau de fiabilité :** les personas présentés sont des profils provisoires. Les informations sur leurs comportements, leurs frustrations et leurs attentes devront être confirmées par des interviews avec les étudiants.
 
-- **Profil :** étudiante en 1re année universitaire, consulte principalement depuis son smartphone.
-- **Objectif :** trouver rapidement un livre scolaire ou universitaire disponible sans parcourir plusieurs groupes de discussion.
-- **Comportement :** recherche par titre ou auteur, filtre par catégorie (ex. Mathématiques, Informatique) et consulte les détails avant d'envoyer une demande.
-- **Frustration :** annonces incomplètes, état du livre flou ou disponibilité non mise à jour.
-- **Besoin produit :** catalogue clair, recherche rapide, détails complets et suivi de l'état de ses demandes.
+## 1. Persona principal : Étudiant à la recherche d'un livre
 
-## Yassine — Étudiant qui partage ses livres
+- **Profil :** Étudiant qui cherche des livres pour ses études et souhaite trouver des livres proposés par d'autres étudiants.
+- **Objectif principal :** Trouver facilement un livre adapté à ses besoins et demander à le partager avec son propriétaire.
 
-- **Profil :** étudiant en fin de cursus disposant de plusieurs ouvrages encore utilisables.
-- **Objectif :** donner une deuxième vie aux livres qu'il n'utilise plus en les partageant avec d'autres étudiants.
-- **Comportement :** publie ses livres avec un seul compte, peut modifier ou supprimer ses annonces et répond aux demandes reçues.
-- **Frustration :** formulaires trop longs et difficulté à savoir quelles publications sont encore disponibles.
-- **Besoin produit :** publication simple, gestion facile de ses annonces et traitement rapide des demandes.
+### Ses objectifs
+- Trouver facilement les livres nécessaires à ses études.
+- Rechercher un livre par son titre ou son auteur.
+- Découvrir les livres disponibles dans différentes catégories.
+- Consulter les informations et l'état du livre avant d'envoyer une demande.
+- Envoyer une demande de partage au propriétaire.
 
-## Samira — Administratrice
+### Ses besoins et attentes
+- Un catalogue de livres facile à consulter.
+- Une recherche simple par titre ou auteur.
+- Des filtres par catégorie.
+- Une fiche détaillée avec le titre, l'auteur, la description et l'état du livre.
+- Un moyen simple d'envoyer une demande de partage.
+- Une interface (UX) claire et facile à utiliser.
 
-- **Profil :** responsable de la gestion et de la modération de la plateforme.
-- **Objectif :** maintenir un catalogue bien classé, fiable et conforme aux règles de la communauté étudiante.
-- **Comportement :** gère les utilisateurs, ajoute/modifie/supprime les catégories et consulte les publications pour modérer celles qui ne sont pas conformes.
-- **Frustration :** annonces mal classées, catégories en doublon et absence de visibilité sur les publications signalées.
-- **Besoin produit :** espace d'administration protégé pour gérer les utilisateurs, les catégories et la modération.
+### Ses frustrations (Pains)
+- Difficulté à trouver certains livres nécessaires aux études.
+- Difficulté à connaître les livres proposés par les autres étudiants.
+- Manque d'informations sur l'état d'un livre.
+- Difficulté à contacter le propriétaire d'un livre.
+- Perte de temps dans la recherche de livres.
+
+*Ces frustrations sont des hypothèses à confirmer pendant les interviews.*
+
+### Ses comportements
+- **Éléments liés au projet :** le parcours prévu consiste à consulter le catalogue, rechercher un livre, consulter ses détails et envoyer une demande de partage.
+- **À approfondir :** les moyens qu'il utilise actuellement pour trouver des livres, ses habitudes de partage, les catégories de livres recherchées et les difficultés rencontrées.
+
+### Citation représentative
+> « Je veux trouver facilement les livres dont j'ai besoin et pouvoir demander à les partager avec d'autres étudiants. »
+
+*Cette phrase représente un besoin possible ; ce n'est pas une citation issue d'une interview.*
+
+## 2. Persona secondaire provisoire : Étudiant qui partage ses livres
+
+- **Profil :** Étudiant qui possède des livres qu'il souhaite proposer aux autres étudiants.
+- **Statut :** Persona hypothétique à confirmer par des entretiens avec des étudiants qui partagent déjà leurs livres.
+
+### Ses objectifs
+- Publier les livres qu'il souhaite partager.
+- Présenter clairement les informations de chaque livre.
+- Recevoir des demandes de partage.
+- Accepter ou refuser les demandes reçues.
+- Garder ses publications à jour.
+
+### Ses besoins et attentes supposés
+- Un formulaire simple pour publier un livre.
+- La possibilité d'ajouter le titre, l'auteur, la description, l'état, la catégorie et une image.
+- La possibilité de modifier ou supprimer ses propres publications.
+- Un espace pour consulter les demandes reçues.
+- Un moyen simple d'accepter ou de refuser une demande.
+
+### Ses frustrations possibles — à vérifier
+- Difficulté à trouver des étudiants intéressés par ses livres.
+- Recevoir des demandes sans informations suffisantes.
+- Avoir des difficultés à gérer plusieurs demandes.
+- Devoir modifier manuellement ses publications lorsque les informations changent.
+
+### Comportements à étudier
+- Comment partage-t-il actuellement ses livres ?
+- Où propose-t-il ses livres aux autres étudiants ?
+- Quelles informations souhaite-t-il afficher dans une publication ?
+- Comment préfère-t-il recevoir et gérer les demandes ?
+- Dans quelles conditions accepte-t-il de partager un livre ?
+
+### Citation représentative
+> « Je souhaite publier facilement mes livres et gérer les demandes des étudiants intéressés. »
+
+*Cette phrase est une formulation représentative d'un besoin supposé ; ce n'est pas une citation issue d'une interview.*
+
+## 3. Persona tertiaire : Administrateur
+
+- **Profil :** Personne responsable de la gestion et de l'organisation de la plateforme.
+- **Statut :** Profil défini selon les responsabilités prévues dans le périmètre fonctionnel du projet.
+
+### Ses objectifs
+- Gérer les comptes des utilisateurs.
+- Organiser les catégories de livres.
+- Maintenir un catalogue bien organisé.
+- Examiner les publications non conformes.
+
+### Ses besoins et attentes
+- Un espace d'administration sécurisé.
+- Une liste des utilisateurs.
+- Des fonctionnalités pour ajouter, modifier et supprimer les catégories.
+- Un moyen de consulter et modérer les publications.
+
+### Ses frustrations possibles — à vérifier
+- Difficulté à gérer un grand nombre de publications.
+- Présence d'informations incorrectes dans le catalogue.
+- Difficulté à organiser les catégories et les comptes utilisateurs.
+
+### Comportements à étudier
+- Comment organise-t-il les catégories ?
+- Quelles règles utilise-t-il pour examiner les publications ?
+- Quelles actions doit-il pouvoir effectuer sur les comptes utilisateurs ?
+
+### Citation représentative
+> « Je souhaite gérer les utilisateurs et organiser les publications pour garder une plateforme bien structurée. »
+
+*Cette phrase représente le rôle prévu de l'administrateur ; ce n'est pas une citation issue d'une interview.*

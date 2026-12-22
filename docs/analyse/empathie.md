@@ -1,41 +1,47 @@
-# Empathie — besoins et contexte d'usage
+# Carte d'Empathie : Plateforme de Partage de Livres entre Étudiants
 
-Ce document synthétise les hypothèses de besoins issues du cadrage initial de la **Plateforme de partage de livres entre étudiants**. Il pourra être enrichi par des entretiens avec des étudiants.
+Cette carte présente une première synthèse des besoins liés au partage de livres entre étudiants. Les éléments devront être confirmés par des interviews avec les étudiants. Les comportements et les émotions présentés comme hypothèses ne sont pas encore validés.
 
-## Utilisateurs concernés
+## 1. Carte d'Empathie : Étudiant à la recherche d'un livre
 
-### Étudiant qui cherche un livre
+- **Ce qu'il Dit :**
+  - Il souhaite trouver facilement les livres dont il a besoin pour ses études.
+  - Il peut avoir des difficultés à trouver certains livres. *(Hypothèse à confirmer.)*
+  - Il souhaite connaître l'état du livre avant de demander à le partager. *(Hypothèse à confirmer.)*
+  - Il souhaite savoir si un livre est disponible. *(Hypothèse à confirmer.)*
 
-- Veut savoir rapidement si un livre scolaire ou universitaire est disponible dans sa matière.
-- A besoin de détails clairs avant d'envoyer une demande : titre, auteur, catégorie, état du livre et description.
-- Souhaite effectuer une demande facilement et suivre son état (en attente, acceptée, refusée).
-- Consulte souvent la plateforme depuis son téléphone entre deux cours.
+- **Ce qu'il Fait :**
+  - Les notes disponibles ne décrivent pas encore précisément ses démarches pour trouver des livres.
+  - Les moyens qu'il utilise pour chercher des livres (amis, bibliothèque, groupes d'étudiants, réseaux sociaux, etc.) restent à identifier.
+  - Ses habitudes de partage de livres restent à étudier.
 
-### Étudiant qui propose un livre
+- **Ce qu'il Pense :**
+  - Il peut vouloir trouver un livre sans devoir l'acheter. *(Hypothèse à confirmer.)*
+  - Il peut souhaiter consulter les informations du livre avant d'envoyer une demande. *(Hypothèse à confirmer.)*
+  - Il peut vouloir savoir si le propriétaire accepte de partager son livre. *(Hypothèse à confirmer.)*
 
-- Veut donner une deuxième vie aux livres déjà utilisés sans formulaire long ni complexe.
-- Souhaite préciser l'état réel du livre et ajouter éventuellement une photo.
-- A besoin de modifier ou supprimer ses propres publications à tout moment.
-- Veut gérer simplement les demandes reçues et indiquer quand un livre n'est plus disponible.
+- **Ce qu'il Ressent :**
+  - **Difficulté :** trouver le livre recherché peut prendre du temps. *(Interprétation à confirmer.)*
+  - **Incertitude :** il peut ne pas savoir si le livre est disponible. *(Interprétation à confirmer.)*
+  - **Frustration potentielle :** il peut ne pas trouver facilement les livres nécessaires à ses études. *(Interprétation à confirmer.)*
 
-### Administrateur
+## 2. Synthèse : Douleurs (Pains), Gains & Opportunités
 
-- Veut maintenir des catégories claires et cohérentes (ex. Informatique, Mathématiques, Physique, Droit).
-- Doit pouvoir gérer les comptes utilisateurs en cas de besoin.
-- Doit pouvoir consulter et modérer rapidement les publications non conformes.
+- **Frustrations (Pains) :**
+  - Difficulté à trouver certains livres pour les études.
+  - Manque d'informations sur les livres disponibles.
+  - Difficulté à connaître l'état du livre avant le partage.
+  - Absence d'un moyen simple pour demander le partage d'un livre. *(Hypothèse à confirmer.)*
 
-## Hypothèses à vérifier
+- **Gains attendus :**
+  - Trouver facilement les livres recherchés.
+  - Consulter les informations et l'état de chaque livre.
+  - Découvrir les livres proposés par les autres étudiants.
+  - Envoyer une demande de partage au propriétaire.
 
-1. Les étudiants privilégient la recherche par titre, auteur et catégorie.
-2. La photo est utile pour évaluer l'état du livre mais ne doit pas bloquer la publication.
-3. Les étudiants souhaitent connaître clairement la modalité (don ou prêt) avant d'envoyer une demande.
-4. Un formulaire de demande avec message simple suffit pour le MVP, sans messagerie instantanée.
-5. L'utilisation d'un compte unique pour publier et demander réduit la friction à l'usage.
-
-## Questions d'entretien
-
-- Comment trouvez-vous actuellement des livres scolaires ou universitaires déjà utilisés ?
-- Quelles informations vous sont indispensables avant de demander un livre à un autre étudiant ?
-- Préférez-vous donner, prêter ou pouvoir choisir selon l'ouvrage ?
-- Quel moyen de contact vous paraît le plus sûr une fois une demande acceptée ?
-- Que souhaitez-vous voir apparaître dans la section « Mes demandes » ?
+- **Opportunités produit :**
+  - **Catalogue de livres :** proposer une liste de livres publiés par les étudiants.
+  - **Recherche et filtres :** permettre de rechercher par titre ou auteur et de filtrer par catégorie.
+  - **Fiche du livre :** afficher les informations importantes du livre, son état et sa catégorie.
+  - **Demandes de partage :** permettre à un étudiant d'envoyer une demande et au propriétaire de l'accepter ou de la refuser.
+  - **Gestion des publications :** permettre aux étudiants de publier et de mettre à jour leurs livres.

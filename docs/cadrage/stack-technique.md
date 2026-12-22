@@ -1,42 +1,19 @@
-# Stack technique
+# Outils Techniques du Projet (Stack Technique)
 
-**Projet :** Plateforme de partage de livres entre étudiants  
-**Statut :** socle installé dans `src/` pendant le Sprint 0.
+Voici les outils techniques utilisés dans le projet **Plateforme de Partage de Livres entre Étudiants** et leurs rôles :
 
-## 1. Principes
+- **PHP 8.3 & Laravel 13 :** Le moteur côté serveur. Laravel reçoit les requêtes des utilisateurs, applique les règles métier, gère les traitements et communique avec la base de données. Il permet également de retourner les pages HTML.
 
-Le MVP est une application web responsive construite selon une architecture monolithique MVC (routes, contrôleurs, modèles Eloquent, vues Blade). Ce choix limite la complexité d'un projet de formation tout en respectant une séparation claire des responsabilités.
+- **MySQL 8.0 :** La base de données. Elle sauvegarde les comptes utilisateurs, les livres, les catégories et les demandes de partage, tout en assurant la cohérence des relations entre ces données.
 
-## 2. Technologies retenues
+- **Blade :** Le moteur de templates de Laravel. Il permet de créer les pages HTML dynamiques de la plateforme, comme le catalogue des livres, les détails d'un livre et les formulaires.
 
-| Domaine | Technologie | Rôle |
-|---|---|---|
-| Langage serveur | PHP 8.3 | Logique applicative côté serveur |
-| Framework | Laravel 13 (`src/`) | Routage, Eloquent ORM, validation, sessions, sécurité |
-| Base de données | MySQL 8 (`.env` et `.env.testing`) | Stockage des comptes, articles, catégories et demandes |
-| Vues | Blade | Rendu HTML côté serveur (`resources/views/`) |
-| CSS | Tailwind CSS | Interface responsive |
-| Tests automatisés | PHPUnit (`php artisan test`) | Tests unitaires et fonctionnels (`HelloWorldTest.php`) |
-| Versioning | Git (branche `sprint-0`) | Historique, branches et collaboration |
+- **Tailwind CSS :** L'outil de design du site. Il permet de créer les interfaces, de gérer les couleurs, les espacements et de rendre la plateforme responsive sur ordinateur et téléphone.
 
-## 3. Architecture applicative
+- **Alpine.js :** La bibliothèque JavaScript utilisée pour les petites interactions dans les pages, comme les menus déroulants, les fenêtres modales et certaines interactions des formulaires.
 
-- **Présentation :** vues Blade et composants d'interface responsive alignés sur `docs/conception/ui-kit.md`.
-- **Application :** routes (`routes/web.php`), contrôleurs (`app/Http/Controllers/`), validation des entrées et contrôle d'accès (Policies).
-- **Données :** modèles Eloquent et schéma relationnel MySQL (`Utilisateur`, `Article`, `Categorie`, `Demande`).
-- **Fichiers :** images de couverture facultatives stockées via le système de fichiers Laravel (`storage/`), la base ne conservant que le chemin du fichier.
+- **Sécurité Laravel :** Laravel fournit des outils pour sécuriser la plateforme, notamment le hachage des mots de passe, la validation des formulaires, la protection CSRF et la gestion des accès selon les rôles des utilisateurs.
 
-## 4. Bases de données et environnements
+- **PHPUnit / Tests Laravel :** Les outils de tests automatiques. Ils permettent de vérifier le fonctionnement des fonctionnalités, comme la connexion, la publication des livres et la gestion des demandes de partage.
 
-- `.env` : base de données principale MySQL (`partage_livres`).
-- `.env.testing` : base de données MySQL dédiée aux tests automatisés (`partage_livres_test`).
-
-Les identifiants locaux (`DB_USERNAME`, `DB_PASSWORD`) doivent être renseignés dans chaque environnement sans jamais être versionnés dans Git.
-
-## 5. Sécurité et qualité
-
-- Hachage systématique des mots de passe (`Hash::make` / bcrypt).
-- Protection CSRF intégrée aux formulaires Blade.
-- Policies Laravel pour réserver la modification/suppression d'un article à son propriétaire et l'administration au rôle `admin`.
-- Validation des fichiers téléversés (type MIME, taille maximale).
-- Tests automatisés PHPUnit exécutés via `php artisan test`.
+- **Git & GitHub :** Les outils de gestion de versions. Git permet de sauvegarder l'historique du code et de suivre les modifications. GitHub permet d
